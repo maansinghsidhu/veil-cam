@@ -1,0 +1,6 @@
+VeilCam v1.0.0 — Initial open-source release:
+- Offline Darkroom Studio with Blur, Mosaic, Blackout & Noise redaction + Hold-to-Peek loupe
+- On-device Auto-Face detection + Pro Auto-Plate, PII text & QR/barcode redaction
+- EXIF/GPS/XMP/MakerNote scrubber with Before -> After Metadata Diff Report
+- Batch photo scrubber (up to 50 photos) & local MP4 Video Veil pipeline
+- Clean & Forward Share Target, Quick Settings Tile, Glance Privacy Shield Widget & App Shortcuts

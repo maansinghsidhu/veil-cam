@@ -1,0 +1,13 @@
+package io.appfactory.veilcam.platform
+
+import android.content.Context
+
+object PlatformFactory {
+    fun createAccountAuthRepository(context: Context): AccountAuthRepository =
+        PlatformAccountAuthRepository(context.applicationContext)
+
+    fun createCloudSyncRepository(context: Context): CloudSyncRepository =
+        PlatformCloudSyncRepository(context.applicationContext)
+
+    fun createVisionAnalyzer(context: Context): VisionAnalyzer = PlatformVisionAnalyzer(context.applicationContext)
+}

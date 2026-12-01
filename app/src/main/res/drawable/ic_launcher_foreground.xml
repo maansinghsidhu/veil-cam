@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Shutter Frame -->
+    <path
+        android:pathData="M31,37 L31,31 L42,31 M66,31 L77,31 L77,42 M77,66 L77,77 L66,77 M42,77 L31,77 L31,66"
+        android:strokeColor="#F4F4F0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.2" />
+    <!-- Optical Lens Ring -->
+    <path
+        android:pathData="M54,37 A17,17 0 1,0 54,71 A17,17 0 1,0 54,37 Z"
+        android:strokeColor="#9CA3AF"
+        android:strokeWidth="2.8" />
+    <!-- Crimson Redaction Tape -->
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M29,48 L79,48 L79,60 L29,60 Z" />
+    <!-- Safety Amber Active Sensor Dot -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M70,35 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+</vector>

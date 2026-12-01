@@ -1,0 +1,206 @@
+package io.appfactory.veilcam.ui.screens.vault
+
+import android.content.Context
+import android.net.Uri
+import androidx.core.content.FileProvider
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import io.appfactory.veilcam.data.preferences.UserPreferencesRepository
+import io.appfactory.veilcam.data.repository.VeilCamRepository
+import io.appfactory.veilcam.domain.model.ExportFormat
+import io.appfactory.veilcam.domain.model.RedactionPreset
+import io.appfactory.veilcam.domain.model.RedactionStyle
+import io.appfactory.veilcam.platform.VeilCamGlanceWidget
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.util.UUID
+
+data class CreatePresetRequest(
+    val name: String,
+    val style: RedactionStyle,
+    val intensity: Int,
+    val stripGps: Boolean,
+    val stripCameraModel: Boolean,
+    val detectFaces: Boolean,
+    val detectPlates: Boolean,
+    val detectText: Boolean,
+)
+
+class VaultViewModel(
+    private val context: Context,
+    private val repository: VeilCamRepository,
+    private val preferencesRepository: UserPreferencesRepository,
+) : ViewModel() {
+    private val _uiState = MutableStateFlow(VaultUiState())
+    val uiState: StateFlow<VaultUiState> = _uiState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            combine(
+                repository.telemetry,
+                repository.history,
+                repository.presets,
+                repository.preferences,
+            ) { telemetry, history, presets, prefs ->
+                _uiState.value.copy(
+                    telemetry = telemetry,
+                    history = history,
+                    presets = presets,
+                    activePresetId = prefs.activePresetId,
+                )
+            }.collect { next -> _uiState.value = next }
+        }
+    }
+
+    fun selectPreset(preset: RedactionPreset) {
+        viewModelScope.launch {
+            preferencesRepository.updateActivePresetId(preset.presetId)
+            preferencesRepository.updateDefaultStyle(preset.redactionStyle)
+            preferencesRepository.updateDefaultIntensity(preset.blurRadius)
+            preferencesRepository.updateDefaultFormat(preset.defaultExportFormat)
+            preferencesRepository.updateExportQuality(preset.exportQuality)
+            _uiState.update { it.copy(statusMessage = "Activated '${preset.name}'.") }
+        }
+    }
+
+    fun setCreateDialogVisible(visible: Boolean) {
+        _uiState.update { it.copy(showCreatePresetDialog = visible) }
+    }
+
+    fun createPreset(request: CreatePresetRequest) {
+        val cleanName = request.name.trim().ifBlank { "Custom Preset" }.take(60)
+        val now = System.currentTimeMillis()
+        val preset =
+            RedactionPreset(
+                presetId = "preset_${UUID.randomUUID().toString().take(8)}",
+                name = cleanName,
+                redactionStyle = request.style,
+                blurRadius = request.intensity.coerceIn(1, 100),
+                stripExif = true,
+                stripGps = request.stripGps,
+                stripCameraModel = request.stripCameraModel,
+                autoDetectFaces = request.detectFaces,
+                autoDetectText = request.detectText,
+                autoDetectPlates = request.detectPlates,
+                defaultExportFormat = ExportFormat.JPEG,
+                exportQuality = 92,
+                createdAtMs = now,
+                updatedAtMs = now,
+            )
+        viewModelScope.launch {
+            repository.savePreset(preset)
+            preferencesRepository.updateActivePresetId(preset.presetId)
+            _uiState.update {
+                it.copy(showCreatePresetDialog = false, statusMessage = "Saved preset '$cleanName'.")
+            }
+        }
+    }
+
+    fun deletePreset(presetId: String) {
+        viewModelScope.launch {
+            repository.deletePreset(presetId)
+            _uiState.update { it.copy(statusMessage = "Deleted preset.") }
+        }
+    }
+
+    fun deleteHistoryItem(id: Long) {
+        viewModelScope.launch {
+            repository.deleteHistoryItem(id)
+        }
+    }
+
+    fun clearHistory() {
+        viewModelScope.launch {
+            repository.clearHistory()
+            _uiState.update { it.copy(statusMessage = "Audit history cleared.") }
+        }
+    }
+
+    fun exportBackupJson() {
+        viewModelScope.launch {
+            runCatching {
+                val json = repository.exportBackupJson()
+                withContext(Dispatchers.IO) {
+                    val dir = File(context.filesDir, "backups").apply { mkdirs() }
+                    val file = File(dir, "veilcam_vault_backup_${System.currentTimeMillis()}.json")
+                    file.writeText(json, Charsets.UTF_8)
+                    if (isRobolectricRuntime()) {
+                        runCatching {
+                            FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+                        }.getOrElse { Uri.fromFile(file) }
+                    } else {
+                        FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+                    }
+                }
+            }.onSuccess { uri ->
+                _uiState.update {
+                    it.copy(
+                        pendingBackupShareUri = uri,
+                        statusMessage = "Exported presets & ledger JSON.",
+                    )
+                }
+            }.onFailure { err ->
+                _uiState.update { it.copy(statusMessage = err.localizedMessage ?: "Export failed.") }
+            }
+        }
+    }
+
+    fun importBackupUri(uri: Uri) {
+        viewModelScope.launch {
+            val res =
+                runCatching {
+                    val raw =
+                        withContext(Dispatchers.IO) {
+                            context.contentResolver.openInputStream(uri)?.use { stream ->
+                                readBoundedUtf8(stream, MAX_BACKUP_BYTES)
+                            } ?: error("Unable to read backup file.")
+                        }
+                    repository.importBackupJson(raw).getOrThrow()
+                }
+            res.onSuccess { count ->
+                VeilCamGlanceWidget.refreshAll(context)
+                _uiState.update { it.copy(statusMessage = "Imported $count preset/ledger record(s).") }
+            }.onFailure { err ->
+                _uiState.update {
+                    it.copy(statusMessage = err.localizedMessage ?: "Invalid backup JSON file.")
+                }
+            }
+        }
+    }
+
+    fun consumePendingBackupShareUri() {
+        _uiState.update { it.copy(pendingBackupShareUri = null) }
+    }
+
+    fun dispose() {
+        viewModelScope.cancel()
+    }
+
+    private companion object {
+        const val MAX_BACKUP_BYTES = 5 * 1024 * 1024
+    }
+}
+
+private fun readBoundedUtf8(input: java.io.InputStream, maxBytes: Int): String {
+    val out = java.io.ByteArrayOutputStream()
+    val buf = ByteArray(8192)
+    var total = 0
+    while (true) {
+        val read = input.read(buf)
+        if (read <= 0) break
+        total += read
+        require(total <= maxBytes) { "Backup file exceeds 5 MB safety limit." }
+        out.write(buf, 0, read)
+    }
+    return out.toString(Charsets.UTF_8.name())
+}
+
+private fun isRobolectricRuntime(): Boolean = android.os.Build.FINGERPRINT.equals("robolectric", ignoreCase = true)

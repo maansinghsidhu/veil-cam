@@ -1,0 +1,506 @@
+package io.appfactory.veilcam.ui.screens.studio
+
+import android.content.Context
+import android.net.Uri
+import android.provider.OpenableColumns
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import io.appfactory.veilcam.data.repository.VeilCamRepository
+import io.appfactory.veilcam.domain.model.DetectionCategory
+import io.appfactory.veilcam.domain.model.ExifPolicyPreset
+import io.appfactory.veilcam.domain.model.NormalizedRect
+import io.appfactory.veilcam.domain.model.RedactionMask
+import io.appfactory.veilcam.domain.model.RedactionPreset
+import io.appfactory.veilcam.domain.model.RedactionStyle
+import io.appfactory.veilcam.domain.model.ScrubAuditRecord
+import io.appfactory.veilcam.domain.processing.ExifScrubberEngine
+import io.appfactory.veilcam.domain.processing.ExportPhotoRequest
+import io.appfactory.veilcam.domain.processing.RedactionBitmapEngine
+import io.appfactory.veilcam.domain.sample.SampleDarkroomGenerator
+import io.appfactory.veilcam.platform.AppTier
+import io.appfactory.veilcam.platform.EntitlementRepository
+import io.appfactory.veilcam.platform.VeilCamGlanceWidget
+import io.appfactory.veilcam.platform.VisionAnalyzer
+import io.appfactory.veilcam.platform.VisionScanRequest
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+@Suppress("TooManyFunctions")
+class StudioViewModel(
+    private val context: Context,
+    private val repository: VeilCamRepository,
+    private val bitmapEngine: RedactionBitmapEngine,
+    private val visionAnalyzer: VisionAnalyzer,
+    private val entitlementRepository: EntitlementRepository,
+) : ViewModel() {
+    private val _uiState = MutableStateFlow(StudioUiState())
+    val uiState: StateFlow<StudioUiState> = _uiState.asStateFlow()
+
+    val tier: StateFlow<AppTier> = entitlementRepository.tier
+
+    private var previewRenderJob: Job? = null
+    private var scanJob: Job? = null
+    private var loadPhotoJob: Job? = null
+    private var reInspectJob: Job? = null
+
+    init {
+        viewModelScope.launch {
+            repository.telemetry.collect { telemetry ->
+                _uiState.update { it.copy(telemetry = telemetry) }
+            }
+        }
+        viewModelScope.launch {
+            repository.preferences.collect { prefs ->
+                _uiState.update { state ->
+                    if (state.photoUri == null) {
+                        state.copy(
+                            activeStyle = prefs.defaultStyle,
+                            activeIntensity = prefs.defaultIntensity,
+                            hapticsEnabled = prefs.hapticsEnabled,
+                        )
+                    } else {
+                        state.copy(hapticsEnabled = prefs.hapticsEnabled)
+                    }
+                }
+            }
+        }
+    }
+
+    fun loadSamplePhoto() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isScanning = true, statusMessage = "Generating Darkroom Sample…") }
+            runCatching { SampleDarkroomGenerator.generateSamplePhotoUri(context) }
+                .onSuccess { uri -> loadPhoto(uri, "Sample_Street_Receipt.jpg") }
+                .onFailure { err ->
+                    _uiState.update {
+                        it.copy(isScanning = false, statusMessage = err.localizedMessage ?: "Sample failed")
+                    }
+                }
+        }
+    }
+
+    fun loadPhoto(uri: Uri, displayName: String? = null) {
+        loadPhotoJob?.cancel()
+        scanJob?.cancel()
+        previewRenderJob?.cancel()
+        loadPhotoJob =
+            viewModelScope.launch {
+                val currentState = _uiState.value
+                val prefs = repository.preferences.first()
+                _uiState.update { it.copy(isScanning = true, statusMessage = null) }
+                val resolvedName = displayName?.takeIf { it.isNotBlank() } ?: resolveFileName(uri)
+                val result = bitmapEngine.loadPhoto(uri, resolvedName, currentState.exifPolicy)
+                result.onSuccess { loaded ->
+                    val initialMasks =
+                        if (prefs.autoScanFacesOnLoad) {
+                            runCatching {
+                                visionAnalyzer.scan(
+                                    loaded.bitmap,
+                                    VisionScanRequest(
+                                        detectFaces = true,
+                                        detectPlates = false,
+                                        detectPiiAndQr = false,
+                                        defaultStyle = currentState.activeStyle,
+                                        defaultIntensity = currentState.activeIntensity,
+                                    ),
+                                ).masks
+                            }.onFailure { if (it is CancellationException) throw it }.getOrDefault(emptyList())
+                        } else {
+                            emptyList()
+                        }
+                    _uiState.update {
+                        it.copy(
+                            photoUri = loaded.sourceUri,
+                            displayName = loaded.displayName,
+                            originalBitmap = loaded.bitmap,
+                            redactedPreviewBitmap = null,
+                            imageWidth = loaded.originalWidth,
+                            imageHeight = loaded.originalHeight,
+                            masks = initialMasks,
+                            undoStack = emptyList(),
+                            redoStack = emptyList(),
+                            selectedMaskId = null,
+                            diffReport = loaded.diffReport,
+                            isDrawMode = false,
+                            isScanning = false,
+                            lastExportResult = null,
+                            statusMessage =
+                            if (initialMasks.isNotEmpty()) {
+                                "Auto-detected ${initialMasks.size} face(s). Tap any face to toggle."
+                            } else {
+                                "Loaded ${loaded.displayName} • Ready to redact."
+                            },
+                        )
+                    }
+                    schedulePreviewRender()
+                }.onFailure { err ->
+                    _uiState.update {
+                        it.copy(isScanning = false, statusMessage = err.localizedMessage ?: "Could not open image.")
+                    }
+                }
+            }
+    }
+
+    fun scanCategory(detectFaces: Boolean = false, detectPlates: Boolean = false, detectPiiAndQr: Boolean = false) {
+        val isPro = tier.value == AppTier.PRO
+        if ((detectPlates || detectPiiAndQr) && !isPro) {
+            val featureLabel =
+                if (detectPlates) "License Plate Auto-Scan" else "Sensitive PII & QR Auto-Redaction"
+            _uiState.update { it.copy(proPromptFeature = featureLabel) }
+            return
+        }
+        val bitmap = _uiState.value.originalBitmap ?: return
+        scanJob?.cancel()
+        scanJob =
+            viewModelScope.launch {
+                _uiState.update { it.copy(isScanning = true) }
+                try {
+                    val state = _uiState.value
+                    val res =
+                        runCatching {
+                            visionAnalyzer.scan(
+                                bitmap,
+                                VisionScanRequest(
+                                    detectFaces = detectFaces,
+                                    detectPlates = detectPlates,
+                                    detectPiiAndQr = detectPiiAndQr,
+                                    defaultStyle = state.activeStyle,
+                                    defaultIntensity = state.activeIntensity,
+                                ),
+                            )
+                        }.onFailure { if (it is CancellationException) throw it }.getOrNull()
+                    if (res == null) {
+                        _uiState.update {
+                            it.copy(isScanning = false, statusMessage = "Detection unavailable on this frame.")
+                        }
+                        return@launch
+                    }
+                    val merged = mergeNewMasks(state.masks, res.masks)
+                    val added = merged.size - state.masks.size
+                    if (added > 0) {
+                        commitMaskMutation(merged, "Added $added auto-detected region(s).")
+                    } else {
+                        _uiState.update {
+                            it.copy(isScanning = false, statusMessage = "No additional regions detected.")
+                        }
+                    }
+                } finally {
+                    _uiState.update { it.copy(isScanning = false) }
+                }
+            }
+    }
+
+    fun applyStudioPreset(preset: RedactionPreset) {
+        val isPro = tier.value == AppTier.PRO
+        val policy = preset.toExifPolicy(isPro)
+        _uiState.update {
+            it.copy(
+                activeStyle = preset.redactionStyle,
+                activeIntensity = preset.blurRadius,
+                exifPolicy = policy,
+            )
+        }
+        reInspectCurrentExif(policy)
+        val updated =
+            _uiState.value.masks.map { m ->
+                m.copy(style = preset.redactionStyle, intensity = preset.blurRadius)
+            }
+        if (updated.isNotEmpty()) {
+            commitMaskMutation(updated, "Applied preset '${preset.name}'.")
+        } else {
+            _uiState.update { it.copy(statusMessage = "Preset '${preset.name}' active.") }
+        }
+    }
+
+    fun toggleMask(maskId: String) {
+        val updated =
+            _uiState.value.masks.map { m ->
+                if (m.id == maskId) m.copy(isEnabled = !m.isEnabled) else m
+            }
+        commitMaskMutation(updated)
+    }
+
+    fun selectMask(maskId: String?) {
+        _uiState.update { it.copy(selectedMaskId = maskId) }
+    }
+
+    fun deleteMask(maskId: String) {
+        val updated = _uiState.value.masks.filterNot { it.id == maskId }
+        commitMaskMutation(updated, "Removed redaction mask.")
+    }
+
+    fun addManualRect(rect: NormalizedRect) {
+        val state = _uiState.value
+        val manualCount = state.masks.count { it.category == DetectionCategory.MANUAL } + 1
+        val newMask =
+            RedactionMask(
+                id = VisionAnalyzer.newMaskId(DetectionCategory.MANUAL),
+                rect = rect.clamped(),
+                category = DetectionCategory.MANUAL,
+                style = state.activeStyle,
+                intensity = state.activeIntensity,
+                isEnabled = true,
+                detailLabel = "Box #$manualCount",
+            )
+        commitMaskMutation(state.masks + newMask, "Added manual redaction box.")
+    }
+
+    fun setDrawMode(enabled: Boolean) {
+        _uiState.update { it.copy(isDrawMode = enabled) }
+    }
+
+    fun setPeekingOriginal(peeking: Boolean) {
+        _uiState.update { it.copy(isPeekingOriginal = peeking) }
+    }
+
+    fun updateStyle(style: RedactionStyle) {
+        val state = _uiState.value
+        val updated =
+            if (state.selectedMaskId != null) {
+                state.masks.map { if (it.id == state.selectedMaskId) it.copy(style = style) else it }
+            } else {
+                state.masks.map { it.copy(style = style) }
+            }
+        _uiState.update { it.copy(activeStyle = style) }
+        if (updated != state.masks) {
+            commitMaskMutation(updated)
+        }
+    }
+
+    fun updateIntensity(intensity: Int) {
+        val clamped = intensity.coerceIn(1, 100)
+        val state = _uiState.value
+        val updated =
+            if (state.selectedMaskId != null) {
+                state.masks.map { if (it.id == state.selectedMaskId) it.copy(intensity = clamped) else it }
+            } else {
+                state.masks.map { it.copy(intensity = clamped) }
+            }
+        _uiState.update { it.copy(activeIntensity = clamped, masks = updated) }
+        schedulePreviewRender()
+    }
+
+    fun undo() {
+        val state = _uiState.value
+        val prev = state.undoStack.lastOrNull() ?: return
+        _uiState.update {
+            it.copy(
+                masks = prev,
+                undoStack = state.undoStack.dropLast(1),
+                redoStack = state.redoStack + listOf(state.masks),
+            )
+        }
+        schedulePreviewRender()
+    }
+
+    fun redo() {
+        val state = _uiState.value
+        val next = state.redoStack.lastOrNull() ?: return
+        _uiState.update {
+            it.copy(
+                masks = next,
+                undoStack = state.undoStack + listOf(state.masks),
+                redoStack = state.redoStack.dropLast(1),
+            )
+        }
+        schedulePreviewRender()
+    }
+
+    fun setDiffSheetVisible(visible: Boolean) {
+        _uiState.update { it.copy(showDiffSheet = visible) }
+    }
+
+    fun selectExifPolicy(policy: ExifPolicyPreset) {
+        if (policy.isProOnly && tier.value != AppTier.PRO) {
+            _uiState.update { it.copy(showDiffSheet = false, proPromptFeature = policy.label) }
+            return
+        }
+        _uiState.update { it.copy(exifPolicy = policy) }
+        reInspectCurrentExif(policy)
+    }
+
+    fun exportPhoto(saveToGallery: Boolean, openShareSheet: Boolean) {
+        val state = _uiState.value
+        if (state.originalBitmap == null) return
+        viewModelScope.launch {
+            val prefs = repository.preferences.first()
+            _uiState.update { it.copy(isExporting = true, statusMessage = null) }
+            val result =
+                bitmapEngine.exportCleanPhoto(
+                    ExportPhotoRequest(
+                        sourceUri = state.photoUri,
+                        previewBitmap = state.originalBitmap,
+                        masks = state.masks,
+                        format = prefs.defaultFormat,
+                        quality = prefs.exportQuality,
+                        policy = state.exifPolicy,
+                        sourceDiffReport = state.diffReport,
+                        saveToGallery = saveToGallery,
+                        outputBaseName = state.displayName.substringBeforeLast('.').ifBlank { "photo" },
+                    ),
+                )
+            result.onSuccess { export ->
+                val enabled = state.masks.filter { it.isEnabled }
+                val tagsStripped = state.diffReport?.strippedCount ?: 0
+                val gpsBlocked = state.diffReport?.gpsRemoved ?: false
+                runCatching {
+                    repository.recordScrub(
+                        ScrubAuditRecord(
+                            sourceName = state.displayName.ifBlank { "Photo" },
+                            mediaType = "PHOTO",
+                            exifTagsStripped = tagsStripped,
+                            gpsLeakBlocked = gpsBlocked,
+                            facesMasked = enabled.count { it.category == DetectionCategory.FACE },
+                            platesMasked = enabled.count { it.category == DetectionCategory.LICENSE_PLATE },
+                            piiMasked = enabled.count { it.category == DetectionCategory.PII_TEXT },
+                            qrMasked = enabled.count { it.category == DetectionCategory.QR_CODE },
+                            manualMasks = enabled.count { it.category == DetectionCategory.MANUAL },
+                            presetUsed = state.exifPolicy.label,
+                            timestampMs = System.currentTimeMillis(),
+                        ),
+                    )
+                    VeilCamGlanceWidget.refreshAll(context)
+                }
+                _uiState.update {
+                    it.copy(
+                        isExporting = false,
+                        lastExportResult = export,
+                        pendingShareUri = if (openShareSheet) export.shareUri else null,
+                        statusMessage =
+                        buildString {
+                            append("Scrubbed $tagsStripped EXIF tag(s), ${export.masksApplied} mask(s)")
+                            if (export.savedGalleryUri != null) append(" • Saved to Pictures/VeilCam")
+                        },
+                    )
+                }
+            }.onFailure { err ->
+                _uiState.update {
+                    it.copy(
+                        isExporting = false,
+                        statusMessage = err.localizedMessage ?: "Export failed.",
+                    )
+                }
+            }
+        }
+    }
+
+    fun consumePendingShareUri() {
+        _uiState.update { it.copy(pendingShareUri = null) }
+    }
+
+    fun dismissProPrompt() {
+        _uiState.update { it.copy(proPromptFeature = null) }
+    }
+
+    fun enableProPreview() {
+        viewModelScope.launch {
+            entitlementRepository.setPreviewTier(AppTier.PRO)
+            _uiState.update {
+                it.copy(proPromptFeature = null, statusMessage = "Pro Preview enabled — all AI & batch tools live.")
+            }
+        }
+    }
+
+    fun clearPhoto() {
+        previewRenderJob?.cancel()
+        scanJob?.cancel()
+        _uiState.update {
+            StudioUiState(
+                activeStyle = it.activeStyle,
+                activeIntensity = it.activeIntensity,
+                exifPolicy = it.exifPolicy,
+                telemetry = it.telemetry,
+                hapticsEnabled = it.hapticsEnabled,
+            )
+        }
+    }
+
+    fun dispose() {
+        viewModelScope.cancel()
+    }
+
+    private fun reInspectCurrentExif(policy: ExifPolicyPreset) {
+        val uri = _uiState.value.photoUri ?: return
+        reInspectJob?.cancel()
+        reInspectJob =
+            viewModelScope.launch {
+                val report =
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            context.contentResolver.openInputStream(uri)?.use { stream ->
+                                ExifScrubberEngine.inspectFromStream(stream, policy)
+                            }
+                        }.getOrNull()
+                    }
+                if (report != null) {
+                    _uiState.update { it.copy(diffReport = report) }
+                }
+            }
+    }
+
+    private suspend fun resolveFileName(uri: Uri): String = withContext(Dispatchers.IO) {
+        runCatching {
+            context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                    val value = if (idx >= 0) cursor.getString(idx) else null
+                    if (!value.isNullOrBlank()) return@withContext value
+                }
+            }
+        }
+        uri.lastPathSegment?.substringAfterLast('/')?.takeIf { it.isNotBlank() } ?: "photo.jpg"
+    }
+
+    private fun commitMaskMutation(newMasks: List<RedactionMask>, status: String? = null) {
+        val state = _uiState.value
+        _uiState.update {
+            it.copy(
+                masks = newMasks,
+                undoStack = (state.undoStack + listOf(state.masks)).takeLast(MAX_UNDO_STEPS),
+                redoStack = emptyList(),
+                isScanning = false,
+                statusMessage = status ?: it.statusMessage,
+            )
+        }
+        schedulePreviewRender()
+    }
+
+    private fun schedulePreviewRender() {
+        val state = _uiState.value
+        val original = state.originalBitmap ?: return
+        previewRenderJob?.cancel()
+        previewRenderJob =
+            viewModelScope.launch {
+                val rendered =
+                    runCatching { bitmapEngine.renderRedactedBitmap(original, state.masks) }
+                        .onFailure { if (it is CancellationException) throw it }
+                        .getOrNull()
+                if (rendered != null) {
+                    _uiState.update { it.copy(redactedPreviewBitmap = rendered) }
+                }
+            }
+    }
+
+    private fun mergeNewMasks(existing: List<RedactionMask>, incoming: List<RedactionMask>): List<RedactionMask> {
+        val out = existing.toMutableList()
+        for (candidate in incoming) {
+            val duplicatesExisting =
+                out.any { it.category == candidate.category && it.rect.iou(candidate.rect) > 0.5f }
+            if (!duplicatesExisting) out += candidate
+        }
+        return out
+    }
+
+    private companion object {
+        const val MAX_UNDO_STEPS = 20
+    }
+}

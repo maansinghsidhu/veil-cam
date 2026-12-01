@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "1069676431968",
+    "project_id": "fleet-01-maani",
+    "storage_bucket": "fleet-01-maani.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1069676431968:android:40506b30ede7f53bde1105",
+        "android_client_info": {
+          "package_name": "io.appfactory.veilcam"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1069676431968-44rjs1aucftmhoeh7lpno0g13h5vup9g.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDXWmVFwi2PcH8xTPayS0V2eRZoACOtoTU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1069676431968-44rjs1aucftmhoeh7lpno0g13h5vup9g.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1069676431968:android:a5f645acae76293fde1105",
+        "android_client_info": {
+          "package_name": "io.appfactory.veilcam.debug"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1069676431968-44rjs1aucftmhoeh7lpno0g13h5vup9g.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDXWmVFwi2PcH8xTPayS0V2eRZoACOtoTU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1069676431968-44rjs1aucftmhoeh7lpno0g13h5vup9g.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

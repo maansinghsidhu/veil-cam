@@ -1,0 +1,1 @@
+Blur faces, plates, PII & strip EXIF GPS offline. Open source, zero ads.

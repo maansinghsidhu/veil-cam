@@ -1,0 +1,465 @@
+package io.appfactory.veilcam.ui.screens.vault
+
+import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.FileDownload
+import androidx.compose.material.icons.filled.FileUpload
+import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.veilcam.domain.model.RedactionPreset
+import io.appfactory.veilcam.domain.model.RedactionStyle
+import io.appfactory.veilcam.domain.model.ScrubAuditRecord
+import io.appfactory.veilcam.ui.theme.MonoTelemetryLarge
+import io.appfactory.veilcam.ui.theme.MonoTelemetrySmall
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+@Composable
+fun VaultScreen(
+    viewModel: VaultViewModel,
+    onApplyPresetToStudio: (RedactionPreset) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    val importJsonLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) viewModel.importBackupUri(uri)
+        }
+
+    LaunchedEffect(state.pendingBackupShareUri) {
+        val uri = state.pendingBackupShareUri ?: return@LaunchedEffect
+        val share =
+            Intent(Intent.ACTION_SEND).apply {
+                type = "application/json"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+        context.startActivity(Intent.createChooser(share, "Export VeilCam Vault JSON"))
+        viewModel.consumePendingBackupShareUri()
+    }
+
+    LazyColumn(
+        modifier = modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        item {
+            VaultHeader(statusMessage = state.statusMessage)
+        }
+        item {
+            LedgerSummaryCard(state = state)
+        }
+        item {
+            VaultBackupRow(
+                onExportJson = viewModel::exportBackupJson,
+                onImportJson = { importJsonLauncher.launch(arrayOf("application/json", "*/*")) },
+            )
+        }
+        item {
+            PresetsSectionHeader(onAddPreset = { viewModel.setCreateDialogVisible(true) })
+        }
+        items(state.presets, key = { it.presetId }) { preset ->
+            PresetCard(
+                preset = preset,
+                isActive = preset.presetId == state.activePresetId,
+                onActivate = {
+                    viewModel.selectPreset(preset)
+                    onApplyPresetToStudio(preset)
+                },
+                onDelete = { viewModel.deletePreset(preset.presetId) },
+            )
+        }
+        item {
+            HistorySectionHeader(
+                hasHistory = state.history.isNotEmpty(),
+                onClearAll = viewModel::clearHistory,
+            )
+        }
+        if (state.history.isEmpty()) {
+            item { EmptyHistoryCard() }
+        } else {
+            items(state.history, key = { it.id }) { item ->
+                HistoryRow(record = item, onDelete = { viewModel.deleteHistoryItem(item.id) })
+            }
+        }
+    }
+
+    if (state.showCreatePresetDialog) {
+        CreatePresetDialog(
+            onCreate = viewModel::createPreset,
+            onDismiss = { viewModel.setCreateDialogVisible(false) },
+        )
+    }
+}
+
+@Composable
+private fun VaultHeader(statusMessage: String?) {
+    Text(text = "Audit Vault", style = MaterialTheme.typography.headlineMedium)
+    Text(
+        text = "Zero-image local telemetry ledger & reusable EXIF/redaction presets",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    statusMessage?.let { msg ->
+        Spacer(Modifier.height(6.dp))
+        Text(text = msg, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+    }
+}
+
+@Composable
+private fun VaultBackupRow(onExportJson: () -> Unit, onImportJson: () -> Unit) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        OutlinedButton(onClick = onExportJson, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+            Icon(Icons.Default.FileUpload, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text("Export JSON")
+        }
+        OutlinedButton(onClick = onImportJson, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+            Icon(Icons.Default.FileDownload, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text("Import JSON")
+        }
+    }
+}
+
+@Composable
+private fun PresetsSectionHeader(onAddPreset: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text = "Redaction Presets", style = MaterialTheme.typography.titleLarge)
+        TextButton(onClick = onAddPreset, modifier = Modifier.heightIn(min = 48.dp)) {
+            Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(4.dp))
+            Text("New Preset")
+        }
+    }
+}
+
+@Composable
+private fun HistorySectionHeader(hasHistory: Boolean, onClearAll: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text = "Scrub History", style = MaterialTheme.typography.titleLarge)
+        if (hasHistory) {
+            TextButton(onClick = onClearAll, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text("Clear All", color = MaterialTheme.colorScheme.secondary)
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmptyHistoryCard() {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = RoundedCornerShape(14.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(
+            text = "No scrub sessions recorded yet. Clean a photo in Studio to start your privacy ledger.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(16.dp),
+        )
+    }
+}
+
+@Composable
+private fun LedgerSummaryCard(state: VaultUiState) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = RoundedCornerShape(16.dp),
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp)),
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Default.Shield, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.width(8.dp))
+                Text("Cumulative Privacy Protection", style = MaterialTheme.typography.titleMedium)
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column {
+                    Text(
+                        text = state.telemetry.totalGpsLeaksBlocked.toString(),
+                        style = MonoTelemetryLarge,
+                        color = MaterialTheme.colorScheme.secondary,
+                    )
+                    Text("GPS Blocked", style = MaterialTheme.typography.labelSmall)
+                }
+                Column {
+                    Text(
+                        state.telemetry.totalExifTagsRemoved.toString(),
+                        style = MonoTelemetryLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Text("EXIF Stripped", style = MaterialTheme.typography.labelSmall)
+                }
+                Column {
+                    Text(
+                        state.telemetry.totalRedactionRegions.toString(),
+                        style = MonoTelemetryLarge,
+                        color = MaterialTheme.colorScheme.tertiary,
+                    )
+                    Text("Regions Veiled", style = MaterialTheme.typography.labelSmall)
+                }
+                Column {
+                    Text(state.telemetry.totalPhotosScrubbed.toString(), style = MonoTelemetryLarge)
+                    Text("Files", style = MaterialTheme.typography.labelSmall)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PresetCard(preset: RedactionPreset, isActive: Boolean, onActivate: () -> Unit, onDelete: () -> Unit) {
+    Surface(
+        color =
+        if (isActive) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainer
+        },
+        shape = RoundedCornerShape(14.dp),
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .border(
+                1.dp,
+                if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                RoundedCornerShape(14.dp),
+            )
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(onClick = onActivate),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = preset.name,
+                    style = MaterialTheme.typography.titleSmall,
+                    color =
+                    if (isActive) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
+                )
+                Text(
+                    text =
+                    "${preset.redactionStyle.label} (${preset.blurRadius}%) · " +
+                        "${preset.defaultExportFormat.name} · GPS Strip: ${preset.stripGps}",
+                    style = MonoTelemetrySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (!preset.presetId.startsWith("preset_social") &&
+                !preset.presetId.startsWith("preset_marketplace") &&
+                !preset.presetId.startsWith("preset_lockdown")
+            ) {
+                IconButton(onClick = onDelete, modifier = Modifier.size(48.dp)) {
+                    Icon(Icons.Default.Delete, contentDescription = "Delete preset ${preset.name}")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HistoryRow(record: ScrubAuditRecord, onDelete: () -> Unit) {
+    val formatter = remember { SimpleDateFormat("MMM d, HH:mm", Locale.getDefault()) }
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = RoundedCornerShape(12.dp),
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp)),
+    ) {
+        Row(
+            modifier = Modifier.padding(start = 14.dp, top = 10.dp, bottom = 10.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = record.sourceName,
+                        style = MaterialTheme.typography.titleSmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = record.mediaType,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+                Text(
+                    text =
+                    "${formatter.format(Date(record.timestampMs))} · " +
+                        "${record.exifTagsStripped} EXIF · ${record.totalMasksApplied} masks" +
+                        if (record.gpsLeakBlocked) " · GPS BLOCKED" else "",
+                    style = MonoTelemetrySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            IconButton(onClick = onDelete, modifier = Modifier.size(48.dp)) {
+                Icon(Icons.Default.Delete, contentDescription = "Delete audit item ${record.sourceName}")
+            }
+        }
+    }
+}
+
+@Composable
+private fun CreatePresetDialog(onCreate: (CreatePresetRequest) -> Unit, onDismiss: () -> Unit) {
+    var name by remember { mutableStateOf("") }
+    var style by remember { mutableStateOf(RedactionStyle.PIXELATE) }
+    var stripCamera by remember { mutableStateOf(true) }
+    var detectFaces by remember { mutableStateOf(true) }
+    var detectPlates by remember { mutableStateOf(false) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("New Redaction Preset") },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text("Preset Name") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    RedactionStyle.entries.forEach { option ->
+                        FilterChip(
+                            selected = style == option,
+                            onClick = { style = option },
+                            label = { Text(option.label, maxLines = 1) },
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        )
+                    }
+                }
+                DialogSwitchRow("Strip Camera Make/Model", stripCamera) { stripCamera = it }
+                DialogSwitchRow("Auto-Detect Faces", detectFaces) { detectFaces = it }
+                DialogSwitchRow("Auto-Detect Plates", detectPlates) { detectPlates = it }
+            }
+        },
+        confirmButton = {
+            Button(onClick = {
+                onCreate(
+                    CreatePresetRequest(
+                        name = name,
+                        style = style,
+                        intensity = 70,
+                        stripGps = true,
+                        stripCameraModel = stripCamera,
+                        detectFaces = detectFaces,
+                        detectPlates = detectPlates,
+                        detectText = false,
+                    ),
+                )
+            }) {
+                Text("Save Preset")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel")
+            }
+        },
+    )
+}
+
+@Composable
+private fun DialogSwitchRow(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    Row(
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.weight(1f).padding(end = 12.dp),
+        )
+        Switch(checked = checked, onCheckedChange = null)
+    }
+}

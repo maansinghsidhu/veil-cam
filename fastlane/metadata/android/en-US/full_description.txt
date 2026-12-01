@@ -1,0 +1,29 @@
+VeilCam is an auto face blur privacy editor and photo metadata scrubber built for sharing without leaking location or identity. Blur face, license plate, or photo text offline, censor screenshots before posting, and remove EXIF metadata from any photo with no ads and no account required.
+
+Whether you share photos from Camera, Gallery, Signal, or WhatsApp, VeilCam intercepts your share sheet, strips hidden GPS coordinates, camera serial numbers, timestamps, XMP packets, and embedded thumbnails, and shows a transparent Before -> After Metadata Diff Report before you forward or save.
+
+FREE OFFLINE CORE (UNLIMITED, ZERO WATERMARKS)
+• Irreversible Manual Redaction: Draw custom masks using Gaussian Blur, Mosaic Pixelation, Solid Blackout bars, or Cryptographic Noise with adjustable intensity, undo/redo, and Hold-to-Peek original loupe.
+• Auto-Face Blur Privacy Editor: On-device face detection finds faces automatically with interactive tap-to-toggle masks and accessible chip controls.
+• Photo Metadata Scrubber & Share: One-tap Full Wipe removes GPS latitude/longitude/altitude, camera make/model, body & lens serial numbers, MakerNote, XMP/IPTC, and EXIF thumbnails with a live Before -> After Diff Report.
+• Full-Resolution Clean Export: Export clean JPEG, PNG, or WebP images with zero watermarks or resolution caps.
+• Instant Sample Photo Lab & Privacy Vault: Test redaction and EXIF scrubbing in 2 seconds with a synthetic sample image, save custom presets, review your local scrub audit log, and export/import offline JSON Vault backups.
+
+PRO STUDIO TOOLS (100% ON-DEVICE PIPELINES)
+• Multi-Class Auto-Redaction: Automatically detect License Plates, QR Codes & Barcodes, and sensitive PII text (emails, phone numbers, Luhn-checked payment card numbers, SSNs, street addresses, and API tokens) to censor screenshots and redact text offline.
+• Batch Photo Scrubber: Scrub and redact up to 50 photos in a single memory-safe Share-Sheet or picker pass.
+• Granular EXIF Policy Presets: Choose Full Wipe, Marketplace Safe (strips GPS, serials, owner, XMP, and thumbnails while preserving capture date & orientation), or Lockdown Re-encode (re-encodes raw pixels into a clean container with zero metadata segments).
+• Local Video Veil (MP4): Frame-by-frame local MP4 redaction with static masks or per-frame face and license plate tracking, H.264 re-encoding, audio remuxing, and container GPS metadata removal.
+• Runtime Free <-> Pro Preview: Try every Pro pipeline locally via the Preview toggle in Settings.
+
+NATIVE ANDROID SUPERPOWERS
+• Clean & Forward Share Target: Share single photos, videos, or up to 50 images directly from any app into VeilCam's scrubber.
+• Quick Settings Tile: Add the "Scrub Photo" tile to your notification shade for 1-tap photo picking and EXIF wiping.
+• Privacy Shield Glance Widget: Track GPS Leaks Blocked, EXIF Tags Stripped, and Photos Scrubbed on your home screen with 1-tap Scrub & Batch actions.
+• App Shortcuts: Jump straight to Scrub Photo, Batch Scrub, or Video Veil from your launcher.
+
+OPEN-SOURCE PRIVACY GUARANTEE
+• 100% Open Source under the Apache License 2.0.
+• Zero ads, zero trackers, and zero mandatory sign-up walls.
+• FOSS builds (F-Droid, IzzyOnDroid, GitHub Releases) strip INTERNET and ACCESS_NETWORK_STATE permissions completely and run exclusively on open-source on-device engines (Tesseract 5, ZXing, and AOSP FaceDetector).
+• Optional Google sign-in and tenant-isolated preset/telemetry sync are available only when explicitly triggered in Google Play builds—raw photos and redacted pixels never leave your device.

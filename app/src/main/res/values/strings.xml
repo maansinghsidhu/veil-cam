@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VeilCam</string>
+    <string name="share_clean_forward">Clean &amp; Forward</string>
+    <string name="share_batch_scrub">Batch Scrub (VeilCam)</string>
+    <string name="tile_label">Scrub Photo</string>
+    <string name="widget_label">VeilCam Privacy Shield</string>
+    <string name="widget_description">Shows stripped GPS and EXIF tracker leaks with 1-tap photo redaction.</string>
+    <string name="shortcut_scrub_short">Scrub Photo</string>
+    <string name="shortcut_scrub_long">Scrub Photo &amp; Strip EXIF</string>
+    <string name="shortcut_batch_short">Batch Scrub</string>
+    <string name="shortcut_batch_long">Batch Scrub up to 50 Photos</string>
+    <string name="shortcut_video_short">Video Veil</string>
+    <string name="shortcut_video_long">Redact Local MP4 Video</string>
+</resources>
