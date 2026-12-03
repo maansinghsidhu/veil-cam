@@ -1,0 +1,25 @@
+appId: io.appfactory.veilcam
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "VeilCam"
+    timeout: 15000
+- assertVisible: "Pick Photo from Device"
+- takeScreenshot: "01-studio-empty-tray"
+- scrollUntilVisible:
+    element: "Sample Lab"
+    direction: DOWN
+- tapOn: "Sample Lab"
+- extendedWaitUntil:
+    visible: "Clean & Forward"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: ".*EXIF LEAKS.*"
+    timeout: 15000
+- takeScreenshot: "02-studio-workbench-redaction"
+- tapOn: ".*EXIF LEAKS.*"
+- extendedWaitUntil:
+    visible: "Before -> After Metadata Diff"
+    timeout: 10000
+- assertVisible: "Before -> After Metadata Diff"

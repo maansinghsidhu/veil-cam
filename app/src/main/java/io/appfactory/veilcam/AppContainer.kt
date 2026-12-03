@@ -10,6 +10,7 @@ import io.appfactory.veilcam.domain.video.VideoRedactionPipeline
 import io.appfactory.veilcam.platform.AccountAuthRepository
 import io.appfactory.veilcam.platform.CloudSyncRepository
 import io.appfactory.veilcam.platform.EntitlementRepository
+import io.appfactory.veilcam.platform.InAppReviewHelper
 import io.appfactory.veilcam.platform.LocalPreviewEntitlementRepository
 import io.appfactory.veilcam.platform.PlatformFactory
 import io.appfactory.veilcam.platform.VisionAnalyzer
@@ -43,6 +44,9 @@ class AppContainer(context: Context) {
     }
     val visionAnalyzer: VisionAnalyzer by lazy {
         PlatformFactory.createVisionAnalyzer(appContext)
+    }
+    val inAppReviewHelper: InAppReviewHelper by lazy {
+        PlatformFactory.createInAppReviewHelper()
     }
     val bitmapEngine: RedactionBitmapEngine by lazy {
         RedactionBitmapEngine(appContext)
