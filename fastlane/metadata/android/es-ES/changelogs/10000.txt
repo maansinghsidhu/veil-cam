@@ -1,0 +1,6 @@
+VeloCam v1.0.0 — Lanzamiento inicial de código abierto:
+- Estudio oscuro offline con desenfoque, mosaico, tachado y ruido + lupa original
+- Detección automática de rostros + Pro para matrículas, PII y QR/barras
+- Borrado EXIF/GPS/XMP/MakerNote con comparativa Antes -> Después
+- Limpieza por lotes (hasta 50 fotos) y video MP4 local
+- Destino de compartir limpio, mosaico rápido, widget y accesos directos

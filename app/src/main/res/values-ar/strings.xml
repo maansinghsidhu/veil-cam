@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">فيل كام</string>
+    <string name="share_clean_forward">تنظيف وإعادة توجيه</string>
+    <string name="share_batch_scrub">تنظيف جماعي (فيل كام)</string>
+    <string name="tile_label">تنظيف صورة</string>
+    <string name="tile_subtitle">حذف GPS والتعتيم</string>
+    <string name="widget_label">درع خصوصية فيل كام</string>
+    <string name="widget_description">يعرض تسريبات GPS وEXIF المحذوفة مع تنقيح الصور بنقرة واحدة.</string>
+    <string name="widget_header_title">درع فيل كام</string>
+    <string name="widget_scrubbed_count">%1$d تم تنظيفها</string>
+    <string name="widget_btn_batch">دفعة</string>
+    <string name="shortcut_scrub_short">تنظيف صورة</string>
+    <string name="shortcut_scrub_long">تعتيم الصورة وحذف EXIF</string>
+    <string name="shortcut_batch_short">تنظيف جماعي</string>
+    <string name="shortcut_batch_long">تنظيف حتى 50 صورة دفعة واحدة</string>
+    <string name="shortcut_video_short">حجب الفيديو</string>
+    <string name="shortcut_video_long">تعتيم فيديو MP4 محلي</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">الاستوديو</string>
+    <string name="nav_pipeline">الدفعات والفيديو</string>
+    <string name="nav_vault">الخزنة</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Shared Metrics, Actions & Badges -->
+    <string name="metric_gps_blocked">GPS محجوب</string>
+    <string name="metric_exif_stripped">EXIF محذوف</string>
+    <string name="metric_cleaned">تم تنظيفها</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="state_on">مفعل</string>
+    <string name="state_off">معطل</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_preview">معاينة PRO</string>
+    <string name="badge_free_edition">الإصدار المجاني</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="cd_percent_value">%1$d بالمئة</string>
+
+    <!-- Domain Enums -->
+    <string name="style_blur">تمويه</string>
+    <string name="style_mosaic">فسيفساء</string>
+    <string name="style_blackout">تعتيم أسود</string>
+    <string name="style_noise">تشويش</string>
+
+    <string name="category_manual">يدوي</string>
+    <string name="category_face">وجه</string>
+    <string name="category_plate">لوحة</string>
+    <string name="category_pii">بيانات شخصية</string>
+    <string name="category_qr">QR / باركود</string>
+
+    <string name="policy_full_wipe_label">مسح شامل</string>
+    <string name="policy_full_wipe_desc">يزيل جميع إحداثيات GPS والأرقام التسلسلية للكاميرا والتواريخ وحزم XMP والصور المصغرة.</string>
+    <string name="policy_marketplace_safe_label">آمن للبيع</string>
+    <string name="policy_marketplace_safe_desc">يزيل GPS والأرقام التسلسلية والمالك وXMP والصور المصغرة مع إبقاء التاريخ والاتجاه.</string>
+    <string name="policy_lockdown_label">إعادة ترميز صارمة</string>
+    <string name="policy_lockdown_desc">يعيد ترميز وحدات البكسل في حاوية نظيفة خالية تمامًا من أي بيانات وصفية أو صور مصغرة.</string>
+
+    <string name="risk_critical">حرج</string>
+    <string name="risk_high">مرتفع</string>
+    <string name="risk_medium">متوسط</string>
+    <string name="risk_low">معلومة</string>
+
+    <string name="theme_darkroom">الغرفة المظلمة</string>
+    <string name="theme_silver_paper">ورق فضي</string>
+    <string name="theme_system">النظام</string>
+
+    <string name="pipeline_mode_batch">دفعة (حتى 50)</string>
+    <string name="pipeline_mode_video">حجب MP4</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">لغة النظام الافتراضية</string>
+    <string name="settings_language_title">اللغة</string>
+    <string name="settings_language_change">تغيير</string>
+    <string name="settings_language_dialog_title">اختر اللغة</string>
+
+    <!-- Darkroom Canvas & Mask Chips -->
+    <string name="cd_darkroom_workbench_photo">صورة طاولة التعتيم في الغرفة المظلمة</string>
+    <string name="studio_peeking_original">معاينة الأصل</string>
+    <string name="mask_state_masked">مخفي</string>
+    <string name="mask_state_visible">مرئي</string>
+    <string name="cd_mask_chip_toggle">%1$s %2$s، %3$s. اضغط للتبديل.</string>
+    <string name="mask_unmasked">غير مخفي</string>
+    <string name="cd_remove_mask">إزالة قناع %1$s</string>
+
+    <!-- Metadata Diff Sheet -->
+    <string name="diff_exif_scrub_policy">سياسة مسح EXIF</string>
+    <string name="diff_empty_message">لم يتم العثور على GPS أو أرقام تسلسلية أو XMP أو وسوم EXIF مخفية في هذا الملف.</string>
+    <string name="diff_sheet_title">مقارنة البيانات الوصفية قبل -&gt; بعد</string>
+    <string name="diff_badge_stripped">تم مسح %1$d</string>
+    <string name="diff_badge_clean">نظيف</string>
+    <string name="cd_pro_feature">ميزة Pro</string>
+    <string name="cd_critical_privacy_leak">تسريب خصوصية حرج</string>
+    <string name="diff_entry_category_risk">%1$s · %2$s</string>
+
+    <!-- Pro Preview Sheet -->
+    <string name="pro_sheet_title">استوديو فيل كام Pro</string>
+    <string name="pro_sheet_requested">الميزة المطلوبة: %1$s</string>
+    <string name="pro_sheet_intro">يوفر الإصدار المجاني تمويهًا وفسيفساء وتعتيمًا يدويًا غير محدود دون اتصال، وكشفًا تلقائيًا للوجوه، وتصديرًا بالدقة الكاملة، ومسح EXIF. يضيف Pro ذكاءً اصطناعيًا متعدد الفئات:</string>
+    <string name="pro_bullet_1">حجب تلقائي للوحات السيارات والنصوص الحساسة (البريد/الهاتف/البطاقة/العنوان) ورموز QR/الباركود</string>
+    <string name="pro_bullet_2">تنظيف جماعي عبر قائمة المشاركة (حتى 50 صورة في المرة الواحدة)</string>
+    <string name="pro_bullet_3">إعدادات EXIF دقيقة: آمن للبيع وإعادة ترميز صارمة بدون فقدان</string>
+    <string name="pro_bullet_4">تعتيم محلي إطارًا بإطار لفيديو MP4 وإزالة بيانات الموقع</string>
+    <string name="pro_btn_unlock">فتح فيل كام Pro</string>
+    <string name="pro_btn_enable_preview">تفعيل معاينة Pro (وضع الاختبار المجاني)</string>
+    <string name="pro_btn_continue_free">المتابعة بالإصدار المجاني</string>
+
+    <!-- Studio Empty Tray & Workbench -->
+    <string name="studio_subtitle">غرفة مظلمة واستوديو خصوصية بدون إنترنت</string>
+    <string name="studio_contact_tray_title">منصة التعتيم السريع</string>
+    <string name="studio_contact_tray_desc">حمّل أي صورة لإخفاء الوجوه تلقائيًا، ومسح بيانات GPS/EXIF/XMP المخفية، وإرسال نسخة نظيفة بالدقة الكاملة بدون علامة مائية.</string>
+    <string name="studio_btn_pick_photo">اختر صورة من الجهاز</string>
+    <string name="studio_btn_camera">الكاميرا</string>
+    <string name="studio_btn_sample_lab">صورة تجريبية</string>
+    <string name="studio_share_banner_title">هدف المشاركة النظيفة</string>
+    <string name="studio_share_banner_desc">شارك أي صورة أو مجموعة صور مباشرة من الكاميرا أو المعرض أو Signal أو واتساب إلى فيل كام لمسح البيانات الوصفية وإعادة الإرسال بأمان.</string>
+
+    <string name="share_chooser_clean_forward">تنظيف وإعادة توجيه عبر فيل كام</string>
+    <string name="studio_busy_scrubbing">جارٍ مسح EXIF والبكسلات…</string>
+    <string name="studio_busy_scanning">جارٍ الفحص على الجهاز…</string>
+    <string name="cd_close_photo">إغلاق الصورة</string>
+    <string name="cd_undo_redaction">تراجع عن التعتيم</string>
+    <string name="cd_redo_redaction">إعادة التعتيم</string>
+    <string name="cd_inspect_exif_diff">فحص %1$d من تسريبات EXIF قبل وبعد</string>
+    <string name="studio_exif_leaks_diff">%1$d تسريبات EXIF · الفرق</string>
+    <string name="studio_exif_clean_diff">EXIF نظيف · الفرق</string>
+    <string name="cd_loupe_peek">اضغط مطولًا أو انقر لرؤية الصورة الأصلية دون تعتيم</string>
+    <string name="cd_loupe_peek_action">تبديل معاينة الصورة الأصلية</string>
+    <string name="studio_strength_label">الشدة</string>
+    <string name="cd_redaction_strength">شدة التعتيم</string>
+    <string name="scan_chip_faces">الوجوه</string>
+    <string name="scan_chip_plates">اللوحات</string>
+    <string name="scan_chip_plates_pro">اللوحات · PRO</string>
+    <string name="scan_chip_pii_qr">PII و QR</string>
+    <string name="scan_chip_pii_qr_pro">PII و QR · PRO</string>
+    <string name="scan_chip_drawing_box">رسم مربع</string>
+    <string name="scan_chip_draw_box">+ رسم مربع</string>
+    <string name="studio_btn_save_clean">حفظ نظيفة</string>
+
+    <string name="studio_status_generating_sample">جارٍ إنشاء عينة الغرفة المظلمة…</string>
+    <string name="studio_status_sample_failed">فشل إنشاء العينة</string>
+    <string name="studio_status_faces_detected">تم اكتشاف %1$d وجهًا تلقائيًا. انقر للتبديل.</string>
+    <string name="studio_status_loaded_ready">تم تحميل %1$s • جاهزة للتعتيم.</string>
+    <string name="studio_status_open_failed">تعذر فتح الصورة.</string>
+    <string name="pro_feature_plates">فحص تلقائي للوحات السيارات</string>
+    <string name="pro_feature_pii_qr">تعتيم تلقائي للبيانات الشخصية وQR</string>
+    <string name="studio_status_detection_unavailable">الكشف غير متاح على هذا الإطار.</string>
+    <string name="studio_status_added_regions">تمت إضافة %1$d منطقة مكتشفة تلقائيًا.</string>
+    <string name="studio_status_no_additional_regions">لم يتم اكتشاف مناطق إضافية.</string>
+    <string name="studio_status_applied_preset">تم تطبيق الإعداد المسبق \'%1$s\'.</string>
+    <string name="studio_status_preset_active">الإعداد المسبق \'%1$s\' مفعل.</string>
+    <string name="studio_status_removed_mask">تمت إزالة القناع.</string>
+    <string name="studio_manual_box_label">مربع #%1$d</string>
+    <string name="studio_status_added_manual">تمت إضافة مربع تعتيم يدوي.</string>
+    <string name="studio_status_scrubbed_summary">تم مسح %1$d وسم EXIF، و%2$d قناع</string>
+    <string name="studio_status_saved_gallery_suffix"> • حُفظت في Pictures/VeilCam</string>
+    <string name="studio_status_export_failed">فشل التصدير.</string>
+    <string name="studio_status_pro_enabled">تم تفعيل معاينة Pro — جميع أدوات الذكاء والدفعات جاهزة.</string>
+
+    <!-- Batch & Video Pipeline -->
+    <string name="pipeline_title">الدفعات وحجب MP4</string>
+    <string name="pipeline_subtitle">تنظيف جماعي دون اتصال وتعتيم إطارات MP4</string>
+    <string name="pipeline_batch_queue_title">قائمة انتظار الصور</string>
+    <string name="pipeline_queue_count">%1$d / %2$d</string>
+    <string name="pipeline_btn_pick_batch">اختر حتى 50 صورة</string>
+    <string name="pipeline_btn_replace_batch">استبدال القائمة (%1$d محددة)</string>
+    <string name="pipeline_save_to_gallery">حفظ النسخ في Pictures/VeilCam</string>
+    <string name="pipeline_batch_progress">%1$d/%2$d • %3$s</string>
+    <string name="pipeline_btn_scrub_queue">تنظيف القائمة دون اتصال</string>
+    <string name="pipeline_btn_unlock_batch">فتح التنظيف الجماعي (معاينة Pro)</string>
+    <string name="pipeline_batch_empty_hint">اختر صورة واحدة على الأقل أعلاه لتفعيل التنظيف الجماعي.</string>
+    <string name="pipeline_batch_complete">اكتملت الدفعة: %1$d/%2$d نظيفة</string>
+    <string name="pipeline_batch_stats">EXIF محذوف: %1$d · GPS محجوب: %2$d · الأقنعة: %3$d</string>
+    <string name="share_chooser_forward_batch">إعادة توجيه الدفعة النظيفة</string>
+    <string name="pipeline_btn_share_batch">مشاركة جميع الصور النظيفة (%1$d)</string>
+    <string name="pipeline_video_title">تعتيم إطارات MP4 محليًا</string>
+    <string name="pipeline_btn_pick_video">اختر فيديو MP4 محلي</string>
+    <string name="pipeline_video_gps_present">بيانات GPS موجودة</string>
+    <string name="pipeline_video_no_gps">لا يوجد وسم GPS</string>
+    <string name="cd_video_playback_position">موضع تشغيل الفيديو</string>
+    <string name="cd_video_position_of">%1$s من %2$s</string>
+    <string name="pipeline_btn_scan_frame">فحص الإطار</string>
+    <string name="pipeline_chip_track_faces">تتبع الوجوه</string>
+    <string name="pipeline_video_encoding">جارٍ ترميز الإطار %1$d/%2$d…</string>
+    <string name="pipeline_btn_export_video">تصدير MP4 نظيف</string>
+    <string name="pipeline_btn_unlock_video">فتح حجب الفيديو (معاينة Pro)</string>
+    <string name="pipeline_video_ready">فيديو MP4 نظيف جاهز (%1$d إطار · تم مسح البيانات)</string>
+    <string name="share_chooser_redacted_mp4">مشاركة MP4 محجوب</string>
+    <string name="pipeline_btn_share_video">مشاركة MP4 نظيف</string>
+    <string name="pro_feature_batch">تنظيف جماعي (حتى 50 صورة)</string>
+    <string name="pro_feature_video">تعتيم فيديو MP4 محلي</string>
+    <string name="pipeline_batch_source_name">دفعة (%1$d صورة)</string>
+    <string name="pipeline_error_batch_failed">فشلت الدفعة.</string>
+    <string name="pipeline_error_permission_denied">تم رفض الإذن.</string>
+    <string name="pipeline_error_video_inspect">تعذر فحص فيديو MP4.</string>
+    <string name="pipeline_error_video_encode">ترميز الفيديو غير متاح على هذا الجهاز.</string>
+    <string name="pipeline_video_track_label">تتبع #%1$d</string>
+
+    <!-- Audit Vault -->
+    <string name="share_chooser_export_vault">تصدير JSON خزنة فيل كام</string>
+    <string name="vault_title">خزنة التدقيق</string>
+    <string name="vault_subtitle">سجل محلي بدون صور وإعدادات EXIF وتعتيم قابلة لإعادة الاستخدام</string>
+    <string name="vault_btn_export_json">تصدير JSON</string>
+    <string name="vault_btn_import_json">استيراد JSON</string>
+    <string name="vault_presets_header">إعدادات التعتيم المسبقة</string>
+    <string name="vault_btn_new_preset">جديد</string>
+    <string name="vault_history_header">سجل التنظيف</string>
+    <string name="vault_btn_clear_all">مسح الكل</string>
+    <string name="vault_empty_history">لا توجد جلسات مسجلة بعد. نظّف صورة في الاستوديو لبدء سجل الخصوصية.</string>
+    <string name="vault_ledger_title">حماية الخصوصية التراكمية</string>
+    <string name="vault_metric_regions_veiled">مناطق محجوبة</string>
+    <string name="vault_metric_files">ملفات</string>
+    <string name="vault_preset_summary">%1$s (%2$d%%) · %3$s · مسح GPS: %4$s</string>
+    <string name="cd_delete_preset">حذف الإعداد المسبق %1$s</string>
+    <string name="vault_history_meta">%1$s · %2$d EXIF · %3$d أقنعة</string>
+    <string name="vault_history_gps_blocked"> · تم حجب GPS</string>
+    <string name="cd_delete_audit_item">حذف السجل %1$s</string>
+    <string name="vault_dialog_new_preset_title">إعداد تعتيم مسبق جديد</string>
+    <string name="vault_dialog_preset_name_label">اسم الإعداد المسبق</string>
+    <string name="vault_dialog_strip_camera">حذف نوع وموديل الكاميرا</string>
+    <string name="vault_dialog_detect_faces">كشف الوجوه تلقائيًا</string>
+    <string name="vault_dialog_detect_plates">كشف اللوحات تلقائيًا</string>
+    <string name="vault_dialog_save_preset">حفظ الإعداد</string>
+    <string name="vault_status_activated_preset">تم تفعيل \'%1$s\'.</string>
+    <string name="vault_default_custom_preset_name">إعداد مخصص</string>
+    <string name="vault_status_saved_preset">تم حفظ الإعداد \'%1$s\'.</string>
+    <string name="vault_status_deleted_preset">تم حذف الإعداد المسبق.</string>
+    <string name="vault_status_history_cleared">تم مسح سجل التدقيق.</string>
+    <string name="vault_status_exported_json">تم تصدير JSON للإعدادات والسجل.</string>
+    <string name="vault_error_export_failed">فشل التصدير.</string>
+    <string name="vault_error_read_backup">تعذرت قراءة ملف النسخة الاحتياطية.</string>
+    <string name="vault_status_imported_records">تم استيراد %1$d سجل.</string>
+    <string name="vault_error_invalid_backup">ملف JSON للنسخ الاحتياطي غير صالح.</string>
+
+    <!-- Studio Settings -->
+    <string name="settings_title">إعدادات الاستوديو</string>
+    <string name="settings_tier_title">الفئة ومعاينة Pro</string>
+    <string name="settings_billing_live">فوترة PLAY نشطة</string>
+    <string name="settings_billing_off">الفوترة متوقفة (وضع الاختبار)</string>
+    <string name="settings_tier_desc">بدّل بين المجاني ومعاينة Pro أثناء التشغيل لاختبار اللوحات والبيانات الشخصية وQR والدفعات حتى 50 صورة وسياسات EXIF وحجب MP4.</string>
+    <string name="settings_tier_free">الفئة المجانية</string>
+    <string name="settings_tier_pro">معاينة Pro</string>
+    <string name="settings_appearance_title">مظهر الغرفة المظلمة</string>
+    <string name="settings_dynamic_color_title">الألوان الديناميكية Material You</string>
+    <string name="settings_dynamic_color_subtitle">تلوين اختياري من الخلفية (الإيقاف يحفظ ألوان الغرفة المظلمة)</string>
+    <string name="settings_haptics_title">الاهتزاز اللمسي للمصراع</string>
+    <string name="settings_haptics_subtitle">استجابة لمسية عند تبديل الأقنعة والرسم ومعاينة الأصل</string>
+    <string name="settings_defaults_title">افتراضيات التعتيم والتصدير</string>
+    <string name="settings_export_quality">جودة التصدير</string>
+    <string name="cd_export_quality">جودة التصدير</string>
+    <string name="settings_auto_scan_faces_title">فحص الوجوه تلقائيًا عند التحميل</string>
+    <string name="settings_auto_scan_faces_subtitle">تحديد الوجوه البشرية تلقائيًا عند فتح أي صورة</string>
+    <string name="settings_sync_title">مزامنة اختيارية للإعدادات</string>
+    <string name="settings_channel_tenant">القناة: %1$s · المستأجر: %2$s</string>
+    <string name="settings_foss_sync_note" formatted="false">إصدارات FOSS تعمل 100% دون اتصال وبدون خدمات Google Play أو Firebase أو أي أذونات شبكة. استخدم الخزنة -&gt; تصدير JSON للنسخ الاحتياطي.</string>
+    <string name="settings_play_sync_desc">تسجيل الدخول الاختياري عبر Google يزامن فقط الإعدادات المسبقة والإحصاءات المجمعة ضمن /tenants/%1$s/users/{uid}/...</string>
+    <string name="settings_btn_sign_in">تسجيل الدخول عبر Google (اختياري)</string>
+    <string name="settings_btn_syncing">جارٍ المزامنة…</string>
+    <string name="settings_btn_sync_presets">مزامنة الإعدادات</string>
+    <string name="settings_btn_sign_out">تسجيل الخروج</string>
+    <string name="settings_privacy_title" formatted="false">بنية خصوصية 100% على الجهاز</string>
+    <string name="settings_privacy_desc">بلا إعلانات وبلا متتبعات وبلا رفع للصور الأصلية. التمويه والفسيفساء ومسح EXIF/GPS والكشف وترميز MP4 تعمل محليًا على جهازك.</string>
+    <string name="settings_build_tenant">البناء: %1$s · المستأجر: %2$s</string>
+    <string name="settings_status_signed_in">تم تسجيل الدخول (%1$s).</string>
+    <string name="settings_status_signin_cancelled">تم إلغاء تسجيل الدخول.</string>
+    <string name="settings_status_signed_out">تم تسجيل الخروج.</string>
+    <string name="settings_status_sync_deferred">تم تأجيل المزامنة السحابية لعدم وجود اتصال.</string>
+</resources>

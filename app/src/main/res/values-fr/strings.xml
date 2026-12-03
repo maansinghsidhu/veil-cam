@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VoileCam</string>
+    <string name="share_clean_forward">Nettoyer &amp; transférer</string>
+    <string name="share_batch_scrub">Nettoyage par lot (VoileCam)</string>
+    <string name="tile_label">Nettoyer photo</string>
+    <string name="tile_subtitle">Effacer GPS &amp; voiler</string>
+    <string name="widget_label">Bouclier de confidentialité VoileCam</string>
+    <string name="widget_description">Affiche les fuites GPS et EXIF supprimées avec masquage en 1 geste.</string>
+    <string name="widget_header_title">BOUCLIER VOILECAM</string>
+    <string name="widget_scrubbed_count">%1$d NETTOYÉES</string>
+    <string name="widget_btn_batch">Lot</string>
+    <string name="shortcut_scrub_short">Nettoyer photo</string>
+    <string name="shortcut_scrub_long">Nettoyer photo &amp; effacer EXIF</string>
+    <string name="shortcut_batch_short">Par lot</string>
+    <string name="shortcut_batch_long">Nettoyer jusqu\'à 50 photos</string>
+    <string name="shortcut_video_short">Voile vidéo</string>
+    <string name="shortcut_video_long">Masquer une vidéo MP4 locale</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">Studio</string>
+    <string name="nav_pipeline">Lot &amp; vidéo</string>
+    <string name="nav_vault">Coffre</string>
+    <string name="nav_settings">Paramètres</string>
+
+    <!-- Shared Metrics, Actions & Badges -->
+    <string name="metric_gps_blocked">GPS bloqués</string>
+    <string name="metric_exif_stripped">EXIF effacés</string>
+    <string name="metric_cleaned">Nettoyées</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="state_on">Activé</string>
+    <string name="state_off">Désactivé</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_preview">APERÇU PRO</string>
+    <string name="badge_free_edition">ÉDITION GRATUITE</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="cd_percent_value">%1$d pour cent</string>
+
+    <!-- Domain Enums -->
+    <string name="style_blur">Flou</string>
+    <string name="style_mosaic">Mosaïque</string>
+    <string name="style_blackout">Noircir</string>
+    <string name="style_noise">Bruit</string>
+
+    <string name="category_manual">Manuel</string>
+    <string name="category_face">Visage</string>
+    <string name="category_plate">Plaque</string>
+    <string name="category_pii">Données PII</string>
+    <string name="category_qr">QR / Code</string>
+
+    <string name="policy_full_wipe_label">Effacement complet</string>
+    <string name="policy_full_wipe_desc">Supprime coordonnées GPS, numéros de série, dates, paquets XMP et vignettes intégrées.</string>
+    <string name="policy_marketplace_safe_label">Sûr pour annonces</string>
+    <string name="policy_marketplace_safe_desc">Supprime GPS, séries, propriétaire, XMP et vignettes tout en gardant date et orientation.</string>
+    <string name="policy_lockdown_label">Réencodage strict</string>
+    <string name="policy_lockdown_desc">Réencode les pixels bruts dans un conteneur propre sans aucun segment de métadonnées.</string>
+
+    <string name="risk_critical">CRITIQUE</string>
+    <string name="risk_high">ÉLEVÉ</string>
+    <string name="risk_medium">MOYEN</string>
+    <string name="risk_low">INFO</string>
+
+    <string name="theme_darkroom">Chambre noire</string>
+    <string name="theme_silver_paper">Papier argent</string>
+    <string name="theme_system">Système</string>
+
+    <string name="pipeline_mode_batch">Lot (jusqu\'à 50)</string>
+    <string name="pipeline_mode_video">Voile MP4</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Langue du système</string>
+    <string name="settings_language_title">Langue</string>
+    <string name="settings_language_change">Modifier</string>
+    <string name="settings_language_dialog_title">Choisir la langue</string>
+
+    <!-- Darkroom Canvas & Mask Chips -->
+    <string name="cd_darkroom_workbench_photo">Photo sur le banc de masquage</string>
+    <string name="studio_peeking_original">APERÇU ORIGINAL</string>
+    <string name="mask_state_masked">masqué</string>
+    <string name="mask_state_visible">visible</string>
+    <string name="cd_mask_chip_toggle">%1$s %2$s, %3$s. Appuyez pour basculer.</string>
+    <string name="mask_unmasked">Non masqué</string>
+    <string name="cd_remove_mask">Retirer le masque %1$s</string>
+
+    <!-- Metadata Diff Sheet -->
+    <string name="diff_exif_scrub_policy">POLITIQUE DE NETTOYAGE EXIF</string>
+    <string name="diff_empty_message">Aucun GPS, numéro de série, XMP ou balise EXIF cachée détecté dans ce fichier.</string>
+    <string name="diff_sheet_title">Comparaison Avant -&gt; Après</string>
+    <string name="diff_badge_stripped">%1$d EFFACÉES</string>
+    <string name="diff_badge_clean">PROPRE</string>
+    <string name="cd_pro_feature">Fonction Pro</string>
+    <string name="cd_critical_privacy_leak">Fuite critique de confidentialité</string>
+    <string name="diff_entry_category_risk">%1$s · %2$s</string>
+
+    <!-- Pro Preview Sheet -->
+    <string name="pro_sheet_title">VoileCam Pro Studio</string>
+    <string name="pro_sheet_requested">Demandé : %1$s</string>
+    <string name="pro_sheet_intro">VoileCam Gratuit offre flou, mosaïque et bande noire illimités hors ligne, détection automatique des visages, export haute résolution et nettoyage EXIF. Pro ajoute l\'IA multiclasse et les flux :</string>
+    <string name="pro_bullet_1">Masquage auto des plaques, données PII (e-mail/tél/carte/adresse) et codes QR/barres</string>
+    <string name="pro_bullet_2">Nettoyage par lot depuis la feuille de partage (jusqu\'à 50 photos par passe)</string>
+    <string name="pro_bullet_3">Préréglages EXIF granulaires : Sûr pour annonces et Réencodage strict sans perte</string>
+    <string name="pro_bullet_4">Masquage vidéo MP4 local image par image et suppression des métadonnées</string>
+    <string name="pro_btn_unlock">Débloquer VoileCam Pro</string>
+    <string name="pro_btn_enable_preview">Activer l\'aperçu Pro (Mode QA gratuit)</string>
+    <string name="pro_btn_continue_free">Continuer en version gratuite</string>
+
+    <!-- Studio Empty Tray & Workbench -->
+    <string name="studio_subtitle">Chambre noire et studio de masquage hors ligne</string>
+    <string name="studio_contact_tray_title">Planche contact de masquage</string>
+    <string name="studio_contact_tray_desc">Chargez une photo pour masquer automatiquement les visages, effacer les données GPS/EXIF/XMP cachées et transférer une copie propre sans filigrane.</string>
+    <string name="studio_btn_pick_photo">Choisir une photo</string>
+    <string name="studio_btn_camera">Appareil</string>
+    <string name="studio_btn_sample_lab">Image test</string>
+    <string name="studio_share_banner_title">CIBLE DE PARTAGE PROPRE</string>
+    <string name="studio_share_banner_desc">Partagez une photo ou un lot directement depuis Appareil photo, Galerie, Signal ou WhatsApp vers VoileCam pour nettoyer et transférer.</string>
+
+    <string name="share_chooser_clean_forward">Nettoyer et transférer via VoileCam</string>
+    <string name="studio_busy_scrubbing">Effacement EXIF et pixels…</string>
+    <string name="studio_busy_scanning">Analyse locale en cours…</string>
+    <string name="cd_close_photo">Fermer la photo</string>
+    <string name="cd_undo_redaction">Annuler le masquage</string>
+    <string name="cd_redo_redaction">Rétablir le masquage</string>
+    <string name="cd_inspect_exif_diff">Inspecter %1$d fuites EXIF avant et après</string>
+    <string name="studio_exif_leaks_diff">%1$d FUITES EXIF · VOIR</string>
+    <string name="studio_exif_clean_diff">EXIF PROPRE · VOIR</string>
+    <string name="cd_loupe_peek">Maintenir ou appuyer pour voir l\'original non masqué</string>
+    <string name="cd_loupe_peek_action">Basculer l\'aperçu original</string>
+    <string name="studio_strength_label">INTENSITÉ</string>
+    <string name="cd_redaction_strength">Intensité du masquage</string>
+    <string name="scan_chip_faces">Visages</string>
+    <string name="scan_chip_plates">Plaques</string>
+    <string name="scan_chip_plates_pro">Plaques · PRO</string>
+    <string name="scan_chip_pii_qr">PII &amp; QR</string>
+    <string name="scan_chip_pii_qr_pro">PII &amp; QR · PRO</string>
+    <string name="scan_chip_drawing_box">Tracé actif</string>
+    <string name="scan_chip_draw_box">+ Tracer zone</string>
+    <string name="studio_btn_save_clean">Enregistrer</string>
+
+    <string name="studio_status_generating_sample">Création de l\'image test…</string>
+    <string name="studio_status_sample_failed">Échec de l\'échantillon</string>
+    <string name="studio_status_faces_detected">%1$d visage(s) détecté(s). Appuyez pour basculer.</string>
+    <string name="studio_status_loaded_ready">Chargée %1$s • Prête à masquer.</string>
+    <string name="studio_status_open_failed">Impossible d\'ouvrir l\'image.</string>
+    <string name="pro_feature_plates">Détection auto des plaques</string>
+    <string name="pro_feature_pii_qr">Masquage auto PII &amp; QR</string>
+    <string name="studio_status_detection_unavailable">Détection indisponible sur cette image.</string>
+    <string name="studio_status_added_regions">%1$d zone(s) détectée(s) ajoutée(s).</string>
+    <string name="studio_status_no_additional_regions">Aucune zone supplémentaire détectée.</string>
+    <string name="studio_status_applied_preset">Préréglage « %1$s » appliqué.</string>
+    <string name="studio_status_preset_active">Préréglage « %1$s » actif.</string>
+    <string name="studio_status_removed_mask">Masque retiré.</string>
+    <string name="studio_manual_box_label">Zone #%1$d</string>
+    <string name="studio_status_added_manual">Zone manuelle ajoutée.</string>
+    <string name="studio_status_scrubbed_summary">%1$d balise(s) EXIF effacée(s), %2$d masque(s)</string>
+    <string name="studio_status_saved_gallery_suffix"> • Enregistrée dans Pictures/VeilCam</string>
+    <string name="studio_status_export_failed">Échec de l\'export.</string>
+    <string name="studio_status_pro_enabled">Aperçu Pro activé — tous les outils IA et lots sont actifs.</string>
+
+    <!-- Batch & Video Pipeline -->
+    <string name="pipeline_title">Lot &amp; Voile MP4</string>
+    <string name="pipeline_subtitle">Nettoyage en masse hors ligne &amp; masquage vidéo MP4</string>
+    <string name="pipeline_batch_queue_title">File multi-photos</string>
+    <string name="pipeline_queue_count">%1$d / %2$d</string>
+    <string name="pipeline_btn_pick_batch">Choisir jusqu\'à 50 photos</string>
+    <string name="pipeline_btn_replace_batch">Remplacer la file (%1$d choisies)</string>
+    <string name="pipeline_save_to_gallery">Enregistrer dans Pictures/VeilCam</string>
+    <string name="pipeline_batch_progress">%1$d/%2$d • %3$s</string>
+    <string name="pipeline_btn_scrub_queue">Nettoyer la file hors ligne</string>
+    <string name="pipeline_btn_unlock_batch">Débloquer Lot (Aperçu Pro)</string>
+    <string name="pipeline_batch_empty_hint">Sélectionnez au moins une photo ci-dessus pour lancer le lot.</string>
+    <string name="pipeline_batch_complete">Lot terminé : %1$d/%2$d nettoyées</string>
+    <string name="pipeline_batch_stats">EXIF effacés : %1$d · GPS bloqués : %2$d · Masques : %3$d</string>
+    <string name="share_chooser_forward_batch">Transférer le lot nettoyé</string>
+    <string name="pipeline_btn_share_batch">Partager les %1$d photos propres</string>
+    <string name="pipeline_video_title">Masquage local vidéo MP4</string>
+    <string name="pipeline_btn_pick_video">Choisir une vidéo MP4 locale</string>
+    <string name="pipeline_video_gps_present">MÉTADONNÉES GPS PRÉSENTES</string>
+    <string name="pipeline_video_no_gps">Aucune balise GPS</string>
+    <string name="cd_video_playback_position">Position de lecture vidéo</string>
+    <string name="cd_video_position_of">%1$s sur %2$s</string>
+    <string name="pipeline_btn_scan_frame">Analyser image</string>
+    <string name="pipeline_chip_track_faces">Suivre visages</string>
+    <string name="pipeline_video_encoding">Encodage image %1$d/%2$d…</string>
+    <string name="pipeline_btn_export_video">Exporter MP4 propre</string>
+    <string name="pipeline_btn_unlock_video">Débloquer Voile MP4 (Aperçu Pro)</string>
+    <string name="pipeline_video_ready">MP4 propre prêt (%1$d images · Métadonnées effacées)</string>
+    <string name="share_chooser_redacted_mp4">Partager MP4 masqué</string>
+    <string name="pipeline_btn_share_video">Partager MP4 propre</string>
+    <string name="pro_feature_batch">Nettoyage par lot (jusqu\'à 50)</string>
+    <string name="pro_feature_video">Masquage local vidéo MP4</string>
+    <string name="pipeline_batch_source_name">Lot (%1$d photos)</string>
+    <string name="pipeline_error_batch_failed">Échec du lot.</string>
+    <string name="pipeline_error_permission_denied">Permission refusée.</string>
+    <string name="pipeline_error_video_inspect">Impossible d\'analyser la vidéo MP4.</string>
+    <string name="pipeline_error_video_encode">Encodage vidéo indisponible sur cet appareil.</string>
+    <string name="pipeline_video_track_label">Piste #%1$d</string>
+
+    <!-- Audit Vault -->
+    <string name="share_chooser_export_vault">Exporter JSON du coffre VoileCam</string>
+    <string name="vault_title">Coffre d\'audit</string>
+    <string name="vault_subtitle">Registre local sans image &amp; préréglages EXIF réutilisables</string>
+    <string name="vault_btn_export_json">Exporter JSON</string>
+    <string name="vault_btn_import_json">Importer JSON</string>
+    <string name="vault_presets_header">Préréglages de masquage</string>
+    <string name="vault_btn_new_preset">Nouveau</string>
+    <string name="vault_history_header">Historique</string>
+    <string name="vault_btn_clear_all">Tout effacer</string>
+    <string name="vault_empty_history">Aucune session enregistrée. Nettoyez une photo dans Studio pour démarrer votre registre.</string>
+    <string name="vault_ledger_title">Protection cumulée de la vie privée</string>
+    <string name="vault_metric_regions_veiled">Zones voilées</string>
+    <string name="vault_metric_files">Fichiers</string>
+    <string name="vault_preset_summary">%1$s (%2$d%%) · %3$s · Effacer GPS : %4$s</string>
+    <string name="cd_delete_preset">Supprimer préréglage %1$s</string>
+    <string name="vault_history_meta">%1$s · %2$d EXIF · %3$d masques</string>
+    <string name="vault_history_gps_blocked"> · GPS BLOQUÉ</string>
+    <string name="cd_delete_audit_item">Supprimer entrée %1$s</string>
+    <string name="vault_dialog_new_preset_title">Nouveau préréglage</string>
+    <string name="vault_dialog_preset_name_label">Nom du préréglage</string>
+    <string name="vault_dialog_strip_camera">Effacer marque/modèle d\'appareil</string>
+    <string name="vault_dialog_detect_faces">Détection auto des visages</string>
+    <string name="vault_dialog_detect_plates">Détection auto des plaques</string>
+    <string name="vault_dialog_save_preset">Enregistrer</string>
+    <string name="vault_status_activated_preset">Préréglage « %1$s » activé.</string>
+    <string name="vault_default_custom_preset_name">Préréglage personnalisé</string>
+    <string name="vault_status_saved_preset">Préréglage « %1$s » enregistré.</string>
+    <string name="vault_status_deleted_preset">Préréglage supprimé.</string>
+    <string name="vault_status_history_cleared">Historique effacé.</string>
+    <string name="vault_status_exported_json">JSON des préréglages et du registre exporté.</string>
+    <string name="vault_error_export_failed">Échec de l\'export.</string>
+    <string name="vault_error_read_backup">Impossible de lire le fichier de sauvegarde.</string>
+    <string name="vault_status_imported_records">%1$d enregistrement(s) importé(s).</string>
+    <string name="vault_error_invalid_backup">Fichier JSON de sauvegarde invalide.</string>
+
+    <!-- Studio Settings -->
+    <string name="settings_title">Paramètres du studio</string>
+    <string name="settings_tier_title">Offre &amp; Aperçu Pro</string>
+    <string name="settings_billing_live">FACTURATION PLAY ACTIVE</string>
+    <string name="settings_billing_off">FACTURATION COUPÉE (MODE QA)</string>
+    <string name="settings_tier_desc">Basculez entre Gratuit et Aperçu Pro à chaud pour tester plaques, PII/QR, lots de 50 photos, politiques granulaires et Voile MP4.</string>
+    <string name="settings_tier_free">Offre Gratuite</string>
+    <string name="settings_tier_pro">Aperçu Pro</string>
+    <string name="settings_appearance_title">Apparence chambre noire</string>
+    <string name="settings_dynamic_color_title">Couleurs dynamiques Material You</string>
+    <string name="settings_dynamic_color_subtitle">Teinte optionnelle du fond d\'écran (désactivé préserve la palette)</string>
+    <string name="settings_haptics_title">Retour haptique d\'obturateur</string>
+    <string name="settings_haptics_subtitle">Vibration tactile sur les masques, le tracé et la loupe</string>
+    <string name="settings_defaults_title">Masquage &amp; export par défaut</string>
+    <string name="settings_export_quality">Qualité d\'export</string>
+    <string name="cd_export_quality">Qualité d\'export</string>
+    <string name="settings_auto_scan_faces_title">Scanner les visages au chargement</string>
+    <string name="settings_auto_scan_faces_subtitle">Encadrer automatiquement les visages à l\'ouverture d\'une photo</string>
+    <string name="settings_sync_title">Synchronisation optionnelle</string>
+    <string name="settings_channel_tenant">Canal : %1$s · Locataire : %2$s</string>
+    <string name="settings_foss_sync_note" formatted="false">Les versions FOSS sont 100% hors ligne sans Google Play Services, sans Firebase et sans permission réseau. Utilisez Coffre -&gt; Exporter JSON pour vos sauvegardes.</string>
+    <string name="settings_play_sync_desc">La connexion Google optionnelle synchronise uniquement les préréglages et la télémétrie agrégée sous /tenants/%1$s/users/{uid}/...</string>
+    <string name="settings_btn_sign_in">Connexion avec Google (Optionnel)</string>
+    <string name="settings_btn_syncing">Synchronisation…</string>
+    <string name="settings_btn_sync_presets">Synchroniser</string>
+    <string name="settings_btn_sign_out">Déconnexion</string>
+    <string name="settings_privacy_title" formatted="false">Confidentialité 100% sur l\'appareil</string>
+    <string name="settings_privacy_desc">Zéro pub, zéro traceur, zéro envoi non masqué. Flou, mosaïque, nettoyage EXIF/GPS, détection visages/plaques/PII/QR et encodage MP4 s\'exécutent localement.</string>
+    <string name="settings_build_tenant">Version : %1$s · Locataire : %2$s</string>
+    <string name="settings_status_signed_in">Connecté (%1$s).</string>
+    <string name="settings_status_signin_cancelled">Connexion annulée.</string>
+    <string name="settings_status_signed_out">Déconnecté.</string>
+    <string name="settings_status_sync_deferred">Synchronisation différée hors ligne.</string>
+</resources>

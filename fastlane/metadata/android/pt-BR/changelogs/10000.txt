@@ -1,0 +1,6 @@
+VéuCam v1.0.0 — Lançamento inicial de código aberto:
+- Estúdio de câmara escura offline com desfoque, mosaico, tarja e ruído + lupa original
+- Detecção automática de rostos + Pro para placas, texto PII e QR/código de barras
+- Limpeza EXIF/GPS/XMP/MakerNote com relatório Antes -> Depois
+- Limpeza em lote (até 50 fotos) e ocultação local de vídeo MP4
+- Alvo de compartilhamento limpo, bloco rápido, widget e atalhos

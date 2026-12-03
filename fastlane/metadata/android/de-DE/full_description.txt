@@ -1,0 +1,29 @@
+VeilCam ist ein Offline-Datenschutz-Editor zum Verpixeln von Gesichtern und Entfernen von Foto-Metadaten, damit du Bilder teilen kannst, ohne deinen Standort oder deine Identität preiszugeben. Verpixele Gesichter, Nummernschilder oder sensiblen Text lokal, schwärze Screenshots und entferne EXIF-Daten komplett ohne Werbung oder Konto.
+
+Ob aus Kamera, Galerie, Signal oder WhatsApp: VeilCam fängt dein Teilen-Menü ab, löscht versteckte GPS-Koordinaten, Kameraseriennummern, Zeitstempel, XMP-Pakete sowie eingebettete Vorschaubilder und zeigt einen transparenten Vorher -> Nachher Bericht.
+
+KOSTENLOSER OFFLINE-KERN (UNBEGRENZT, OHNE WASSERZEICHEN)
+• Unumkehrbare manuelle Schwärzung: Zeichne Masken mit Gauß-Weichzeichner, Mosaik, Schwarzem Balken oder Krypto-Rauschen, inklusive Intensitätsregler, Undo/Redo und Original-Lupe.
+• Auto-Gesichtserkennung: Erkennt Gesichter auf dem Gerät mit antippbaren Masken.
+• EXIF- & GPS-Löscher: Entfernt per Tipp GPS-Daten, Kameramodell, Seriennummern, MakerNote, XMP/IPTC und Thumbnails.
+• Volle Auflösung: Export als sauberes JPEG, PNG oder WebP ohne Wasserzeichen.
+• Testlabor & Prüftresor: Teste alles in 2 Sekunden am Musterbild, speichere Vorlagen und exportiere lokale Protokolle als JSON.
+
+PRO STUDIO TOOLS (100% AUF DEM GERÄT)
+• Mehrklassen-Auto-Schwärzung: Erkennt Kfz-Kennzeichen, QR/Barcodes und sensible PII-Texte (E-Mail, Telefon, Luhn-geprüfte Kreditkarten, Ausweisnummern, Adressen, API-Tokens).
+• Stapelverarbeitung: Bereinige bis zu 50 Fotos in einem speichersicheren Durchgang.
+• Granulare EXIF-Profile: Vollständig löschen, Marktplatz-sicher (behält Datum & Ausrichtung) oder verlustfreie Lockdown-Neukodierung.
+• Lokaler Video-Schleier (MP4): Einzelbild-Schwärzung mit statischen Masken oder Gesichts-/Kennzeichenverfolgung, H.264-Kodierung, Ton-Erhalt und GPS-Entfernung.
+• Pro-Vorschau in Einstellungen: Alle Pro-Funktionen jederzeit lokal testen.
+
+NATIVE ANDROID-FEATURES
+• Bereinigen-&-Teilen-Ziel für einzelne Fotos, Videos und 50er-Stapel.
+• Schnelleinstellungs-Kachel für 1-Tipp-Foto-Bereinigung.
+• Glance-Widget auf dem Startbildschirm mit Zählern für blockierte GPS- und EXIF-Leaks.
+• App-Shortcuts direkt für Foto, Stapel und Video-Schleier.
+
+OPEN-SOURCE-DATENSCHUTZGARANTIE
+• 100% Open Source unter Apache License 2.0.
+• Keine Werbung, keine Tracker, kein Login-Zwang.
+• FOSS-Builds (F-Droid, IzzyOnDroid, GitHub Releases) entfernen INTERNET-Berechtigungen vollständig.
+• Optionaler Google-Login in der Play-Version lädt niemals Fotos oder sensible Daten hoch.

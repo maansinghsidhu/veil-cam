@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VeloCam</string>
+    <string name="share_clean_forward">Limpiar y reenviar</string>
+    <string name="share_batch_scrub">Limpieza por lotes (VeloCam)</string>
+    <string name="tile_label">Limpiar foto</string>
+    <string name="tile_subtitle">Borrar GPS y velar</string>
+    <string name="widget_label">Escudo de privacidad VeloCam</string>
+    <string name="widget_description">Muestra rastreadores GPS y EXIF eliminados con redacción en 1 toque.</string>
+    <string name="widget_header_title">ESCUDO VELOCAM</string>
+    <string name="widget_scrubbed_count">%1$d LIMPIADAS</string>
+    <string name="widget_btn_batch">Lote</string>
+    <string name="shortcut_scrub_short">Limpiar foto</string>
+    <string name="shortcut_scrub_long">Limpiar foto y borrar EXIF</string>
+    <string name="shortcut_batch_short">Por lotes</string>
+    <string name="shortcut_batch_long">Limpiar hasta 50 fotos</string>
+    <string name="shortcut_video_short">Velo de video</string>
+    <string name="shortcut_video_long">Redactar video MP4 local</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">Estudio</string>
+    <string name="nav_pipeline">Lotes y video</string>
+    <string name="nav_vault">Bóveda</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- Shared Metrics, Actions & Badges -->
+    <string name="metric_gps_blocked">GPS bloqueado</string>
+    <string name="metric_exif_stripped">EXIF borrado</string>
+    <string name="metric_cleaned">Limpias</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="state_on">Sí</string>
+    <string name="state_off">No</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_preview">VISTA PRO</string>
+    <string name="badge_free_edition">EDICIÓN GRATIS</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="cd_percent_value">%1$d por ciento</string>
+
+    <!-- Domain Enums -->
+    <string name="style_blur">Desenfoque</string>
+    <string name="style_mosaic">Mosaico</string>
+    <string name="style_blackout">Tachado</string>
+    <string name="style_noise">Ruido</string>
+
+    <string name="category_manual">Manual</string>
+    <string name="category_face">Rostro</string>
+    <string name="category_plate">Matrícula</string>
+    <string name="category_pii">Datos PII</string>
+    <string name="category_qr">QR / Código</string>
+
+    <string name="policy_full_wipe_label">Borrado total</string>
+    <string name="policy_full_wipe_desc">Elimina coordenadas GPS, números de serie, fechas, paquetes XMP y miniaturas incrustadas.</string>
+    <string name="policy_marketplace_safe_label">Seguro para venta</string>
+    <string name="policy_marketplace_safe_desc">Elimina GPS, series, propietario, XMP y miniaturas, conservando fecha y orientación.</string>
+    <string name="policy_lockdown_label">Recodificación total</string>
+    <string name="policy_lockdown_desc">Recodifica los píxeles en un contenedor limpio sin segmentos de metadatos ni miniaturas.</string>
+
+    <string name="risk_critical">CRÍTICO</string>
+    <string name="risk_high">ALTO</string>
+    <string name="risk_medium">MEDIO</string>
+    <string name="risk_low">INFO</string>
+
+    <string name="theme_darkroom">Cuarto oscuro</string>
+    <string name="theme_silver_paper">Papel plata</string>
+    <string name="theme_system">Sistema</string>
+
+    <string name="pipeline_mode_batch">Lote (hasta 50)</string>
+    <string name="pipeline_mode_video">Velo MP4</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Predeterminado del sistema</string>
+    <string name="settings_language_title">Idioma</string>
+    <string name="settings_language_change">Cambiar</string>
+    <string name="settings_language_dialog_title">Elegir idioma</string>
+
+    <!-- Darkroom Canvas & Mask Chips -->
+    <string name="cd_darkroom_workbench_photo">Foto del banco de redacción en cuarto oscuro</string>
+    <string name="studio_peeking_original">VIENDO ORIGINAL</string>
+    <string name="mask_state_masked">oculto</string>
+    <string name="mask_state_visible">visible</string>
+    <string name="cd_mask_chip_toggle">%1$s %2$s, %3$s. Toca para alternar.</string>
+    <string name="mask_unmasked">Sin ocultar</string>
+    <string name="cd_remove_mask">Quitar máscara %1$s</string>
+
+    <!-- Metadata Diff Sheet -->
+    <string name="diff_exif_scrub_policy">POLÍTICA DE BORRADO EXIF</string>
+    <string name="diff_empty_message">No se detectaron GPS, series de dispositivo, XMP ni etiquetas EXIF ocultas en este archivo.</string>
+    <string name="diff_sheet_title">Comparativa Antes -&gt; Después</string>
+    <string name="diff_badge_stripped">%1$d BORRADAS</string>
+    <string name="diff_badge_clean">LIMPIO</string>
+    <string name="cd_pro_feature">Función Pro</string>
+    <string name="cd_critical_privacy_leak">Fuga de privacidad crítica</string>
+    <string name="diff_entry_category_risk">%1$s · %2$s</string>
+
+    <!-- Pro Preview Sheet -->
+    <string name="pro_sheet_title">VeloCam Pro Studio</string>
+    <string name="pro_sheet_requested">Solicitado: %1$s</string>
+    <string name="pro_sheet_intro">VeloCam Gratis incluye desenfoque, mosaico y tachado manual sin límites ni conexión, detección automática de rostros, exportación completa y borrado EXIF. Pro añade IA multiclase y procesos:</string>
+    <string name="pro_bullet_1">Redacción automática de matrículas, texto PII (correo/teléfono/tarjeta/dirección) y códigos QR/barras</string>
+    <string name="pro_bullet_2">Limpieza por lotes desde el menú compartir (hasta 50 fotos por pasada)</string>
+    <string name="pro_bullet_3">Políticas EXIF granulares: Seguro para venta y Recodificación total sin pérdidas</string>
+    <string name="pro_bullet_4">Redacción local cuadro a cuadro de video MP4 y eliminación de metadatos</string>
+    <string name="pro_btn_unlock">Desbloquear VeloCam Pro</string>
+    <string name="pro_btn_enable_preview">Activar Vista Previa Pro (Modo QA gratis)</string>
+    <string name="pro_btn_continue_free">Continuar con versión Gratis</string>
+
+    <!-- Studio Empty Tray & Workbench -->
+    <string name="studio_subtitle">Cuarto oscuro y estudio de redacción offline</string>
+    <string name="studio_contact_tray_title">Bandeja de contacto de redacción</string>
+    <string name="studio_contact_tray_desc">Carga cualquier foto para ocultar rostros automáticamente, borrar metadatos GPS/EXIF/XMP ocultos y reenviar una copia limpia en resolución original sin marcas de agua.</string>
+    <string name="studio_btn_pick_photo">Elegir foto del dispositivo</string>
+    <string name="studio_btn_camera">Cámara</string>
+    <string name="studio_btn_sample_lab">Foto de prueba</string>
+    <string name="studio_share_banner_title">DESTINO DE COMPARTIR LIMPIO</string>
+    <string name="studio_share_banner_desc">Comparte cualquier foto o lote directo desde Cámara, Galería, Signal o WhatsApp hacia VeloCam para limpiar metadatos y reenviar seguro.</string>
+
+    <string name="share_chooser_clean_forward">Limpiar y reenviar con VeloCam</string>
+    <string name="studio_busy_scrubbing">Borrando EXIF y píxeles…</string>
+    <string name="studio_busy_scanning">Escaneando en el dispositivo…</string>
+    <string name="cd_close_photo">Cerrar foto</string>
+    <string name="cd_undo_redaction">Deshacer redacción</string>
+    <string name="cd_redo_redaction">Rehacer redacción</string>
+    <string name="cd_inspect_exif_diff">Inspeccionar %1$d fugas EXIF antes y después</string>
+    <string name="studio_exif_leaks_diff">%1$d FUGAS EXIF · VER</string>
+    <string name="studio_exif_clean_diff">EXIF LIMPIO · VER</string>
+    <string name="cd_loupe_peek">Mantén o toca para ver la foto original sin censura</string>
+    <string name="cd_loupe_peek_action">Alternar vista de foto original</string>
+    <string name="studio_strength_label">INTENSIDAD</string>
+    <string name="cd_redaction_strength">Intensidad de redacción</string>
+    <string name="scan_chip_faces">Rostros</string>
+    <string name="scan_chip_plates">Matrículas</string>
+    <string name="scan_chip_plates_pro">Matrículas · PRO</string>
+    <string name="scan_chip_pii_qr">PII y QR</string>
+    <string name="scan_chip_pii_qr_pro">PII y QR · PRO</string>
+    <string name="scan_chip_drawing_box">Dibujando</string>
+    <string name="scan_chip_draw_box">+ Dibujar caja</string>
+    <string name="studio_btn_save_clean">Guardar limpia</string>
+
+    <string name="studio_status_generating_sample">Generando muestra de cuarto oscuro…</string>
+    <string name="studio_status_sample_failed">Error al crear la muestra</string>
+    <string name="studio_status_faces_detected">Se detectaron %1$d rostro(s). Toca cualquiera para alternar.</string>
+    <string name="studio_status_loaded_ready">Cargada %1$s • Lista para redactar.</string>
+    <string name="studio_status_open_failed">No se pudo abrir la imagen.</string>
+    <string name="pro_feature_plates">Escaneo automático de matrículas</string>
+    <string name="pro_feature_pii_qr">Redacción automática de PII y QR</string>
+    <string name="studio_status_detection_unavailable">Detección no disponible en este cuadro.</string>
+    <string name="studio_status_added_regions">Se añadieron %1$d región(es) detectada(s).</string>
+    <string name="studio_status_no_additional_regions">No se detectaron regiones adicionales.</string>
+    <string name="studio_status_applied_preset">Preajuste \'%1$s\' aplicado.</string>
+    <string name="studio_status_preset_active">Preajuste \'%1$s\' activo.</string>
+    <string name="studio_status_removed_mask">Máscara de redacción eliminada.</string>
+    <string name="studio_manual_box_label">Caja #%1$d</string>
+    <string name="studio_status_added_manual">Caja manual añadida.</string>
+    <string name="studio_status_scrubbed_summary">%1$d etiqueta(s) EXIF borrada(s), %2$d máscara(s)</string>
+    <string name="studio_status_saved_gallery_suffix"> • Guardada en Pictures/VeilCam</string>
+    <string name="studio_status_export_failed">Error al exportar.</string>
+    <string name="studio_status_pro_enabled">Vista Previa Pro activada — todas las herramientas de IA y lotes activas.</string>
+
+    <!-- Batch & Video Pipeline -->
+    <string name="pipeline_title">Lotes y Velo MP4</string>
+    <string name="pipeline_subtitle">Limpieza masiva offline y redacción de fotogramas MP4</string>
+    <string name="pipeline_batch_queue_title">Cola de varias fotos</string>
+    <string name="pipeline_queue_count">%1$d / %2$d</string>
+    <string name="pipeline_btn_pick_batch">Elegir hasta 50 fotos</string>
+    <string name="pipeline_btn_replace_batch">Reemplazar cola (%1$d seleccionadas)</string>
+    <string name="pipeline_save_to_gallery">Guardar copias en Pictures/VeilCam</string>
+    <string name="pipeline_batch_progress">%1$d/%2$d • %3$s</string>
+    <string name="pipeline_btn_scrub_queue">Limpiar cola sin conexión</string>
+    <string name="pipeline_btn_unlock_batch">Desbloquear Lotes (Vista Pro)</string>
+    <string name="pipeline_batch_empty_hint">Elige al menos una foto arriba para habilitar la limpieza por lotes.</string>
+    <string name="pipeline_batch_complete">Lote completado: %1$d/%2$d limpiadas</string>
+    <string name="pipeline_batch_stats">EXIF borrado: %1$d · GPS bloqueado: %2$d · Máscaras: %3$d</string>
+    <string name="share_chooser_forward_batch">Reenviar lote limpio</string>
+    <string name="pipeline_btn_share_batch">Compartir las %1$d fotos limpias</string>
+    <string name="pipeline_video_title">Redacción local de video MP4</string>
+    <string name="pipeline_btn_pick_video">Elegir video MP4 local</string>
+    <string name="pipeline_video_gps_present">METADATOS GPS PRESENTES</string>
+    <string name="pipeline_video_no_gps">Sin etiqueta GPS</string>
+    <string name="cd_video_playback_position">Posición de reproducción de video</string>
+    <string name="cd_video_position_of">%1$s de %2$s</string>
+    <string name="pipeline_btn_scan_frame">Escanear cuadro</string>
+    <string name="pipeline_chip_track_faces">Seguir rostros</string>
+    <string name="pipeline_video_encoding">Codificando cuadro %1$d/%2$d…</string>
+    <string name="pipeline_btn_export_video">Exportar MP4 limpio</string>
+    <string name="pipeline_btn_unlock_video">Desbloquear Velo MP4 (Vista Pro)</string>
+    <string name="pipeline_video_ready">MP4 limpio listo (%1$d cuadros · Metadatos borrados)</string>
+    <string name="share_chooser_redacted_mp4">Compartir MP4 redactado</string>
+    <string name="pipeline_btn_share_video">Compartir MP4 limpio</string>
+    <string name="pro_feature_batch">Limpieza por lotes (hasta 50 fotos)</string>
+    <string name="pro_feature_video">Redacción local de video MP4</string>
+    <string name="pipeline_batch_source_name">Lote (%1$d fotos)</string>
+    <string name="pipeline_error_batch_failed">Error en el lote.</string>
+    <string name="pipeline_error_permission_denied">Permiso denegado.</string>
+    <string name="pipeline_error_video_inspect">No se pudo inspeccionar el video MP4.</string>
+    <string name="pipeline_error_video_encode">Codificación de video no disponible en este dispositivo.</string>
+    <string name="pipeline_video_track_label">Pista #%1$d</string>
+
+    <!-- Audit Vault -->
+    <string name="share_chooser_export_vault">Exportar JSON de Bóveda VeloCam</string>
+    <string name="vault_title">Bóveda de auditoría</string>
+    <string name="vault_subtitle">Registro local sin imágenes y preajustes reutilizables de EXIF y redacción</string>
+    <string name="vault_btn_export_json">Exportar JSON</string>
+    <string name="vault_btn_import_json">Importar JSON</string>
+    <string name="vault_presets_header">Preajustes de redacción</string>
+    <string name="vault_btn_new_preset">Nuevo</string>
+    <string name="vault_history_header">Historial de limpieza</string>
+    <string name="vault_btn_clear_all">Borrar todo</string>
+    <string name="vault_empty_history">Aún no hay sesiones registradas. Limpia una foto en Estudio para iniciar tu registro.</string>
+    <string name="vault_ledger_title">Protección de privacidad acumulada</string>
+    <string name="vault_metric_regions_veiled">Zonas ocultas</string>
+    <string name="vault_metric_files">Archivos</string>
+    <string name="vault_preset_summary">%1$s (%2$d%%) · %3$s · Borrar GPS: %4$s</string>
+    <string name="cd_delete_preset">Eliminar preajuste %1$s</string>
+    <string name="vault_history_meta">%1$s · %2$d EXIF · %3$d máscaras</string>
+    <string name="vault_history_gps_blocked"> · GPS BLOQUEADO</string>
+    <string name="cd_delete_audit_item">Eliminar registro %1$s</string>
+    <string name="vault_dialog_new_preset_title">Nuevo preajuste de redacción</string>
+    <string name="vault_dialog_preset_name_label">Nombre del preajuste</string>
+    <string name="vault_dialog_strip_camera">Borrar marca/modelo de cámara</string>
+    <string name="vault_dialog_detect_faces">Detectar rostros automáticamente</string>
+    <string name="vault_dialog_detect_plates">Detectar matrículas automáticamente</string>
+    <string name="vault_dialog_save_preset">Guardar preajuste</string>
+    <string name="vault_status_activated_preset">Activado \'%1$s\'.</string>
+    <string name="vault_default_custom_preset_name">Preajuste personalizado</string>
+    <string name="vault_status_saved_preset">Preajuste \'%1$s\' guardado.</string>
+    <string name="vault_status_deleted_preset">Preajuste eliminado.</string>
+    <string name="vault_status_history_cleared">Historial de auditoría borrado.</string>
+    <string name="vault_status_exported_json">JSON de preajustes y registro exportado.</string>
+    <string name="vault_error_export_failed">Error al exportar.</string>
+    <string name="vault_error_read_backup">No se pudo leer el archivo de respaldo.</string>
+    <string name="vault_status_imported_records">Se importaron %1$d registro(s).</string>
+    <string name="vault_error_invalid_backup">Archivo JSON de respaldo inválido.</string>
+
+    <!-- Studio Settings -->
+    <string name="settings_title">Ajustes del estudio</string>
+    <string name="settings_tier_title">Nivel y Vista Previa Pro</string>
+    <string name="settings_billing_live">FACTURACIÓN PLAY ACTIVA</string>
+    <string name="settings_billing_off">FACTURACIÓN DESACTIVADA (QA)</string>
+    <string name="settings_tier_desc">Cambia entre Gratis y Vista Previa Pro en tiempo real para probar detección de matrículas, PII/QR, lotes de 50 fotos, políticas granulares y Velo MP4.</string>
+    <string name="settings_tier_free">Nivel Gratis</string>
+    <string name="settings_tier_pro">Vista Previa Pro</string>
+    <string name="settings_appearance_title">Apariencia del cuarto oscuro</string>
+    <string name="settings_dynamic_color_title">Color dinámico Material You</string>
+    <string name="settings_dynamic_color_subtitle">Tinte opcional del fondo de pantalla (desactivado mantiene la paleta original)</string>
+    <string name="settings_haptics_title">Háptica de obturador</string>
+    <string name="settings_haptics_subtitle">Respuesta táctil al alternar máscaras, dibujar y usar la lupa</string>
+    <string name="settings_defaults_title">Valores de redacción y exportación</string>
+    <string name="settings_export_quality">Calidad de exportación</string>
+    <string name="cd_export_quality">Calidad de exportación</string>
+    <string name="settings_auto_scan_faces_title">Auto-escanear rostros al abrir</string>
+    <string name="settings_auto_scan_faces_subtitle">Enmarcar rostros humanos automáticamente al cargar una foto</string>
+    <string name="settings_sync_title">Sincronización opcional de preajustes</string>
+    <string name="settings_channel_tenant">Canal: %1$s · Inquilino: %2$s</string>
+    <string name="settings_foss_sync_note" formatted="false">Las compilaciones FOSS son 100% sin conexión, sin Google Play Services, sin Firebase y sin permisos de red. Usa Bóveda -&gt; Exportar JSON para copias.</string>
+    <string name="settings_play_sync_desc">El inicio de sesión opcional con Google sincroniza solo preajustes y telemetría agregada bajo /tenants/%1$s/users/{uid}/...</string>
+    <string name="settings_btn_sign_in">Iniciar sesión con Google (Opcional)</string>
+    <string name="settings_btn_syncing">Sincronizando…</string>
+    <string name="settings_btn_sync_presets">Sincronizar preajustes</string>
+    <string name="settings_btn_sign_out">Cerrar sesión</string>
+    <string name="settings_privacy_title" formatted="false">Arquitectura de privacidad 100% local</string>
+    <string name="settings_privacy_desc">Cero anuncios, cero rastreadores y cero subidas sin censura. Todo el desenfoque, mosaico, borrado EXIF/GPS, detección de rostros/matrículas/PII/QR y codificación MP4 ocurre localmente en tu dispositivo.</string>
+    <string name="settings_build_tenant">Compilación: %1$s · Inquilino: %2$s</string>
+    <string name="settings_status_signed_in">Sesión iniciada (%1$s).</string>
+    <string name="settings_status_signin_cancelled">Inicio de sesión cancelado.</string>
+    <string name="settings_status_signed_out">Sesión cerrada.</string>
+    <string name="settings_status_sync_deferred">Sincronización en la nube diferida sin conexión.</string>
+</resources>

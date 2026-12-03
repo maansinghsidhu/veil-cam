@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.veilcam.AppContainer
+import io.appfactory.veilcam.R
 import io.appfactory.veilcam.domain.model.DetectionCategory
 import io.appfactory.veilcam.domain.model.ExifPolicyPreset
 import io.appfactory.veilcam.domain.model.NormalizedRect
@@ -86,7 +87,7 @@ class PipelineViewModel(private val context: Context, private val container: App
 
     fun runBatchScrub() {
         if (tier.value != AppTier.PRO) {
-            _uiState.update { it.copy(proPromptFeature = "Batch Multi-Photo Scrub (Up to 50)") }
+            _uiState.update { it.copy(proPromptFeature = context.getString(R.string.pro_feature_batch)) }
             return
         }
         val state = _uiState.value
@@ -117,7 +118,7 @@ class PipelineViewModel(private val context: Context, private val container: App
                     if (summary.succeeded > 0) {
                         repository.recordScrub(
                             ScrubAuditRecord(
-                                sourceName = "Batch (${summary.succeeded} photos)",
+                                sourceName = context.getString(R.string.pipeline_batch_source_name, summary.succeeded),
                                 mediaType = "BATCH",
                                 exifTagsStripped = summary.totalTagsStripped,
                                 gpsLeakBlocked = summary.gpsLeaksBlocked > 0,
@@ -137,11 +138,18 @@ class PipelineViewModel(private val context: Context, private val container: App
                     throw ce
                 } catch (e: IllegalStateException) {
                     _uiState.update {
-                        it.copy(isBatchRunning = false, batchError = e.localizedMessage ?: "Batch failed.")
+                        it.copy(
+                            isBatchRunning = false,
+                            batchError = e.localizedMessage ?: context.getString(R.string.pipeline_error_batch_failed),
+                        )
                     }
                 } catch (e: SecurityException) {
                     _uiState.update {
-                        it.copy(isBatchRunning = false, batchError = e.localizedMessage ?: "Permission denied.")
+                        it.copy(
+                            isBatchRunning = false,
+                            batchError =
+                            e.localizedMessage ?: context.getString(R.string.pipeline_error_permission_denied),
+                        )
                     }
                 }
             }
@@ -179,7 +187,7 @@ class PipelineViewModel(private val context: Context, private val container: App
                 _uiState.update {
                     it.copy(
                         isVideoScanning = false,
-                        videoError = err.localizedMessage ?: "Could not inspect MP4 video.",
+                        videoError = err.localizedMessage ?: context.getString(R.string.pipeline_error_video_inspect),
                     )
                 }
             }
@@ -233,7 +241,7 @@ class PipelineViewModel(private val context: Context, private val container: App
                 style = state.videoStyle,
                 intensity = state.videoIntensity,
                 isEnabled = true,
-                detailLabel = "Track #${state.videoMasks.size + 1}",
+                detailLabel = context.getString(R.string.pipeline_video_track_label, state.videoMasks.size + 1),
             )
         _uiState.update { it.copy(videoMasks = it.videoMasks + next) }
         scheduleVideoPreviewRender()
@@ -264,7 +272,7 @@ class PipelineViewModel(private val context: Context, private val container: App
 
     fun exportRedactedVideo() {
         if (tier.value != AppTier.PRO) {
-            _uiState.update { it.copy(proPromptFeature = "Local MP4 Video Redaction") }
+            _uiState.update { it.copy(proPromptFeature = context.getString(R.string.pro_feature_video)) }
             return
         }
         val state = _uiState.value
@@ -306,7 +314,8 @@ class PipelineViewModel(private val context: Context, private val container: App
                     _uiState.update {
                         it.copy(
                             isVideoExporting = false,
-                            videoError = err.localizedMessage ?: "Video encode unavailable on this device.",
+                            videoError =
+                            err.localizedMessage ?: context.getString(R.string.pipeline_error_video_encode),
                         )
                     }
                 }

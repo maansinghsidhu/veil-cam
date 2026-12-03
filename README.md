@@ -2,6 +2,8 @@
 
 **Offline photo & MP4 privacy redaction studio and EXIF/GPS metadata scrubber — blur faces, license plates, QR codes, and sensitive PII with zero ads, zero trackers, and zero internet permission in FOSS builds.**
 
+> **Languages:** English | [Español](docs/i18n/README.es.md) | [Português (Brasil)](docs/i18n/README.pt-BR.md) | [Français](docs/i18n/README.fr.md) | [Deutsch](docs/i18n/README.de.md) | [Italiano](docs/i18n/README.it.md) | [日本語](docs/i18n/README.ja.md) | [한국어](docs/i18n/README.ko.md) | [简体中文](docs/i18n/README.zh-CN.md) | [हिन्दी](docs/i18n/README.hi.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [Türkçe](docs/i18n/README.tr.md) | [العربية](docs/i18n/README.ar.md)
+
 [![Google Play](https://img.shields.io/badge/Google%20Play-VeilCam-047857?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=io.appfactory.veilcam)
 [![F-Droid](https://img.shields.io/badge/F--Droid-FOSS%20Build-1976D2?logo=fdroid&logoColor=white)](https://f-droid.org/packages/io.appfactory.veilcam/)
 [![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-FOSS%20APK-B45309?logo=android&logoColor=white)](https://apt.izzysoft.de/fdroid/index/apk/io.appfactory.veilcam)

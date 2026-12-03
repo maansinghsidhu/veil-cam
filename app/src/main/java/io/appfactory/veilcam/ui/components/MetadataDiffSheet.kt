@@ -33,9 +33,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.veilcam.R
 import io.appfactory.veilcam.domain.model.ExifPolicyPreset
 import io.appfactory.veilcam.domain.model.MetadataDiffReport
 import io.appfactory.veilcam.domain.model.MetadataRisk
@@ -66,7 +68,7 @@ fun MetadataDiffSheet(
             DiffHeaderSummary(report = report)
             Spacer(Modifier.height(14.dp))
             Text(
-                text = "EXIF SCRUB POLICY",
+                text = stringResource(R.string.diff_exif_scrub_policy),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -100,7 +102,7 @@ private fun DiffEntriesSection(entries: List<MetadataTagEntry>) {
                 )
                 Spacer(Modifier.width(12.dp))
                 Text(
-                    text = "Zero GPS, device serials, XMP, or hidden EXIF tags detected in this file.",
+                    text = stringResource(R.string.diff_empty_message),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onTertiaryContainer,
                 )
@@ -126,10 +128,10 @@ private fun DiffHeaderSummary(report: MetadataDiffReport) {
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = "Before -> After Metadata Diff", style = MaterialTheme.typography.titleLarge)
+            Text(text = stringResource(R.string.diff_sheet_title), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(2.dp))
             Text(
-                text = report.policyApplied.description,
+                text = stringResource(report.policyApplied.descriptionRes),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -150,7 +152,12 @@ private fun DiffHeaderSummary(report: MetadataDiffReport) {
                 }
             Surface(color = container, shape = RoundedCornerShape(10.dp)) {
                 Text(
-                    text = if (count > 0) "$count STRIPPED" else "CLEAN",
+                    text =
+                    if (count > 0) {
+                        stringResource(R.string.diff_badge_stripped, count)
+                    } else {
+                        stringResource(R.string.diff_badge_clean)
+                    },
                     style = MaterialTheme.typography.labelMedium,
                     color = textColor,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -205,9 +212,13 @@ private fun PolicyPresetRow(preset: ExifPolicyPreset, isSelected: Boolean, locke
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = preset.label, style = MaterialTheme.typography.titleSmall, color = titleColor)
                 Text(
-                    text = preset.description,
+                    text = stringResource(preset.labelRes),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = titleColor,
+                )
+                Text(
+                    text = stringResource(preset.descriptionRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -234,13 +245,17 @@ private fun ProTierPill(locked: Boolean) {
             if (locked) {
                 Icon(
                     imageVector = Icons.Default.Lock,
-                    contentDescription = "Pro feature",
+                    contentDescription = stringResource(R.string.cd_pro_feature),
                     tint = labelColor,
                     modifier = Modifier.size(12.dp),
                 )
                 Spacer(Modifier.width(4.dp))
             }
-            Text(text = "PRO", style = MaterialTheme.typography.labelSmall, color = labelColor)
+            Text(
+                text = stringResource(R.string.badge_pro),
+                style = MaterialTheme.typography.labelSmall,
+                color = labelColor,
+            )
         }
     }
 }
@@ -265,7 +280,7 @@ private fun MetadataDiffRow(entry: MetadataTagEntry) {
                     if (entry.risk == MetadataRisk.CRITICAL) {
                         Icon(
                             imageVector = Icons.Default.Warning,
-                            contentDescription = "Critical privacy leak",
+                            contentDescription = stringResource(R.string.cd_critical_privacy_leak),
                             tint = MaterialTheme.colorScheme.secondary,
                             modifier = Modifier.size(15.dp),
                         )
@@ -274,7 +289,12 @@ private fun MetadataDiffRow(entry: MetadataTagEntry) {
                     Text(text = entry.label, style = MaterialTheme.typography.titleSmall)
                 }
                 Text(
-                    text = "${entry.category} · ${entry.risk.label}",
+                    text =
+                    stringResource(
+                        R.string.diff_entry_category_risk,
+                        entry.category,
+                        stringResource(entry.risk.labelRes),
+                    ),
                     style = MaterialTheme.typography.labelSmall,
                     color =
                     if (entry.risk == MetadataRisk.CRITICAL) {

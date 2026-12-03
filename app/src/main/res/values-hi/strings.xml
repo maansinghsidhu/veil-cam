@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">वेलकैम</string>
+    <string name="share_clean_forward">साफ़ करें और भेजें</string>
+    <string name="share_batch_scrub">बैच सफ़ाई (वेलकैम)</string>
+    <string name="tile_label">फ़ोटो साफ़ करें</string>
+    <string name="tile_subtitle">GPS हटाएँ और छिपाएँ</string>
+    <string name="widget_label">वेलकैम गोपनीयता कवच</string>
+    <string name="widget_description">1-टैप फ़ोटो सुरक्षा के साथ हटाए गए GPS और EXIF ट्रैकर दिखाता है।</string>
+    <string name="widget_header_title">वेलकैम कवच</string>
+    <string name="widget_scrubbed_count">%1$d साफ़ की गईं</string>
+    <string name="widget_btn_batch">बैच</string>
+    <string name="shortcut_scrub_short">फ़ोटो साफ़ करें</string>
+    <string name="shortcut_scrub_long">फ़ोटो छिपाएँ और EXIF हटाएँ</string>
+    <string name="shortcut_batch_short">बैच सफ़ाई</string>
+    <string name="shortcut_batch_long">एक साथ 50 तक फ़ोटो साफ़ करें</string>
+    <string name="shortcut_video_short">वीडियो पर्दा</string>
+    <string name="shortcut_video_long">स्थानीय MP4 वीडियो सुरक्षित करें</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">स्टूडियो</string>
+    <string name="nav_pipeline">बैच और वीडियो</string>
+    <string name="nav_vault">तिजोरी</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Shared Metrics, Actions & Badges -->
+    <string name="metric_gps_blocked">GPS रोके गए</string>
+    <string name="metric_exif_stripped">EXIF हटाए गए</string>
+    <string name="metric_cleaned">साफ़ की गईं</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="state_on">चालू</string>
+    <string name="state_off">बंद</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_preview">PRO पूर्वावलोकन</string>
+    <string name="badge_free_edition">मुफ़्त संस्करण</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="cd_percent_value">%1$d प्रतिशत</string>
+
+    <!-- Domain Enums -->
+    <string name="style_blur">धुंधला</string>
+    <string name="style_mosaic">मोज़ेक</string>
+    <string name="style_blackout">काला पर्दा</string>
+    <string name="style_noise">शोर मास्क</string>
+
+    <string name="category_manual">मैनुअल</string>
+    <string name="category_face">चेहरा</string>
+    <string name="category_plate">नंबर प्लेट</string>
+    <string name="category_pii">निजी जानकारी</string>
+    <string name="category_qr">QR / कोड</string>
+
+    <string name="policy_full_wipe_label">पूर्ण सफ़ाई</string>
+    <string name="policy_full_wipe_desc">सभी GPS निर्देशांक, कैमरा सीरियल, समय, XMP पैकेट और एम्बेडेड थंबनेल हटाता है।</string>
+    <string name="policy_marketplace_safe_label">बाज़ार सुरक्षित</string>
+    <string name="policy_marketplace_safe_desc">दिनांक और ओरिएंटेशन रखकर GPS, सीरियल, मालिक, XMP और थंबनेल हटाता है।</string>
+    <string name="policy_lockdown_label">लॉकडाउन री-एनकोड</string>
+    <string name="policy_lockdown_desc">कच्चे पिक्सल को बिना किसी मेटाडेटा या थंबनेल वाली साफ़ फ़ाइल में दोबारा एनकोड करता है।</string>
+
+    <string name="risk_critical">गंभीर</string>
+    <string name="risk_high">उच्च</string>
+    <string name="risk_medium">मध्यम</string>
+    <string name="risk_low">सूचना</string>
+
+    <string name="theme_darkroom">डार्करूम</string>
+    <string name="theme_silver_paper">सिल्वर पेपर</string>
+    <string name="theme_system">सिस्टम</string>
+
+    <string name="pipeline_mode_batch">बैच (50 तक)</string>
+    <string name="pipeline_mode_video">MP4 वीडियो</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_language_title">भाषा</string>
+    <string name="settings_language_change">बदलें</string>
+    <string name="settings_language_dialog_title">भाषा चुनें</string>
+
+    <!-- Darkroom Canvas & Mask Chips -->
+    <string name="cd_darkroom_workbench_photo">डार्करूम संपादन फ़ोटो</string>
+    <string name="studio_peeking_original">मूल फ़ोटो देख रहे हैं</string>
+    <string name="mask_state_masked">छिपाया गया</string>
+    <string name="mask_state_visible">दिखाई दे रहा</string>
+    <string name="cd_mask_chip_toggle">%1$s %2$s, %3$s। बदलने के लिए टैप करें।</string>
+    <string name="mask_unmasked">खुला हुआ</string>
+    <string name="cd_remove_mask">%1$s मास्क हटाएँ</string>
+
+    <!-- Metadata Diff Sheet -->
+    <string name="diff_exif_scrub_policy">EXIF सफ़ाई नीति</string>
+    <string name="diff_empty_message">इस फ़ाइल में कोई GPS, डिवाइस सीरियल, XMP या छिपे EXIF टैग नहीं मिले।</string>
+    <string name="diff_sheet_title">पहले -&gt; बाद में मेटाडेटा अंतर</string>
+    <string name="diff_badge_stripped">%1$d हटाए गए</string>
+    <string name="diff_badge_clean">साफ़</string>
+    <string name="cd_pro_feature">Pro सुविधा</string>
+    <string name="cd_critical_privacy_leak">गंभीर गोपनीयता रिसाव</string>
+    <string name="diff_entry_category_risk">%1$s · %2$s</string>
+
+    <!-- Pro Preview Sheet -->
+    <string name="pro_sheet_title">वेलकैम Pro स्टूडियो</string>
+    <string name="pro_sheet_requested">अनुरोधित: %1$s</string>
+    <string name="pro_sheet_intro">वेलकैम मुफ़्त में असीमित ऑफ़लाइन मैनुअल धुंधला/मोज़ेक/ब्लैकआउट, ऑटो-चेहरा पहचान, फुल-रेज़ निर्यात और EXIF सफ़ाई मिलती है। Pro में बहु-स्तरीय AI और बैच पाइपलाइन मिलते हैं:</string>
+    <string name="pro_bullet_1">नंबर प्लेट, निजी जानकारी (ईमेल/फ़ोन/कार्ड/पता) और QR/बारकोड की ऑटो सुरक्षा</string>
+    <string name="pro_bullet_2">शेयर-शीट से एक साथ बैच सफ़ाई (प्रति बार 50 तक फ़ोटो)</string>
+    <string name="pro_bullet_3">विस्तृत EXIF प्रीसेट: बाज़ार सुरक्षित और लॉसलेस लॉकडाउन री-एनकोड</string>
+    <string name="pro_bullet_4">स्थानीय MP4 वीडियो की फ्रेम-दर-फ्रेम सुरक्षा और मेटाडेटा सफ़ाई</string>
+    <string name="pro_btn_unlock">वेलकैम Pro अनलॉक करें</string>
+    <string name="pro_btn_enable_preview">Pro पूर्वावलोकन चालू करें (मुफ़्त QA)</string>
+    <string name="pro_btn_continue_free">मुफ़्त संस्करण के साथ जारी रखें</string>
+
+    <!-- Studio Empty Tray & Workbench -->
+    <string name="studio_subtitle">ऑफ़लाइन डार्करूम और गोपनीयता स्टूडियो</string>
+    <string name="studio_contact_tray_title">संपादन संपर्क ट्रे</string>
+    <string name="studio_contact_tray_desc">चेहरे अपने-आप छिपाने, छिपा GPS/EXIF/XMP डेटा मिटाने और बिना वॉटरमार्क के साफ़ फ़ोटो भेजने के लिए कोई भी फ़ोटो चुनें।</string>
+    <string name="studio_btn_pick_photo">डिवाइस से फ़ोटो चुनें</string>
+    <string name="studio_btn_camera">कैमरा</string>
+    <string name="studio_btn_sample_lab">नमूना लैब</string>
+    <string name="studio_share_banner_title">साफ़ करें और आगे भेजें</string>
+    <string name="studio_share_banner_desc">मेटाडेटा साफ़ करके सुरक्षित भेजने के लिए कैमरा, गैलरी, Signal या WhatsApp से सीधे वेलकैम में फ़ोटो साझा करें।</string>
+
+    <string name="share_chooser_clean_forward">वेलकैम से साफ़ करके भेजें</string>
+    <string name="studio_busy_scrubbing">EXIF और पिक्सल साफ़ हो रहे हैं…</string>
+    <string name="studio_busy_scanning">डिवाइस पर स्कैन हो रहा है…</string>
+    <string name="cd_close_photo">फ़ोटो बंद करें</string>
+    <string name="cd_undo_redaction">बदलाव वापस लें</string>
+    <string name="cd_redo_redaction">बदलाव फिर करें</string>
+    <string name="cd_inspect_exif_diff">%1$d EXIF लीक का पहले और बाद का अंतर देखें</string>
+    <string name="studio_exif_leaks_diff">%1$d EXIF लीक · अंतर</string>
+    <string name="studio_exif_clean_diff">EXIF साफ़ · अंतर</string>
+    <string name="cd_loupe_peek">मूल अनएडिटेड फ़ोटो देखने के लिए दबाए रखें या टैप करें</string>
+    <string name="cd_loupe_peek_action">मूल फ़ोटो पूर्वावलोकन बदलें</string>
+    <string name="studio_strength_label">तीव्रता</string>
+    <string name="cd_redaction_strength">मास्क की तीव्रता</string>
+    <string name="scan_chip_faces">चेहरे</string>
+    <string name="scan_chip_plates">प्लेट्स</string>
+    <string name="scan_chip_plates_pro">प्लेट्स · PRO</string>
+    <string name="scan_chip_pii_qr">PII और QR</string>
+    <string name="scan_chip_pii_qr_pro">PII और QR · PRO</string>
+    <string name="scan_chip_drawing_box">बॉक्स बना रहे हैं</string>
+    <string name="scan_chip_draw_box">+ बॉक्स बनाएँ</string>
+    <string name="studio_btn_save_clean">साफ़ सहेजें</string>
+
+    <string name="studio_status_generating_sample">डार्करूम नमूना बन रहा है…</string>
+    <string name="studio_status_sample_failed">नमूना विफल</string>
+    <string name="studio_status_faces_detected">%1$d चेहरा/चेहरे मिले। बदलने के लिए टैप करें।</string>
+    <string name="studio_status_loaded_ready">%1$s लोड हुई • संपादन के लिए तैयार।</string>
+    <string name="studio_status_open_failed">छवि नहीं खुल सकी।</string>
+    <string name="pro_feature_plates">ऑटो नंबर प्लेट स्कैन</string>
+    <string name="pro_feature_pii_qr">संवेदनशील PII और QR सुरक्षा</string>
+    <string name="studio_status_detection_unavailable">इस फ़्रेम पर पहचान उपलब्ध नहीं है।</string>
+    <string name="studio_status_added_regions">%1$d स्वचालित क्षेत्र जोड़े गए।</string>
+    <string name="studio_status_no_additional_regions">कोई अतिरिक्त क्षेत्र नहीं मिला।</string>
+    <string name="studio_status_applied_preset">प्रीसेट \'%1$s\' लागू किया गया।</string>
+    <string name="studio_status_preset_active">प्रीसेट \'%1$s\' सक्रिय है।</string>
+    <string name="studio_status_removed_mask">मास्क हटाया गया।</string>
+    <string name="studio_manual_box_label">बॉक्स #%1$d</string>
+    <string name="studio_status_added_manual">मैनुअल मास्क बॉक्स जोड़ा गया।</string>
+    <string name="studio_status_scrubbed_summary">%1$d EXIF टैग साफ़, %2$d मास्क लागू</string>
+    <string name="studio_status_saved_gallery_suffix"> • Pictures/VeilCam में सहेजा गया</string>
+    <string name="studio_status_export_failed">निर्यात विफल रहा।</string>
+    <string name="studio_status_pro_enabled">Pro पूर्वावलोकन चालू — सभी AI और बैच टूल सक्रिय।</string>
+
+    <!-- Batch & Video Pipeline -->
+    <string name="pipeline_title">बैच और MP4 वीडियो</string>
+    <string name="pipeline_subtitle">ऑफ़लाइन थोक सफ़ाई और MP4 फ़्रेम सुरक्षा</string>
+    <string name="pipeline_batch_queue_title">मल्टी-फ़ोटो कतार</string>
+    <string name="pipeline_queue_count">%1$d / %2$d</string>
+    <string name="pipeline_btn_pick_batch">50 तक फ़ोटो चुनें</string>
+    <string name="pipeline_btn_replace_batch">कतार बदलें (%1$d चयनित)</string>
+    <string name="pipeline_save_to_gallery">प्रतियाँ Pictures/VeilCam में सहेजें</string>
+    <string name="pipeline_batch_progress">%1$d/%2$d • %3$s</string>
+    <string name="pipeline_btn_scrub_queue">कतार ऑफ़लाइन साफ़ करें</string>
+    <string name="pipeline_btn_unlock_batch">बैच अनलॉक करें (Pro पूर्वावलोकन)</string>
+    <string name="pipeline_batch_empty_hint">बैच सफ़ाई के लिए ऊपर कम से कम एक फ़ोटो चुनें।</string>
+    <string name="pipeline_batch_complete">बैच पूर्ण: %1$d/%2$d साफ़</string>
+    <string name="pipeline_batch_stats">EXIF हटाए: %1$d · GPS रोके: %2$d · मास्क: %3$d</string>
+    <string name="share_chooser_forward_batch">साफ़ बैच आगे भेजें</string>
+    <string name="pipeline_btn_share_batch">सभी %1$d साफ़ फ़ोटो साझा करें</string>
+    <string name="pipeline_video_title">स्थानीय MP4 फ़्रेम सुरक्षा</string>
+    <string name="pipeline_btn_pick_video">स्थानीय MP4 वीडियो चुनें</string>
+    <string name="pipeline_video_gps_present">GPS मेटाडेटा मौजूद है</string>
+    <string name="pipeline_video_no_gps">कोई GPS टैग नहीं</string>
+    <string name="cd_video_playback_position">वीडियो प्लेबैक स्थिति</string>
+    <string name="cd_video_position_of">%2$s में से %1$s</string>
+    <string name="pipeline_btn_scan_frame">फ़्रेम स्कैन करें</string>
+    <string name="pipeline_chip_track_faces">चेहरे ट्रैक करें</string>
+    <string name="pipeline_video_encoding">फ़्रेम %1$d/%2$d एनकोड हो रहा है…</string>
+    <string name="pipeline_btn_export_video">साफ़ MP4 निर्यात करें</string>
+    <string name="pipeline_btn_unlock_video">वीडियो पर्दा अनलॉक करें (Pro)</string>
+    <string name="pipeline_video_ready">साफ़ MP4 तैयार (%1$d फ़्रेम · मेटाडेटा हटाया गया)</string>
+    <string name="share_chooser_redacted_mp4">सुरक्षित MP4 साझा करें</string>
+    <string name="pipeline_btn_share_video">साफ़ MP4 साझा करें</string>
+    <string name="pro_feature_batch">बैच फ़ोटो सफ़ाई (50 तक)</string>
+    <string name="pro_feature_video">स्थानीय MP4 वीडियो सुरक्षा</string>
+    <string name="pipeline_batch_source_name">बैच (%1$d फ़ोटो)</string>
+    <string name="pipeline_error_batch_failed">बैच विफल रहा।</string>
+    <string name="pipeline_error_permission_denied">अनुमति अस्वीकृत।</string>
+    <string name="pipeline_error_video_inspect">MP4 वीडियो की जाँच नहीं हो सकी।</string>
+    <string name="pipeline_error_video_encode">इस डिवाइस पर वीडियो एनकोडिंग उपलब्ध नहीं है।</string>
+    <string name="pipeline_video_track_label">ट्रैक #%1$d</string>
+
+    <!-- Audit Vault -->
+    <string name="share_chooser_export_vault">वेलकैम तिजोरी JSON निर्यात करें</string>
+    <string name="vault_title">ऑडिट तिजोरी</string>
+    <string name="vault_subtitle">बिना छवि वाला स्थानीय रिकॉर्ड और पुन: उपयोगी EXIF/मास्क प्रीसेट</string>
+    <string name="vault_btn_export_json">JSON निर्यात</string>
+    <string name="vault_btn_import_json">JSON आयात</string>
+    <string name="vault_presets_header">सुरक्षा प्रीसेट</string>
+    <string name="vault_btn_new_preset">नया प्रीसेट</string>
+    <string name="vault_history_header">सफ़ाई इतिहास</string>
+    <string name="vault_btn_clear_all">सभी मिटाएँ</string>
+    <string name="vault_empty_history">अभी तक कोई रिकॉर्ड नहीं। अपना गोपनीयता खाता शुरू करने के लिए स्टूडियो में फ़ोटो साफ़ करें।</string>
+    <string name="vault_ledger_title">कुल गोपनीयता सुरक्षा</string>
+    <string name="vault_metric_regions_veiled">छिपाए क्षेत्र</string>
+    <string name="vault_metric_files">फ़ाइलें</string>
+    <string name="vault_preset_summary">%1$s (%2$d%%) · %3$s · GPS सफ़ाई: %4$s</string>
+    <string name="cd_delete_preset">प्रीसेट %1$s हटाएँ</string>
+    <string name="vault_history_meta">%1$s · %2$d EXIF · %3$d मास्क</string>
+    <string name="vault_history_gps_blocked"> · GPS अवरुद्ध</string>
+    <string name="cd_delete_audit_item">रिकॉर्ड %1$s हटाएँ</string>
+    <string name="vault_dialog_new_preset_title">नया सुरक्षा प्रीसेट</string>
+    <string name="vault_dialog_preset_name_label">प्रीसेट नाम</string>
+    <string name="vault_dialog_strip_camera">कैमरा मेक/मॉडल हटाएँ</string>
+    <string name="vault_dialog_detect_faces">चेहरे अपने-आप पहचानें</string>
+    <string name="vault_dialog_detect_plates">नंबर प्लेट अपने-आप पहचानें</string>
+    <string name="vault_dialog_save_preset">प्रीसेट सहेजें</string>
+    <string name="vault_status_activated_preset">\'%1$s\' सक्रिय किया गया।</string>
+    <string name="vault_default_custom_preset_name">कस्टम प्रीसेट</string>
+    <string name="vault_status_saved_preset">प्रीसेट \'%1$s\' सहेजा गया।</string>
+    <string name="vault_status_deleted_preset">प्रीसेट हटाया गया।</string>
+    <string name="vault_status_history_cleared">ऑडिट इतिहास मिटाया गया।</string>
+    <string name="vault_status_exported_json">प्रीसेट और रिकॉर्ड JSON निर्यात किए गए।</string>
+    <string name="vault_error_export_failed">निर्यात विफल।</string>
+    <string name="vault_error_read_backup">बैकअप फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="vault_status_imported_records">%1$d रिकॉर्ड आयात किए गए।</string>
+    <string name="vault_error_invalid_backup">अमान्य JSON बैकअप फ़ाइल।</string>
+
+    <!-- Studio Settings -->
+    <string name="settings_title">स्टूडियो सेटिंग्स</string>
+    <string name="settings_tier_title">टियर और Pro पूर्वावलोकन</string>
+    <string name="settings_billing_live">PLAY बिलिंग सक्रिय</string>
+    <string name="settings_billing_off">बिलिंग बंद (QA मोड)</string>
+    <string name="settings_tier_desc">प्लेट, PII/QR ऑटो-सुरक्षा, 50-फ़ोटो बैच, विस्तृत EXIF नीतियाँ और MP4 वीडियो जाँचने के लिए मुफ़्त और Pro पूर्वावलोकन के बीच स्विच करें।</string>
+    <string name="settings_tier_free">मुफ़्त टियर</string>
+    <string name="settings_tier_pro">Pro पूर्वावलोकन</string>
+    <string name="settings_appearance_title">डार्करूम स्वरूप</string>
+    <string name="settings_dynamic_color_title">Material You डायनामिक रंग</string>
+    <string name="settings_dynamic_color_subtitle">वैकल्पिक वॉलपेपर टिंट (बंद रखने पर डार्करूम पैलेट बना रहता है)</string>
+    <string name="settings_haptics_title">शटर-डिटेंट हैप्टिक्स</string>
+    <string name="settings_haptics_subtitle">मास्क टॉगल, ड्रॉइंग और लूप प्रीव्यू पर स्पर्श प्रतिक्रिया</string>
+    <string name="settings_defaults_title">मास्क और निर्यात डिफ़ॉल्ट</string>
+    <string name="settings_export_quality">निर्यात गुणवत्ता</string>
+    <string name="cd_export_quality">निर्यात गुणवत्ता</string>
+    <string name="settings_auto_scan_faces_title">लोड पर चेहरे ऑटो-स्कैन करें</string>
+    <string name="settings_auto_scan_faces_subtitle">फ़ोटो खोलते समय मानव चेहरे स्वचालित रूप से चिह्नित करें</string>
+    <string name="settings_sync_title">वैकल्पिक प्रीसेट सिंक</string>
+    <string name="settings_channel_tenant">चैनल: %1$s · टेनेंट: %2$s</string>
+    <string name="settings_foss_sync_note" formatted="false">FOSS बिल्ड 100% ऑफ़लाइन हैं, इनमें Google Play Services, Firebase या इंटरनेट अनुमति नहीं है। बैकअप के लिए तिजोरी -&gt; JSON निर्यात उपयोग करें।</string>
+    <string name="settings_play_sync_desc">वैकल्पिक Google साइन-इन केवल प्रीसेट और समग्र आँकड़े /tenants/%1$s/users/{uid}/... पर सिंक करता है।</string>
+    <string name="settings_btn_sign_in">Google से साइन इन करें (वैकल्पिक)</string>
+    <string name="settings_btn_syncing">सिंक हो रहा है…</string>
+    <string name="settings_btn_sync_presets">प्रीसेट सिंक करें</string>
+    <string name="settings_btn_sign_out">साइन आउट</string>
+    <string name="settings_privacy_title" formatted="false">100% ऑन-डिवाइस गोपनीयता वास्तुकला</string>
+    <string name="settings_privacy_desc">कोई विज्ञापन नहीं, कोई ट्रैकर नहीं, कोई अनएडिटेड अपलोड नहीं। धुंधला, मोज़ेक, EXIF/GPS सफ़ाई, पहचान और MP4 एनकोडिंग सब कुछ आपके फ़ोन पर ही चलता है।</string>
+    <string name="settings_build_tenant">बिल्ड: %1$s · टेनेंट: %2$s</string>
+    <string name="settings_status_signed_in">साइन इन किया गया (%1$s)।</string>
+    <string name="settings_status_signin_cancelled">साइन-इन रद्द।</string>
+    <string name="settings_status_signed_out">साइन आउट किया गया।</string>
+    <string name="settings_status_sync_deferred">ऑफ़लाइन होने से क्लाउड सिंक स्थगित।</string>
+</resources>

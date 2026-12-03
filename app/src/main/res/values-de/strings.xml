@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VeilCam</string>
+    <string name="share_clean_forward">Bereinigen &amp; teilen</string>
+    <string name="share_batch_scrub">Stapel-Bereinigung (VeilCam)</string>
+    <string name="tile_label">Foto bereinigen</string>
+    <string name="tile_subtitle">GPS &amp; EXIF entfernen</string>
+    <string name="widget_label">VeilCam Datenschutz-Schild</string>
+    <string name="widget_description">Zeigt blockierte GPS- und EXIF-Leaks mit 1-Tipp-Schwärzung.</string>
+    <string name="widget_header_title">VEILCAM-SCHILD</string>
+    <string name="widget_scrubbed_count">%1$d BEREINIGT</string>
+    <string name="widget_btn_batch">Stapel</string>
+    <string name="shortcut_scrub_short">Foto bereinigen</string>
+    <string name="shortcut_scrub_long">Foto schwärzen &amp; EXIF löschen</string>
+    <string name="shortcut_batch_short">Stapel-Lauf</string>
+    <string name="shortcut_batch_long">Bis zu 50 Fotos bereinigen</string>
+    <string name="shortcut_video_short">Video-Schleier</string>
+    <string name="shortcut_video_long">Lokales MP4-Video schwärzen</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">Studio</string>
+    <string name="nav_pipeline">Stapel &amp; Video</string>
+    <string name="nav_vault">Tresor</string>
+    <string name="nav_settings">Einstellungen</string>
+
+    <!-- Shared Metrics, Actions & Badges -->
+    <string name="metric_gps_blocked">GPS blockiert</string>
+    <string name="metric_exif_stripped">EXIF entfernt</string>
+    <string name="metric_cleaned">Bereinigt</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="state_on">Ein</string>
+    <string name="state_off">Aus</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_preview">PRO-VORSCHAU</string>
+    <string name="badge_free_edition">GRATIS-EDITION</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="cd_percent_value">%1$d Prozent</string>
+
+    <!-- Domain Enums -->
+    <string name="style_blur">Weichzeichner</string>
+    <string name="style_mosaic">Mosaik</string>
+    <string name="style_blackout">Schwärzen</string>
+    <string name="style_noise">Rauschen</string>
+
+    <string name="category_manual">Manuell</string>
+    <string name="category_face">Gesicht</string>
+    <string name="category_plate">Kennzeichen</string>
+    <string name="category_pii">PII-Daten</string>
+    <string name="category_qr">QR / Code</string>
+
+    <string name="policy_full_wipe_label">Vollständig löschen</string>
+    <string name="policy_full_wipe_desc">Entfernt alle GPS-Koordinaten, Kameraseriennummern, Zeitstempel, XMP-Pakete und Vorschaubilder.</string>
+    <string name="policy_marketplace_safe_label">Marktplatz-sicher</string>
+    <string name="policy_marketplace_safe_desc">Entfernt GPS, Seriennummern, Besitzer, XMP &amp; Thumbnails, behält aber Datum und Ausrichtung.</string>
+    <string name="policy_lockdown_label">Lockdown-Neukodierung</string>
+    <string name="policy_lockdown_desc">Kodiert Rohpixel in einen sauberen Container ohne Metadaten-Segmente oder Thumbnails neu.</string>
+
+    <string name="risk_critical">KRITISCH</string>
+    <string name="risk_high">HOCH</string>
+    <string name="risk_medium">MITTEL</string>
+    <string name="risk_low">INFO</string>
+
+    <string name="theme_darkroom">Dunkelkammer</string>
+    <string name="theme_silver_paper">Silberpapier</string>
+    <string name="theme_system">System</string>
+
+    <string name="pipeline_mode_batch">Stapel (bis 50)</string>
+    <string name="pipeline_mode_video">MP4-Schleier</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Systemstandard</string>
+    <string name="settings_language_title">Sprache</string>
+    <string name="settings_language_change">Ändern</string>
+    <string name="settings_language_dialog_title">Sprache wählen</string>
+
+    <!-- Darkroom Canvas & Mask Chips -->
+    <string name="cd_darkroom_workbench_photo">Dunkelkammer-Foto auf der Arbeitsfläche</string>
+    <string name="studio_peeking_original">ORIGINALANSICHT</string>
+    <string name="mask_state_masked">verdeckt</string>
+    <string name="mask_state_visible">sichtbar</string>
+    <string name="cd_mask_chip_toggle">%1$s %2$s, %3$s. Zum Umschalten tippen.</string>
+    <string name="mask_unmasked">Unverdeckt</string>
+    <string name="cd_remove_mask">Maske %1$s entfernen</string>
+
+    <!-- Metadata Diff Sheet -->
+    <string name="diff_exif_scrub_policy">EXIF-LÖSCHRICHTLINIE</string>
+    <string name="diff_empty_message">Keine GPS-Daten, Geräteseriennummern, XMP oder versteckten EXIF-Tags gefunden.</string>
+    <string name="diff_sheet_title">Vorher -&gt; Nachher Metadaten-Diff</string>
+    <string name="diff_badge_stripped">%1$d ENTFERNT</string>
+    <string name="diff_badge_clean">SAUBER</string>
+    <string name="cd_pro_feature">Pro-Funktion</string>
+    <string name="cd_critical_privacy_leak">Kritisches Datenschutzleck</string>
+    <string name="diff_entry_category_risk">%1$s · %2$s</string>
+
+    <!-- Pro Preview Sheet -->
+    <string name="pro_sheet_title">VeilCam Pro Studio</string>
+    <string name="pro_sheet_requested">Angefordert: %1$s</string>
+    <string name="pro_sheet_intro">VeilCam Gratis bietet unbegrenztes manuelles Verpixeln/Schwärzen offline, Auto-Gesichtserkennung, volle Auflösung und EXIF-Löschung. Pro ergänzt KI &amp; Pipelines:</string>
+    <string name="pro_bullet_1">Auto-Schwärzung von Kennzeichen, PII-Text (E-Mail/Telefon/Karte/Adresse) &amp; QR/Barcodes</string>
+    <string name="pro_bullet_2">Stapel-Bereinigung über das Teilen-Menü (bis zu 50 Fotos pro Durchgang)</string>
+    <string name="pro_bullet_3">Granulare EXIF-Profile: Marktplatz-sicher &amp; verlustfreie Lockdown-Neukodierung</string>
+    <string name="pro_bullet_4">Lokale Einzelbild-Schwärzung für MP4-Videos inklusive Metadaten-Entfernung</string>
+    <string name="pro_btn_unlock">VeilCam Pro freischalten</string>
+    <string name="pro_btn_enable_preview">Pro-Vorschau aktivieren (Gratis QA)</string>
+    <string name="pro_btn_continue_free">Mit Gratis-Version fortfahren</string>
+
+    <!-- Studio Empty Tray & Workbench -->
+    <string name="studio_subtitle">Offline-Dunkelkammer &amp; Schwärzungsstudio</string>
+    <string name="studio_contact_tray_title">Schwärzungs-Kontaktabzug</string>
+    <string name="studio_contact_tray_desc">Lade ein Foto, um Gesichter automatisch zu verdecken, versteckte GPS/EXIF/XMP-Daten zu löschen und eine saubere Kopie ohne Wasserzeichen zu teilen.</string>
+    <string name="studio_btn_pick_photo">Foto vom Gerät wählen</string>
+    <string name="studio_btn_camera">Kamera</string>
+    <string name="studio_btn_sample_lab">Testlabor</string>
+    <string name="studio_share_banner_title">TEILEN &amp; BEREINIGEN ZIEL</string>
+    <string name="studio_share_banner_desc">Teile Fotos oder Stapel direkt aus Kamera, Galerie, Signal oder WhatsApp an VeilCam, um Metadaten vor dem Weiterleiten zu löschen.</string>
+
+    <string name="share_chooser_clean_forward">Bereinigen &amp; weiterleiten über VeilCam</string>
+    <string name="studio_busy_scrubbing">EXIF &amp; Pixel werden bereinigt…</string>
+    <string name="studio_busy_scanning">Scanne lokal auf dem Gerät…</string>
+    <string name="cd_close_photo">Foto schließen</string>
+    <string name="cd_undo_redaction">Schwärzung rückgängig</string>
+    <string name="cd_redo_redaction">Schwärzung wiederholen</string>
+    <string name="cd_inspect_exif_diff">%1$d EXIF-Leaks im Vorher-Nachher-Vergleich prüfen</string>
+    <string name="studio_exif_leaks_diff">%1$d EXIF-LEAKS · DIFF</string>
+    <string name="studio_exif_clean_diff">EXIF SAUBER · DIFF</string>
+    <string name="cd_loupe_peek">Halten oder tippen für Originalfoto ohne Masken</string>
+    <string name="cd_loupe_peek_action">Originalvorschau umschalten</string>
+    <string name="studio_strength_label">STÄRKE</string>
+    <string name="cd_redaction_strength">Schwärzungsstärke</string>
+    <string name="scan_chip_faces">Gesichter</string>
+    <string name="scan_chip_plates">Kennzeichen</string>
+    <string name="scan_chip_plates_pro">Kennzeichen · PRO</string>
+    <string name="scan_chip_pii_qr">PII &amp; QR</string>
+    <string name="scan_chip_pii_qr_pro">PII &amp; QR · PRO</string>
+    <string name="scan_chip_drawing_box">Zeichnen aktiv</string>
+    <string name="scan_chip_draw_box">+ Feld zeichnen</string>
+    <string name="studio_btn_save_clean">Sauber speichern</string>
+
+    <string name="studio_status_generating_sample">Erzeuge Dunkelkammer-Muster…</string>
+    <string name="studio_status_sample_failed">Muster fehlgeschlagen</string>
+    <string name="studio_status_faces_detected">%1$d Gesicht(er) erkannt. Zum Umschalten antippen.</string>
+    <string name="studio_status_loaded_ready">Geladen %1$s • Bereit zur Schwärzung.</string>
+    <string name="studio_status_open_failed">Bild konnte nicht geöffnet werden.</string>
+    <string name="pro_feature_plates">Auto-Kennzeichenerkennung</string>
+    <string name="pro_feature_pii_qr">Auto-Schwärzung für PII &amp; QR</string>
+    <string name="studio_status_detection_unavailable">Erkennung für dieses Bild nicht verfügbar.</string>
+    <string name="studio_status_added_regions">%1$d erkannte Region(en) hinzugefügt.</string>
+    <string name="studio_status_no_additional_regions">Keine weiteren Regionen erkannt.</string>
+    <string name="studio_status_applied_preset">Vorlage \'%1$s\' angewendet.</string>
+    <string name="studio_status_preset_active">Vorlage \'%1$s\' aktiv.</string>
+    <string name="studio_status_removed_mask">Maske entfernt.</string>
+    <string name="studio_manual_box_label">Feld #%1$d</string>
+    <string name="studio_status_added_manual">Manuelles Feld hinzugefügt.</string>
+    <string name="studio_status_scrubbed_summary">%1$d EXIF-Tag(s) entfernt, %2$d Maske(n)</string>
+    <string name="studio_status_saved_gallery_suffix"> • Gespeichert in Pictures/VeilCam</string>
+    <string name="studio_status_export_failed">Export fehlgeschlagen.</string>
+    <string name="studio_status_pro_enabled">Pro-Vorschau aktiv — alle KI- &amp; Stapelfunktionen bereit.</string>
+
+    <!-- Batch & Video Pipeline -->
+    <string name="pipeline_title">Stapel &amp; Video-Schleier</string>
+    <string name="pipeline_subtitle">Offline-Massenbereinigung &amp; MP4-Einzelbildschwärzung</string>
+    <string name="pipeline_batch_queue_title">Multi-Foto-Warteschlange</string>
+    <string name="pipeline_queue_count">%1$d / %2$d</string>
+    <string name="pipeline_btn_pick_batch">Bis zu 50 Fotos wählen</string>
+    <string name="pipeline_btn_replace_batch">Warteschlange ersetzen (%1$d gewählt)</string>
+    <string name="pipeline_save_to_gallery">Kopien in Pictures/VeilCam speichern</string>
+    <string name="pipeline_batch_progress">%1$d/%2$d • %3$s</string>
+    <string name="pipeline_btn_scrub_queue">Stapel offline bereinigen</string>
+    <string name="pipeline_btn_unlock_batch">Stapel freischalten (Pro-Vorschau)</string>
+    <string name="pipeline_batch_empty_hint">Wähle oben mindestens ein Foto für die Stapelverarbeitung.</string>
+    <string name="pipeline_batch_complete">Stapel fertig: %1$d/%2$d bereinigt</string>
+    <string name="pipeline_batch_stats">EXIF entfernt: %1$d · GPS blockiert: %2$d · Masken: %3$d</string>
+    <string name="share_chooser_forward_batch">Bereinigten Stapel teilen</string>
+    <string name="pipeline_btn_share_batch">Alle %1$d bereinigten Fotos teilen</string>
+    <string name="pipeline_video_title">Lokale MP4-Bildschwärzung</string>
+    <string name="pipeline_btn_pick_video">Lokales MP4-Video wählen</string>
+    <string name="pipeline_video_gps_present">GPS-METADATEN VORHANDEN</string>
+    <string name="pipeline_video_no_gps">Kein GPS-Tag</string>
+    <string name="cd_video_playback_position">Video-Wiedergabeposition</string>
+    <string name="cd_video_position_of">%1$s von %2$s</string>
+    <string name="pipeline_btn_scan_frame">Bild scannen</string>
+    <string name="pipeline_chip_track_faces">Gesichter verfolgen</string>
+    <string name="pipeline_video_encoding">Kodiere Bild %1$d/%2$d…</string>
+    <string name="pipeline_btn_export_video">Sauberes MP4 exportieren</string>
+    <string name="pipeline_btn_unlock_video">Video-Schleier freischalten (Pro)</string>
+    <string name="pipeline_video_ready">Sauberes MP4 bereit (%1$d Bilder · Metadaten entfernt)</string>
+    <string name="share_chooser_redacted_mp4">Geschwärztes MP4 teilen</string>
+    <string name="pipeline_btn_share_video">Sauberes MP4 teilen</string>
+    <string name="pro_feature_batch">Stapel-Bereinigung (bis 50 Fotos)</string>
+    <string name="pro_feature_video">Lokale MP4-Videoschwärzung</string>
+    <string name="pipeline_batch_source_name">Stapel (%1$d Fotos)</string>
+    <string name="pipeline_error_batch_failed">Stapellauf fehlgeschlagen.</string>
+    <string name="pipeline_error_permission_denied">Berechtigung verweigert.</string>
+    <string name="pipeline_error_video_inspect">MP4-Video konnte nicht geprüft werden.</string>
+    <string name="pipeline_error_video_encode">Videokodierung auf diesem Gerät nicht verfügbar.</string>
+    <string name="pipeline_video_track_label">Spur #%1$d</string>
+
+    <!-- Audit Vault -->
+    <string name="share_chooser_export_vault">VeilCam Tresor-JSON exportieren</string>
+    <string name="vault_title">Prüftresor</string>
+    <string name="vault_subtitle">Lokales Protokoll ohne Bilder &amp; wiederverwendbare EXIF-Vorlagen</string>
+    <string name="vault_btn_export_json">JSON exportieren</string>
+    <string name="vault_btn_import_json">JSON importieren</string>
+    <string name="vault_presets_header">Schwärzungsvorlagen</string>
+    <string name="vault_btn_new_preset">Neue Vorlage</string>
+    <string name="vault_history_header">Bereinigungsverlauf</string>
+    <string name="vault_btn_clear_all">Alle löschen</string>
+    <string name="vault_empty_history">Noch keine Vorgänge gespeichert. Bereinige ein Foto im Studio, um das Protokoll zu starten.</string>
+    <string name="vault_ledger_title">Gesamter Datenschutz</string>
+    <string name="vault_metric_regions_veiled">Verdeckt</string>
+    <string name="vault_metric_files">Dateien</string>
+    <string name="vault_preset_summary">%1$s (%2$d%%) · %3$s · GPS entfernen: %4$s</string>
+    <string name="cd_delete_preset">Vorlage %1$s löschen</string>
+    <string name="vault_history_meta">%1$s · %2$d EXIF · %3$d Masken</string>
+    <string name="vault_history_gps_blocked"> · GPS BLOCKIERT</string>
+    <string name="cd_delete_audit_item">Eintrag %1$s löschen</string>
+    <string name="vault_dialog_new_preset_title">Neue Schwärzungsvorlage</string>
+    <string name="vault_dialog_preset_name_label">Vorlagenname</string>
+    <string name="vault_dialog_strip_camera">Kameramarke/-modell entfernen</string>
+    <string name="vault_dialog_detect_faces">Gesichter auto-erkennen</string>
+    <string name="vault_dialog_detect_plates">Kennzeichen auto-erkennen</string>
+    <string name="vault_dialog_save_preset">Vorlage speichern</string>
+    <string name="vault_status_activated_preset">Vorlage \'%1$s\' aktiviert.</string>
+    <string name="vault_default_custom_preset_name">Eigene Vorlage</string>
+    <string name="vault_status_saved_preset">Vorlage \'%1$s\' gespeichert.</string>
+    <string name="vault_status_deleted_preset">Vorlage gelöscht.</string>
+    <string name="vault_status_history_cleared">Verlauf gelöscht.</string>
+    <string name="vault_status_exported_json">Vorlagen &amp; Protokoll als JSON exportiert.</string>
+    <string name="vault_error_export_failed">Export fehlgeschlagen.</string>
+    <string name="vault_error_read_backup">Backup-Datei konnte nicht gelesen werden.</string>
+    <string name="vault_status_imported_records">%1$d Datensatz/Datensätze importiert.</string>
+    <string name="vault_error_invalid_backup">Ungültige JSON-Backup-Datei.</string>
+
+    <!-- Studio Settings -->
+    <string name="settings_title">Studio-Einstellungen</string>
+    <string name="settings_tier_title">Tarif &amp; Pro-Vorschau</string>
+    <string name="settings_billing_live">PLAY BILLING AKTIV</string>
+    <string name="settings_billing_off">BILLING AUS (QA-MODUS)</string>
+    <string name="settings_tier_desc">Wechsle zur Laufzeit zwischen Gratis und Pro-Vorschau, um Kennzeichen, PII/QR-Erkennung, 50er-Stapel, granulare EXIF-Profile und MP4-Schleier zu testen.</string>
+    <string name="settings_tier_free">Gratis-Tarif</string>
+    <string name="settings_tier_pro">Pro-Vorschau</string>
+    <string name="settings_appearance_title">Dunkelkammer-Design</string>
+    <string name="settings_dynamic_color_title">Material You Dynamische Farben</string>
+    <string name="settings_dynamic_color_subtitle">Optionale Hintergrund-Tönung (aus bewahrt Dunkelkammer-Farben)</string>
+    <string name="settings_haptics_title">Auslöser-Haptik</string>
+    <string name="settings_haptics_subtitle">Spürbares Feedback bei Masken, Zeichnen und Original-Lupe</string>
+    <string name="settings_defaults_title">Standardwerte für Export &amp; Masken</string>
+    <string name="settings_export_quality">Exportqualität</string>
+    <string name="cd_export_quality">Exportqualität</string>
+    <string name="settings_auto_scan_faces_title">Gesichter beim Laden scannen</string>
+    <string name="settings_auto_scan_faces_subtitle">Menschliche Gesichter beim Öffnen automatisch markieren</string>
+    <string name="settings_sync_title">Optionale Vorlagen-Synchronisation</string>
+    <string name="settings_channel_tenant">Kanal: %1$s · Mandant: %2$s</string>
+    <string name="settings_foss_sync_note" formatted="false">FOSS-Builds arbeiten 100% offline ohne Google Play Services, ohne Firebase und ohne Netzwerkberechtigungen. Nutze Tresor -&gt; JSON exportieren für Backups.</string>
+    <string name="settings_play_sync_desc">Die optionale Google-Anmeldung synchronisiert nur Vorlagen und Zähler unter /tenants/%1$s/users/{uid}/...</string>
+    <string name="settings_btn_sign_in">Mit Google anmelden (Optional)</string>
+    <string name="settings_btn_syncing">Synchronisiere…</string>
+    <string name="settings_btn_sync_presets">Vorlagen synchronisieren</string>
+    <string name="settings_btn_sign_out">Abmelden</string>
+    <string name="settings_privacy_title" formatted="false">100% lokale Datenschutz-Architektur</string>
+    <string name="settings_privacy_desc">Keine Werbung, keine Tracker, keine ungeschwärzten Uploads. Weichzeichnen, Mosaik, EXIF/GPS-Löschung, KI-Erkennung und MP4-Kodierung laufen lokal auf deinem Gerät.</string>
+    <string name="settings_build_tenant">Build: %1$s · Mandant: %2$s</string>
+    <string name="settings_status_signed_in">Angemeldet (%1$s).</string>
+    <string name="settings_status_signin_cancelled">Anmeldung abgebrochen.</string>
+    <string name="settings_status_signed_out">Abgemeldet.</string>
+    <string name="settings_status_sync_deferred">Cloud-Sync offline zurückgestellt.</string>
+</resources>

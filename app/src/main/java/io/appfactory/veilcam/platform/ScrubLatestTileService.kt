@@ -7,6 +7,7 @@ import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import io.appfactory.veilcam.MainActivity
+import io.appfactory.veilcam.R
 
 /**
  * Quick Settings Tile: 1-tap "Scrub Photo" launch directly into the Darkroom Photo Picker.
@@ -16,9 +17,9 @@ class ScrubLatestTileService : TileService() {
         super.onStartListening()
         qsTile?.apply {
             state = Tile.STATE_INACTIVE
-            label = "Scrub Photo"
+            label = getString(R.string.tile_label)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                subtitle = "Strip GPS & Veil"
+                subtitle = getString(R.string.tile_subtitle)
             }
             updateTile()
         }

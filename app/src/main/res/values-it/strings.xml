@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VeloCam</string>
+    <string name="share_clean_forward">Pulisci e inoltra</string>
+    <string name="share_batch_scrub">Pulizia batch (VeloCam)</string>
+    <string name="tile_label">Pulisci foto</string>
+    <string name="tile_subtitle">Rimuovi GPS e vela</string>
+    <string name="widget_label">Scudo Privacy VeloCam</string>
+    <string name="widget_description">Mostra i tracciamenti GPS ed EXIF rimossi con censura in 1 tocco.</string>
+    <string name="widget_header_title">SCUDO VELOCAM</string>
+    <string name="widget_scrubbed_count">%1$d PULITE</string>
+    <string name="widget_btn_batch">Batch</string>
+    <string name="shortcut_scrub_short">Pulisci foto</string>
+    <string name="shortcut_scrub_long">Pulisci foto e rimuovi EXIF</string>
+    <string name="shortcut_batch_short">Pulizia batch</string>
+    <string name="shortcut_batch_long">Pulisci fino a 50 foto</string>
+    <string name="shortcut_video_short">Velo video</string>
+    <string name="shortcut_video_long">Oscura video MP4 locale</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">Studio</string>
+    <string name="nav_pipeline">Batch e video</string>
+    <string name="nav_vault">Cassaforte</string>
+    <string name="nav_settings">Impostazioni</string>
+
+    <!-- Shared Metrics, Actions & Badges -->
+    <string name="metric_gps_blocked">GPS bloccati</string>
+    <string name="metric_exif_stripped">EXIF rimossi</string>
+    <string name="metric_cleaned">Pulite</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="state_on">Sì</string>
+    <string name="state_off">No</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_preview">ANTEPRIMA PRO</string>
+    <string name="badge_free_edition">EDIZIONE GRATIS</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="cd_percent_value">%1$d per cento</string>
+
+    <!-- Domain Enums -->
+    <string name="style_blur">Sfocatura</string>
+    <string name="style_mosaic">Mosaico</string>
+    <string name="style_blackout">Oscura</string>
+    <string name="style_noise">Rumore</string>
+
+    <string name="category_manual">Manuale</string>
+    <string name="category_face">Volto</string>
+    <string name="category_plate">Targa</string>
+    <string name="category_pii">Dati PII</string>
+    <string name="category_qr">QR / Codice</string>
+
+    <string name="policy_full_wipe_label">Pulizia totale</string>
+    <string name="policy_full_wipe_desc">Rimuove coordinate GPS, seriali fotocamera, date, pacchetti XMP e miniature integrate.</string>
+    <string name="policy_marketplace_safe_label">Sicuro per annunci</string>
+    <string name="policy_marketplace_safe_desc">Rimuove GPS, seriali, proprietario, XMP e miniature mantenendo data e orientamento.</string>
+    <string name="policy_lockdown_label">Ricodifica totale</string>
+    <string name="policy_lockdown_desc">Ricodifica i pixel grezzi in un contenitore pulito senza segmenti di metadati o miniature.</string>
+
+    <string name="risk_critical">CRITICO</string>
+    <string name="risk_high">ALTO</string>
+    <string name="risk_medium">MEDIO</string>
+    <string name="risk_low">INFO</string>
+
+    <string name="theme_darkroom">Camera oscura</string>
+    <string name="theme_silver_paper">Carta argento</string>
+    <string name="theme_system">Sistema</string>
+
+    <string name="pipeline_mode_batch">Batch (fino a 50)</string>
+    <string name="pipeline_mode_video">Velo MP4</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Predefinita di sistema</string>
+    <string name="settings_language_title">Lingua</string>
+    <string name="settings_language_change">Cambia</string>
+    <string name="settings_language_dialog_title">Scegli lingua</string>
+
+    <!-- Darkroom Canvas & Mask Chips -->
+    <string name="cd_darkroom_workbench_photo">Foto sul tavolo di oscuramento</string>
+    <string name="studio_peeking_original">ANTEPRIMA ORIGINALE</string>
+    <string name="mask_state_masked">oscurato</string>
+    <string name="mask_state_visible">visibile</string>
+    <string name="cd_mask_chip_toggle">%1$s %2$s, %3$s. Tocca per attivare o disattivare.</string>
+    <string name="mask_unmasked">Non oscurato</string>
+    <string name="cd_remove_mask">Rimuovi maschera %1$s</string>
+
+    <!-- Metadata Diff Sheet -->
+    <string name="diff_exif_scrub_policy">POLITICA RIMOZIONE EXIF</string>
+    <string name="diff_empty_message">Nessun GPS, seriale, XMP o tag EXIF nascosto rilevato in questo file.</string>
+    <string name="diff_sheet_title">Confronto Prima -&gt; Dopo</string>
+    <string name="diff_badge_stripped">%1$d RIMOSSI</string>
+    <string name="diff_badge_clean">PULITO</string>
+    <string name="cd_pro_feature">Funzione Pro</string>
+    <string name="cd_critical_privacy_leak">Fuga critica di privacy</string>
+    <string name="diff_entry_category_risk">%1$s · %2$s</string>
+
+    <!-- Pro Preview Sheet -->
+    <string name="pro_sheet_title">VeloCam Pro Studio</string>
+    <string name="pro_sheet_requested">Richiesto: %1$s</string>
+    <string name="pro_sheet_intro">VeloCam Gratis offre sfocatura, mosaico e oscuramento manuale illimitati offline, rilevamento volti automatico, esportazione full-res e pulizia EXIF. Pro aggiunge IA multiclasse e pipeline:</string>
+    <string name="pro_bullet_1">Oscuramento automatico di targhe, dati PII (email/telefono/carta/indirizzo) e codici QR/barre</string>
+    <string name="pro_bullet_2">Pulizia batch dal menu di condivisione (fino a 50 foto per passata)</string>
+    <string name="pro_bullet_3">Profili EXIF granulari: Sicuro per annunci e Ricodifica totale senza perdite</string>
+    <string name="pro_bullet_4">Oscuramento locale fotogramma per fotogramma per video MP4 e rimozione metadati</string>
+    <string name="pro_btn_unlock">Sblocca VeloCam Pro</string>
+    <string name="pro_btn_enable_preview">Attiva Anteprima Pro (Modalità QA gratis)</string>
+    <string name="pro_btn_continue_free">Continua con versione Gratis</string>
+
+    <!-- Studio Empty Tray & Workbench -->
+    <string name="studio_subtitle">Camera oscura e studio di oscuramento offline</string>
+    <string name="studio_contact_tray_title">Tavolo di oscuramento</string>
+    <string name="studio_contact_tray_desc">Carica qualsiasi foto per oscurare i volti in automatico, rimuovere metadati GPS/EXIF/XMP nascosti e inoltrare una copia pulita senza filigrane.</string>
+    <string name="studio_btn_pick_photo">Scegli foto dal dispositivo</string>
+    <string name="studio_btn_camera">Fotocamera</string>
+    <string name="studio_btn_sample_lab">Foto di prova</string>
+    <string name="studio_share_banner_title">DESTINAZIONE CONDIVISIONE PULITA</string>
+    <string name="studio_share_banner_desc">Condividi foto o batch direttamente da Fotocamera, Galleria, Signal o WhatsApp verso VeloCam per pulire i metadati e inoltrare in sicurezza.</string>
+
+    <string name="share_chooser_clean_forward">Pulisci e inoltra con VeloCam</string>
+    <string name="studio_busy_scrubbing">Rimozione EXIF e pixel…</string>
+    <string name="studio_busy_scanning">Scansione sul dispositivo…</string>
+    <string name="cd_close_photo">Chiudi foto</string>
+    <string name="cd_undo_redaction">Annulla oscuramento</string>
+    <string name="cd_redo_redaction">Ripristina oscuramento</string>
+    <string name="cd_inspect_exif_diff">Esamina %1$d fughe EXIF prima e dopo</string>
+    <string name="studio_exif_leaks_diff">%1$d FUGHE EXIF · DIFF</string>
+    <string name="studio_exif_clean_diff">EXIF PULITO · DIFF</string>
+    <string name="cd_loupe_peek">Tieni premuto o tocca per vedere l\'originale non oscurato</string>
+    <string name="cd_loupe_peek_action">Alterna anteprima originale</string>
+    <string name="studio_strength_label">INTENSITÀ</string>
+    <string name="cd_redaction_strength">Intensità oscuramento</string>
+    <string name="scan_chip_faces">Volti</string>
+    <string name="scan_chip_plates">Targhe</string>
+    <string name="scan_chip_plates_pro">Targhe · PRO</string>
+    <string name="scan_chip_pii_qr">PII e QR</string>
+    <string name="scan_chip_pii_qr_pro">PII e QR · PRO</string>
+    <string name="scan_chip_drawing_box">Disegno attivo</string>
+    <string name="scan_chip_draw_box">+ Disegna area</string>
+    <string name="studio_btn_save_clean">Salva pulita</string>
+
+    <string name="studio_status_generating_sample">Generazione campione camera oscura…</string>
+    <string name="studio_status_sample_failed">Campione non riuscito</string>
+    <string name="studio_status_faces_detected">%1$d volto/i rilevato/i. Tocca per attivare/disattivare.</string>
+    <string name="studio_status_loaded_ready">Caricata %1$s • Pronta per l\'oscuramento.</string>
+    <string name="studio_status_open_failed">Impossibile aprire l\'immagine.</string>
+    <string name="pro_feature_plates">Scansione automatica targhe</string>
+    <string name="pro_feature_pii_qr">Oscuramento automatico PII e QR</string>
+    <string name="studio_status_detection_unavailable">Rilevamento non disponibile su questo fotogramma.</string>
+    <string name="studio_status_added_regions">Aggiunta/e %1$d area/e rilevata/e.</string>
+    <string name="studio_status_no_additional_regions">Nessuna ulteriore area rilevata.</string>
+    <string name="studio_status_applied_preset">Preimpostazione \'%1$s\' applicata.</string>
+    <string name="studio_status_preset_active">Preimpostazione \'%1$s\' attiva.</string>
+    <string name="studio_status_removed_mask">Maschera rimossa.</string>
+    <string name="studio_manual_box_label">Area #%1$d</string>
+    <string name="studio_status_added_manual">Area manuale aggiunta.</string>
+    <string name="studio_status_scrubbed_summary">Rimossi %1$d tag EXIF, %2$d maschera/e</string>
+    <string name="studio_status_saved_gallery_suffix"> • Salvata in Pictures/VeilCam</string>
+    <string name="studio_status_export_failed">Esportazione non riuscita.</string>
+    <string name="studio_status_pro_enabled">Anteprima Pro attiva — strumenti IA e batch pronti.</string>
+
+    <!-- Batch & Video Pipeline -->
+    <string name="pipeline_title">Batch e Velo MP4</string>
+    <string name="pipeline_subtitle">Pulizia offline ad alto volume e oscuramento fotogrammi MP4</string>
+    <string name="pipeline_batch_queue_title">Coda multi-foto</string>
+    <string name="pipeline_queue_count">%1$d / %2$d</string>
+    <string name="pipeline_btn_pick_batch">Scegli fino a 50 foto</string>
+    <string name="pipeline_btn_replace_batch">Sostituisci coda (%1$d selezionate)</string>
+    <string name="pipeline_save_to_gallery">Salva copie in Pictures/VeilCam</string>
+    <string name="pipeline_batch_progress">%1$d/%2$d • %3$s</string>
+    <string name="pipeline_btn_scrub_queue">Pulisci coda offline</string>
+    <string name="pipeline_btn_unlock_batch">Sblocca Batch (Anteprima Pro)</string>
+    <string name="pipeline_batch_empty_hint">Seleziona almeno una foto sopra per avviare la pulizia batch.</string>
+    <string name="pipeline_batch_complete">Batch completato: %1$d/%2$d pulite</string>
+    <string name="pipeline_batch_stats">EXIF rimossi: %1$d · GPS bloccati: %2$d · Maschere: %3$d</string>
+    <string name="share_chooser_forward_batch">Inoltra batch pulito</string>
+    <string name="pipeline_btn_share_batch">Condividi tutte le %1$d foto pulite</string>
+    <string name="pipeline_video_title">Oscuramento video MP4 locale</string>
+    <string name="pipeline_btn_pick_video">Scegli video MP4 locale</string>
+    <string name="pipeline_video_gps_present">METADATI GPS PRESENTI</string>
+    <string name="pipeline_video_no_gps">Nessun tag GPS</string>
+    <string name="cd_video_playback_position">Posizione riproduzione video</string>
+    <string name="cd_video_position_of">%1$s di %2$s</string>
+    <string name="pipeline_btn_scan_frame">Scansiona frame</string>
+    <string name="pipeline_chip_track_faces">Traccia volti</string>
+    <string name="pipeline_video_encoding">Codifica frame %1$d/%2$d…</string>
+    <string name="pipeline_btn_export_video">Esporta MP4 pulito</string>
+    <string name="pipeline_btn_unlock_video">Sblocca Velo MP4 (Anteprima Pro)</string>
+    <string name="pipeline_video_ready">MP4 pulito pronto (%1$d frame · Metadati rimossi)</string>
+    <string name="share_chooser_redacted_mp4">Condividi MP4 oscurato</string>
+    <string name="pipeline_btn_share_video">Condividi MP4 pulito</string>
+    <string name="pro_feature_batch">Pulizia batch (fino a 50 foto)</string>
+    <string name="pro_feature_video">Oscuramento video MP4 locale</string>
+    <string name="pipeline_batch_source_name">Batch (%1$d foto)</string>
+    <string name="pipeline_error_batch_failed">Batch non riuscito.</string>
+    <string name="pipeline_error_permission_denied">Permesso negato.</string>
+    <string name="pipeline_error_video_inspect">Impossibile analizzare il video MP4.</string>
+    <string name="pipeline_error_video_encode">Codifica video non disponibile su questo dispositivo.</string>
+    <string name="pipeline_video_track_label">Traccia #%1$d</string>
+
+    <!-- Audit Vault -->
+    <string name="share_chooser_export_vault">Esporta JSON Cassaforte VeloCam</string>
+    <string name="vault_title">Cassaforte di audit</string>
+    <string name="vault_subtitle">Registro locale senza immagini e profili EXIF riutilizzabili</string>
+    <string name="vault_btn_export_json">Esporta JSON</string>
+    <string name="vault_btn_import_json">Importa JSON</string>
+    <string name="vault_presets_header">Profili di oscuramento</string>
+    <string name="vault_btn_new_preset">Nuovo</string>
+    <string name="vault_history_header">Cronologia pulizie</string>
+    <string name="vault_btn_clear_all">Cancella tutto</string>
+    <string name="vault_empty_history">Nessuna sessione registrata. Pulisci una foto in Studio per avviare il tuo registro.</string>
+    <string name="vault_ledger_title">Protezione privacy cumulativa</string>
+    <string name="vault_metric_regions_veiled">Aree velate</string>
+    <string name="vault_metric_files">File</string>
+    <string name="vault_preset_summary">%1$s (%2$d%%) · %3$s · Rimozione GPS: %4$s</string>
+    <string name="cd_delete_preset">Elimina profilo %1$s</string>
+    <string name="vault_history_meta">%1$s · %2$d EXIF · %3$d maschere</string>
+    <string name="vault_history_gps_blocked"> · GPS BLOCCATO</string>
+    <string name="cd_delete_audit_item">Elimina voce %1$s</string>
+    <string name="vault_dialog_new_preset_title">Nuovo profilo di oscuramento</string>
+    <string name="vault_dialog_preset_name_label">Nome profilo</string>
+    <string name="vault_dialog_strip_camera">Rimuovi marca/modello fotocamera</string>
+    <string name="vault_dialog_detect_faces">Rilevamento auto volti</string>
+    <string name="vault_dialog_detect_plates">Rilevamento auto targhe</string>
+    <string name="vault_dialog_save_preset">Salva profilo</string>
+    <string name="vault_status_activated_preset">Attivato \'%1$s\'.</string>
+    <string name="vault_default_custom_preset_name">Profilo personalizzato</string>
+    <string name="vault_status_saved_preset">Profilo \'%1$s\' salvato.</string>
+    <string name="vault_status_deleted_preset">Profilo eliminato.</string>
+    <string name="vault_status_history_cleared">Cronologia cancellata.</string>
+    <string name="vault_status_exported_json">JSON di profili e registro esportato.</string>
+    <string name="vault_error_export_failed">Esportazione non riuscita.</string>
+    <string name="vault_error_read_backup">Impossibile leggere il file di backup.</string>
+    <string name="vault_status_imported_records">%1$d record importato/i.</string>
+    <string name="vault_error_invalid_backup">File JSON di backup non valido.</string>
+
+    <!-- Studio Settings -->
+    <string name="settings_title">Impostazioni Studio</string>
+    <string name="settings_tier_title">Piano e Anteprima Pro</string>
+    <string name="settings_billing_live">FATTURAZIONE PLAY ATTIVA</string>
+    <string name="settings_billing_off">FATTURAZIONE OFF (MODO QA)</string>
+    <string name="settings_tier_desc">Passa da Gratis ad Anteprima Pro in tempo reale per provare targhe, PII/QR, batch da 50 foto, profili EXIF granulari e Velo MP4.</string>
+    <string name="settings_tier_free">Piano Gratis</string>
+    <string name="settings_tier_pro">Anteprima Pro</string>
+    <string name="settings_appearance_title">Aspetto Camera Oscura</string>
+    <string name="settings_dynamic_color_title">Colori dinamici Material You</string>
+    <string name="settings_dynamic_color_subtitle">Tinta opzionale dallo sfondo (disattivo conserva la palette originale)</string>
+    <string name="settings_haptics_title">Feedback aptico otturatore</string>
+    <string name="settings_haptics_subtitle">Vibrazione tattile su maschere, disegno e lente originale</string>
+    <string name="settings_defaults_title">Predefiniti oscuramento ed export</string>
+    <string name="settings_export_quality">Qualità esportazione</string>
+    <string name="cd_export_quality">Qualità esportazione</string>
+    <string name="settings_auto_scan_faces_title">Scansione volti al caricamento</string>
+    <string name="settings_auto_scan_faces_subtitle">Evidenzia automaticamente i volti umani all\'apertura</string>
+    <string name="settings_sync_title">Sincronizzazione opzionale</string>
+    <string name="settings_channel_tenant">Canale: %1$s · Tenant: %2$s</string>
+    <string name="settings_foss_sync_note" formatted="false">Le build FOSS sono 100% offline senza Google Play Services, senza Firebase e senza permessi di rete. Usa Cassaforte -&gt; Esporta JSON per i backup.</string>
+    <string name="settings_play_sync_desc">L\'accesso opzionale con Google sincronizza solo profili e telemetria aggregata in /tenants/%1$s/users/{uid}/...</string>
+    <string name="settings_btn_sign_in">Accedi con Google (Opzionale)</string>
+    <string name="settings_btn_syncing">Sincronizzazione…</string>
+    <string name="settings_btn_sync_presets">Sincronizza profili</string>
+    <string name="settings_btn_sign_out">Esci</string>
+    <string name="settings_privacy_title" formatted="false">Architettura privacy 100% locale</string>
+    <string name="settings_privacy_desc">Zero annunci, zero tracker, zero caricamenti non oscurati. Sfocatura, mosaico, pulizia EXIF/GPS, rilevamento e codifica MP4 avvengono sul dispositivo.</string>
+    <string name="settings_build_tenant">Build: %1$s · Tenant: %2$s</string>
+    <string name="settings_status_signed_in">Accesso effettuato (%1$s).</string>
+    <string name="settings_status_signin_cancelled">Accesso annullato.</string>
+    <string name="settings_status_signed_out">Disconnesso.</string>
+    <string name="settings_status_sync_deferred">Sincronizzazione cloud rinviata offline.</string>
+</resources>

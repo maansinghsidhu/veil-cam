@@ -1,5 +1,7 @@
 package io.appfactory.veilcam.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.veilcam.R
 import kotlin.math.max
 import kotlin.math.min
 
@@ -9,6 +11,16 @@ enum class RedactionStyle(val id: String, val label: String, val firestoreValue:
     SOLID_BLACK("solid_black", "Blackout", "solid_black"),
     NOISE_MASK("noise_mask", "Noise", "noise_mask"),
     ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                GAUSSIAN_BLUR -> R.string.style_blur
+                PIXELATE -> R.string.style_mosaic
+                SOLID_BLACK -> R.string.style_blackout
+                NOISE_MASK -> R.string.style_noise
+            }
 
     companion object {
         fun fromId(value: String?): RedactionStyle =
@@ -22,6 +34,18 @@ enum class DetectionCategory(val label: String, val isProOnly: Boolean) {
     LICENSE_PLATE("Plate", true),
     PII_TEXT("PII", true),
     QR_CODE("QR / Code", true),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                MANUAL -> R.string.category_manual
+                FACE -> R.string.category_face
+                LICENSE_PLATE -> R.string.category_plate
+                PII_TEXT -> R.string.category_pii
+                QR_CODE -> R.string.category_qr
+            }
 }
 
 enum class ExifPolicyPreset(val id: String, val label: String, val description: String, val isProOnly: Boolean) {
@@ -43,6 +67,25 @@ enum class ExifPolicyPreset(val id: String, val label: String, val description: 
         description = "Re-encodes raw pixels into a clean container with zero metadata segments or thumbnails.",
         isProOnly = true,
     ),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                FULL_WIPE -> R.string.policy_full_wipe_label
+                MARKETPLACE_SAFE -> R.string.policy_marketplace_safe_label
+                LOCKDOWN_REENCODE -> R.string.policy_lockdown_label
+            }
+
+    @get:StringRes
+    val descriptionRes: Int
+        get() =
+            when (this) {
+                FULL_WIPE -> R.string.policy_full_wipe_desc
+                MARKETPLACE_SAFE -> R.string.policy_marketplace_safe_desc
+                LOCKDOWN_REENCODE -> R.string.policy_lockdown_desc
+            }
 }
 
 enum class ExportFormat(val extension: String, val mimeType: String, val firestoreValue: String) {
@@ -112,6 +155,17 @@ enum class MetadataRisk(val label: String) {
     HIGH("HIGH"),
     MEDIUM("MEDIUM"),
     LOW("INFO"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                CRITICAL -> R.string.risk_critical
+                HIGH -> R.string.risk_high
+                MEDIUM -> R.string.risk_medium
+                LOW -> R.string.risk_low
+            }
 }
 
 data class MetadataTagEntry(
@@ -192,6 +246,16 @@ enum class ThemeMode(val label: String) {
     DARK("Darkroom"),
     LIGHT("Silver Paper"),
     SYSTEM("System"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                DARK -> R.string.theme_darkroom
+                LIGHT -> R.string.theme_silver_paper
+                SYSTEM -> R.string.theme_system
+            }
 }
 
 data class UserPreferences(

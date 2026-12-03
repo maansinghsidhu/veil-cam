@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VeilCam</string>
+    <string name="share_clean_forward">Bersihkan &amp; Teruskan</string>
+    <string name="share_batch_scrub">Bersihkan Massal (VeilCam)</string>
+    <string name="tile_label">Bersihkan Foto</string>
+    <string name="tile_subtitle">Hapus GPS &amp; Tutup</string>
+    <string name="widget_label">Perisai Privasi VeilCam</string>
+    <string name="widget_description">Menampilkan pelacak GPS dan EXIF yang dihapus dengan sensor foto 1-ketuk.</string>
+    <string name="widget_header_title">PERISAI VEILCAM</string>
+    <string name="widget_scrubbed_count">%1$d DIBERSIHKAN</string>
+    <string name="widget_btn_batch">Massal</string>
+    <string name="shortcut_scrub_short">Bersihkan Foto</string>
+    <string name="shortcut_scrub_long">Sensor Foto &amp; Hapus EXIF</string>
+    <string name="shortcut_batch_short">Proses Massal</string>
+    <string name="shortcut_batch_long">Bersihkan hingga 50 Foto</string>
+    <string name="shortcut_video_short">Sensor Video</string>
+    <string name="shortcut_video_long">Sensor Video MP4 Lokal</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">Studio</string>
+    <string name="nav_pipeline">Massal &amp; Video</string>
+    <string name="nav_vault">Brankas</string>
+    <string name="nav_settings">Setelan</string>
+
+    <!-- Shared Metrics, Actions & Badges -->
+    <string name="metric_gps_blocked">GPS Diblokir</string>
+    <string name="metric_exif_stripped">EXIF Dihapus</string>
+    <string name="metric_cleaned">Dibuat Bersih</string>
+    <string name="action_cancel">Batal</string>
+    <string name="state_on">Aktif</string>
+    <string name="state_off">Nonaktif</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_preview">PRATINJAU PRO</string>
+    <string name="badge_free_edition">EDISI GRATIS</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="cd_percent_value">%1$d persen</string>
+
+    <!-- Domain Enums -->
+    <string name="style_blur">Buram</string>
+    <string name="style_mosaic">Mosaik</string>
+    <string name="style_blackout">Hitamkan</string>
+    <string name="style_noise">Derau</string>
+
+    <string name="category_manual">Manual</string>
+    <string name="category_face">Wajah</string>
+    <string name="category_plate">Pelat</string>
+    <string name="category_pii">Data PII</string>
+    <string name="category_qr">QR / Kode</string>
+
+    <string name="policy_full_wipe_label">Hapus Total</string>
+    <string name="policy_full_wipe_desc">Menghapus semua koordinat GPS, nomor seri kamera, stempel waktu, paket XMP, dan thumbnail.</string>
+    <string name="policy_marketplace_safe_label">Aman Jual Beli</string>
+    <string name="policy_marketplace_safe_desc">Menghapus GPS, seri perangkat, pemilik, XMP &amp; thumbnail sambil menjaga tanggal dan orientasi.</string>
+    <string name="policy_lockdown_label">Enkode Ulang Ketat</string>
+    <string name="policy_lockdown_desc">Mengenkode ulang piksel mentah ke wadah bersih tanpa segmen metadata atau thumbnail.</string>
+
+    <string name="risk_critical">KRITIS</string>
+    <string name="risk_high">TINGGI</string>
+    <string name="risk_medium">SEDANG</string>
+    <string name="risk_low">INFO</string>
+
+    <string name="theme_darkroom">Kamar Gelap</string>
+    <string name="theme_silver_paper">Kertas Perak</string>
+    <string name="theme_system">Sistem</string>
+
+    <string name="pipeline_mode_batch">Massal (Hingga 50)</string>
+    <string name="pipeline_mode_video">Sensor MP4</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Default Sistem</string>
+    <string name="settings_language_title">Bahasa</string>
+    <string name="settings_language_change">Ubah</string>
+    <string name="settings_language_dialog_title">Pilih Bahasa</string>
+
+    <!-- Darkroom Canvas & Mask Chips -->
+    <string name="cd_darkroom_workbench_photo">Foto meja kerja sensor kamar gelap</string>
+    <string name="studio_peeking_original">MELIHAT ASLI</string>
+    <string name="mask_state_masked">disensor</string>
+    <string name="mask_state_visible">terlihat</string>
+    <string name="cd_mask_chip_toggle">%1$s %2$s, %3$s. Ketuk untuk mengganti.</string>
+    <string name="mask_unmasked">Terbuka</string>
+    <string name="cd_remove_mask">Hapus sensor %1$s</string>
+
+    <!-- Metadata Diff Sheet -->
+    <string name="diff_exif_scrub_policy">KEBIJAKAN HAPUS EXIF</string>
+    <string name="diff_empty_message">Tidak ada GPS, seri perangkat, XMP, atau tag EXIF tersembunyi pada file ini.</string>
+    <string name="diff_sheet_title">Perbandingan Sebelum -&gt; Sesudah</string>
+    <string name="diff_badge_stripped">%1$d DIHAPUS</string>
+    <string name="diff_badge_clean">BERSIH</string>
+    <string name="cd_pro_feature">Fitur Pro</string>
+    <string name="cd_critical_privacy_leak">Kebocoran privasi kritis</string>
+    <string name="diff_entry_category_risk">%1$s · %2$s</string>
+
+    <!-- Pro Preview Sheet -->
+    <string name="pro_sheet_title">VeilCam Pro Studio</string>
+    <string name="pro_sheet_requested">Diminta: %1$s</string>
+    <string name="pro_sheet_intro">VeilCam Gratis memberi sensor buram/mosaik/hitam manual tanpa batas offline, deteksi Wajah otomatis, ekspor resolusi penuh, dan hapus EXIF. Pro menambahkan AI &amp; pipeline:</string>
+    <string name="pro_bullet_1">Sensor otomatis Pelat Nomor, Teks PII (Email/Telepon/Kartu/Alamat) &amp; QR/Barcode</string>
+    <string name="pro_bullet_2">Pembersihan massal dari menu Berbagi (hingga 50 foto per proses)</string>
+    <string name="pro_bullet_3">Preset EXIF granular: Aman Jual Beli &amp; Enkode Ulang Ketat tanpa kehilangan</string>
+    <string name="pro_bullet_4">Sensor video MP4 lokal per bingkai &amp; penghapusan metadata</string>
+    <string name="pro_btn_unlock">Buka VeilCam Pro</string>
+    <string name="pro_btn_enable_preview">Aktifkan Pratinjau Pro (Mode QA Gratis)</string>
+    <string name="pro_btn_continue_free">Lanjutkan dengan Versi Gratis</string>
+
+    <!-- Studio Empty Tray & Workbench -->
+    <string name="studio_subtitle">Kamar Gelap &amp; Studio Sensor Offline</string>
+    <string name="studio_contact_tray_title">Baki Kontak Sensor</string>
+    <string name="studio_contact_tray_desc">Muat foto apa pun untuk menutup wajah otomatis, menghapus metadata GPS/EXIF/XMP tersembunyi, dan meneruskan salinan bersih tanpa watermark.</string>
+    <string name="studio_btn_pick_photo">Pilih Foto dari Perangkat</string>
+    <string name="studio_btn_camera">Kamera</string>
+    <string name="studio_btn_sample_lab">Lab Sampel</string>
+    <string name="studio_share_banner_title">TARGET BERBAGI BERSIH</string>
+    <string name="studio_share_banner_desc">Bagikan foto atau kumpulan foto langsung dari Kamera, Galeri, Signal, atau WhatsApp ke VeilCam untuk menghapus metadata sebelum diteruskan.</string>
+
+    <string name="share_chooser_clean_forward">Bersihkan &amp; Teruskan via VeilCam</string>
+    <string name="studio_busy_scrubbing">Menghapus EXIF &amp; Piksel…</string>
+    <string name="studio_busy_scanning">Memindai di Perangkat…</string>
+    <string name="cd_close_photo">Tutup foto</string>
+    <string name="cd_undo_redaction">Urungkan sensor</string>
+    <string name="cd_redo_redaction">Ulangi sensor</string>
+    <string name="cd_inspect_exif_diff">Periksa %1$d kebocoran EXIF sebelum dan sesudah</string>
+    <string name="studio_exif_leaks_diff">%1$d BOCORAN EXIF · DIFF</string>
+    <string name="studio_exif_clean_diff">EXIF BERSIH · DIFF</string>
+    <string name="cd_loupe_peek">Tahan atau ketuk untuk melihat foto asli tanpa sensor</string>
+    <string name="cd_loupe_peek_action">Alihkan pratinjau foto asli</string>
+    <string name="studio_strength_label">KEKUATAN</string>
+    <string name="cd_redaction_strength">Kekuatan sensor</string>
+    <string name="scan_chip_faces">Wajah</string>
+    <string name="scan_chip_plates">Pelat</string>
+    <string name="scan_chip_plates_pro">Pelat · PRO</string>
+    <string name="scan_chip_pii_qr">PII &amp; QR</string>
+    <string name="scan_chip_pii_qr_pro">PII &amp; QR · PRO</string>
+    <string name="scan_chip_drawing_box">Menggambar</string>
+    <string name="scan_chip_draw_box">+ Gambar Kotak</string>
+    <string name="studio_btn_save_clean">Simpan Bersih</string>
+
+    <string name="studio_status_generating_sample">Membuat Sampel Kamar Gelap…</string>
+    <string name="studio_status_sample_failed">Sampel gagal</string>
+    <string name="studio_status_faces_detected">%1$d wajah terdeteksi otomatis. Ketuk untuk mengganti.</string>
+    <string name="studio_status_loaded_ready">Dimuat %1$s • Siap disensor.</string>
+    <string name="studio_status_open_failed">Tidak dapat membuka gambar.</string>
+    <string name="pro_feature_plates">Pindai Otomatis Pelat Nomor</string>
+    <string name="pro_feature_pii_qr">Sensor Otomatis PII &amp; QR</string>
+    <string name="studio_status_detection_unavailable">Deteksi tidak tersedia pada bingkai ini.</string>
+    <string name="studio_status_added_regions">%1$d area terdeteksi ditambahkan.</string>
+    <string name="studio_status_no_additional_regions">Tidak ada area tambahan terdeteksi.</string>
+    <string name="studio_status_applied_preset">Preset \'%1$s\' diterapkan.</string>
+    <string name="studio_status_preset_active">Preset \'%1$s\' aktif.</string>
+    <string name="studio_status_removed_mask">Sensor dihapus.</string>
+    <string name="studio_manual_box_label">Kotak #%1$d</string>
+    <string name="studio_status_added_manual">Kotak sensor manual ditambahkan.</string>
+    <string name="studio_status_scrubbed_summary">%1$d tag EXIF dihapus, %2$d sensor</string>
+    <string name="studio_status_saved_gallery_suffix"> • Disimpan ke Pictures/VeilCam</string>
+    <string name="studio_status_export_failed">Ekspor gagal.</string>
+    <string name="studio_status_pro_enabled">Pratinjau Pro aktif — semua alat AI &amp; massal siap.</string>
+
+    <!-- Batch & Video Pipeline -->
+    <string name="pipeline_title">Massal &amp; Sensor MP4</string>
+    <string name="pipeline_subtitle">Pembersihan offline volume tinggi &amp; sensor bingkai MP4</string>
+    <string name="pipeline_batch_queue_title">Antrean Multi-Foto</string>
+    <string name="pipeline_queue_count">%1$d / %2$d</string>
+    <string name="pipeline_btn_pick_batch">Pilih Hingga 50 Foto</string>
+    <string name="pipeline_btn_replace_batch">Ganti Antrean (%1$d dipilih)</string>
+    <string name="pipeline_save_to_gallery">Simpan salinan ke Pictures/VeilCam</string>
+    <string name="pipeline_batch_progress">%1$d/%2$d • %3$s</string>
+    <string name="pipeline_btn_scrub_queue">Bersihkan Antrean Offline</string>
+    <string name="pipeline_btn_unlock_batch">Buka Proses Massal (Pratinjau Pro)</string>
+    <string name="pipeline_batch_empty_hint">Pilih minimal satu foto di atas untuk mengaktifkan pembersihan massal.</string>
+    <string name="pipeline_batch_complete">Massal Selesai: %1$d/%2$d Bersih</string>
+    <string name="pipeline_batch_stats">EXIF Dihapus: %1$d · GPS Diblokir: %2$d · Sensor: %3$d</string>
+    <string name="share_chooser_forward_batch">Teruskan Kumpulan Bersih</string>
+    <string name="pipeline_btn_share_batch">Bagikan Semua %1$d Foto Bersih</string>
+    <string name="pipeline_video_title">Sensor Bingkai MP4 Lokal</string>
+    <string name="pipeline_btn_pick_video">Pilih Video MP4 Lokal</string>
+    <string name="pipeline_video_gps_present">METADATA GPS TERDETEKSI</string>
+    <string name="pipeline_video_no_gps">Tanpa Tag GPS</string>
+    <string name="cd_video_playback_position">Posisi pemutaran video</string>
+    <string name="cd_video_position_of">%1$s dari %2$s</string>
+    <string name="pipeline_btn_scan_frame">Pindai Bingkai</string>
+    <string name="pipeline_chip_track_faces">Lacak Wajah</string>
+    <string name="pipeline_video_encoding">Mengenkode bingkai %1$d/%2$d…</string>
+    <string name="pipeline_btn_export_video">Ekspor MP4 Bersih</string>
+    <string name="pipeline_btn_unlock_video">Buka Sensor Video (Pratinjau Pro)</string>
+    <string name="pipeline_video_ready">MP4 Bersih Siap (%1$d bingkai · Metadata Dihapus)</string>
+    <string name="share_chooser_redacted_mp4">Bagikan MP4 Tersensor</string>
+    <string name="pipeline_btn_share_video">Bagikan MP4 Bersih</string>
+    <string name="pro_feature_batch">Pembersihan Massal (Hingga 50 Foto)</string>
+    <string name="pro_feature_video">Sensor Video MP4 Lokal</string>
+    <string name="pipeline_batch_source_name">Massal (%1$d foto)</string>
+    <string name="pipeline_error_batch_failed">Proses massal gagal.</string>
+    <string name="pipeline_error_permission_denied">Izin ditolak.</string>
+    <string name="pipeline_error_video_inspect">Tidak dapat memeriksa video MP4.</string>
+    <string name="pipeline_error_video_encode">Pengodean video tidak tersedia di perangkat ini.</string>
+    <string name="pipeline_video_track_label">Lacak #%1$d</string>
+
+    <!-- Audit Vault -->
+    <string name="share_chooser_export_vault">Ekspor JSON Brankas VeilCam</string>
+    <string name="vault_title">Brankas Audit</string>
+    <string name="vault_subtitle">Catatan telemetri lokal tanpa gambar &amp; preset EXIF/sensor pakai ulang</string>
+    <string name="vault_btn_export_json">Ekspor JSON</string>
+    <string name="vault_btn_import_json">Impor JSON</string>
+    <string name="vault_presets_header">Preset Sensor</string>
+    <string name="vault_btn_new_preset">Preset Baru</string>
+    <string name="vault_history_header">Riwayat Pembersihan</string>
+    <string name="vault_btn_clear_all">Hapus Semua</string>
+    <string name="vault_empty_history">Belum ada sesi pembersihan. Bersihkan foto di Studio untuk memulai catatan privasi.</string>
+    <string name="vault_ledger_title">Perlindungan Privasi Kumulatif</string>
+    <string name="vault_metric_regions_veiled">Area Disensor</string>
+    <string name="vault_metric_files">File</string>
+    <string name="vault_preset_summary">%1$s (%2$d%%) · %3$s · Hapus GPS: %4$s</string>
+    <string name="cd_delete_preset">Hapus preset %1$s</string>
+    <string name="vault_history_meta">%1$s · %2$d EXIF · %3$d sensor</string>
+    <string name="vault_history_gps_blocked"> · GPS DIBLOKIR</string>
+    <string name="cd_delete_audit_item">Hapus catatan %1$s</string>
+    <string name="vault_dialog_new_preset_title">Preset Sensor Baru</string>
+    <string name="vault_dialog_preset_name_label">Nama Preset</string>
+    <string name="vault_dialog_strip_camera">Hapus Merek/Model Kamera</string>
+    <string name="vault_dialog_detect_faces">Deteksi Otomatis Wajah</string>
+    <string name="vault_dialog_detect_plates">Deteksi Otomatis Pelat</string>
+    <string name="vault_dialog_save_preset">Simpan Preset</string>
+    <string name="vault_status_activated_preset">Mengaktifkan \'%1$s\'.</string>
+    <string name="vault_default_custom_preset_name">Preset Kustom</string>
+    <string name="vault_status_saved_preset">Preset \'%1$s\' disimpan.</string>
+    <string name="vault_status_deleted_preset">Preset dihapus.</string>
+    <string name="vault_status_history_cleared">Riwayat audit dibersihkan.</string>
+    <string name="vault_status_exported_json">Preset &amp; catatan JSON diekspor.</string>
+    <string name="vault_error_export_failed">Ekspor gagal.</string>
+    <string name="vault_error_read_backup">Tidak dapat membaca file cadangan.</string>
+    <string name="vault_status_imported_records">%1$d catatan/preset diimpor.</string>
+    <string name="vault_error_invalid_backup">File JSON cadangan tidak valid.</string>
+
+    <!-- Studio Settings -->
+    <string name="settings_title">Setelan Studio</string>
+    <string name="settings_tier_title">Paket &amp; Pratinjau Pro</string>
+    <string name="settings_billing_live">PENAGIHAN PLAY AKTIF</string>
+    <string name="settings_billing_off">PENAGIHAN MATI (MODE QA)</string>
+    <string name="settings_tier_desc">Beralih antara Gratis dan Pratinjau Pro saat berjalan untuk menguji Pelat, PII/QR otomatis, Massal 50 foto, preset EXIF granular, dan Sensor Video MP4.</string>
+    <string name="settings_tier_free">Paket Gratis</string>
+    <string name="settings_tier_pro">Pratinjau Pro</string>
+    <string name="settings_appearance_title">Tampilan Kamar Gelap</string>
+    <string name="settings_dynamic_color_title">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_subtitle">Pewarnaan wallpaper opsional (nonaktif menjaga palet Kamar Gelap)</string>
+    <string name="settings_haptics_title">Haptik Rana</string>
+    <string name="settings_haptics_subtitle">Umpan balik getar saat sensor, menggambar, dan mengintip asli</string>
+    <string name="settings_defaults_title">Default Sensor &amp; Ekspor</string>
+    <string name="settings_export_quality">Kualitas Ekspor</string>
+    <string name="cd_export_quality">Kualitas ekspor</string>
+    <string name="settings_auto_scan_faces_title">Pindai Wajah Saat Muat Foto</string>
+    <string name="settings_auto_scan_faces_subtitle">Tandai wajah manusia otomatis saat membuka foto</string>
+    <string name="settings_sync_title">Sinkronisasi Preset Opsional</string>
+    <string name="settings_channel_tenant">Saluran: %1$s · Tenant: %2$s</string>
+    <string name="settings_foss_sync_note" formatted="false">Build FOSS 100% offline tanpa Google Play Services, tanpa Firebase, dan tanpa izin jaringan. Gunakan Brankas -&gt; Ekspor JSON untuk cadangan.</string>
+    <string name="settings_play_sync_desc">Login Google opsional hanya menyinkronkan preset sensor dan telemetri agregat di /tenants/%1$s/users/{uid}/...</string>
+    <string name="settings_btn_sign_in">Masuk dengan Google (Opsional)</string>
+    <string name="settings_btn_syncing">Menyinkronkan…</string>
+    <string name="settings_btn_sync_presets">Sinkronkan Preset</string>
+    <string name="settings_btn_sign_out">Keluar</string>
+    <string name="settings_privacy_title" formatted="false">Arsitektur Privasi 100% di Perangkat</string>
+    <string name="settings_privacy_desc">Tanpa iklan, tanpa pelacak, tanpa unggahan tanpa sensor. Semua buram, mosaik, hapus EXIF/GPS, deteksi, dan enkode MP4 berjalan lokal di perangkat Anda.</string>
+    <string name="settings_build_tenant">Build: %1$s · Tenant: %2$s</string>
+    <string name="settings_status_signed_in">Masuk (%1$s).</string>
+    <string name="settings_status_signin_cancelled">Masuk dibatalkan.</string>
+    <string name="settings_status_signed_out">Keluar.</string>
+    <string name="settings_status_sync_deferred">Sinkronisasi cloud ditunda saat offline.</string>
+</resources>

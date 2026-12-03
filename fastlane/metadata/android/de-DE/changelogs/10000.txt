@@ -1,0 +1,6 @@
+VeilCam v1.0.0 — Erste Open-Source-Version:
+- Offline-Dunkelkammer mit Weichzeichner, Mosaik, Schwärzung & Rauschen + Lupe
+- Auto-Gesichtserkennung + Pro für Kennzeichen, PII-Text & QR/Barcodes
+- EXIF/GPS/XMP/MakerNote-Bereinigung mit Vorher -> Nachher Vergleich
+- Stapelverarbeitung (bis zu 50 Fotos) & lokale MP4-Videoschwärzung
+- Bereinigen-&-Teilen-Ziel, Schnelleinstellungs-Kachel, Widget & App-Shortcuts

@@ -1,0 +1,29 @@
+VoileCam est un éditeur de confidentialité hors ligne pour flouter les visages et effacer les métadonnées photo avant de partager, sans révéler votre position ni votre identité. Masquez visages, plaques d'immatriculation ou textes sensibles sans internet, censurez vos captures d'écran et supprimez les données EXIF sans publicité ni compte.
+
+Lorsque vous partagez depuis l'Appareil photo, la Galerie, Signal ou WhatsApp, VoileCam intercepte le partage, efface coordonnées GPS, numéros de série, dates, paquets XMP et vignettes intégrées, puis affiche un rapport Avant -> Après transparent.
+
+CŒUR GRATUIT HORS LIGNE (ILLIMITÉ, SANS FILIGRANE)
+• Masquage manuel irréversible : Tracez des zones avec Flou gaussien, Mosaïque, Bande noire ou Bruit cryptographique, intensité réglable, annuler/rétablir et loupe d'aperçu original.
+• Floutage automatique des visages : Détection locale des visages avec puces interactives.
+• Nettoyage EXIF complet : Supprimez en un geste GPS, marque/modèle d'appareil, numéros de série, MakerNote, XMP/IPTC et vignettes.
+• Exportation pleine résolution : JPEG, PNG ou WebP sans filigrane ni limite.
+• Image test & Coffre de confidentialité : Testez en 2 secondes, enregistrez vos préréglages, consultez le journal local et exportez en JSON.
+
+OUTILS PRO STUDIO (100% SUR L'APPAREIL)
+• Détection multiclasse : Masquez automatiquement plaques d'immatriculation, codes QR/barres et données PII (e-mails, téléphones, cartes bancaires Luhn, pièces d'identité, adresses, jetons API).
+• Nettoyage par lot : Traitez jusqu'à 50 photos d'un seul coup depuis la feuille de partage.
+• Profils EXIF précis : Effacement complet, Sûr pour annonces (conserve date et orientation) ou Réencodage strict.
+• Voile vidéo MP4 local : Masquage image par image avec suivi des visages et plaques, réencodage H.264, audio conservé et GPS supprimé.
+• Aperçu Pro à chaud : Testez toutes les fonctions Pro localement depuis les Paramètres.
+
+FONCTIONNALITÉS ANDROID NATIVES
+• Cible de partage Nettoyer & transférer pour photos, vidéos et lots.
+• Tuile de paramètres rapides pour nettoyer une photo en un appui.
+• Widget Bouclier sur l'écran d'accueil avec compteurs et actions rapides.
+• Raccourcis d'application pour Nettoyer, Par lot et Voile vidéo.
+
+GARANTIE OPEN SOURCE
+• 100% open source sous licence Apache 2.0.
+• Zéro pub, zéro traceur, zéro inscription.
+• Les builds FOSS (F-Droid, IzzyOnDroid, GitHub) retirent totalement les permissions INTERNET.
+• Connexion Google optionnelle en version Play : vos photos ne quittent jamais votre téléphone.

@@ -1,0 +1,27 @@
+VeilCam adalah editor privasi foto offline dan penghapus metadata EXIF agar Anda bisa berbagi gambar tanpa membocorkan lokasi atau identitas. Sensor wajah, pelat nomor, atau teks sensitif tanpa internet, tutupi tangkapan layar sebelum diunggah, dan hapus data EXIF tanpa iklan maupun akun.
+
+Saat berbagi dari Kamera, Galeri, Signal, atau WhatsApp, VeilCam mencegat menu berbagi, menghapus koordinat GPS tersembunyi, nomor seri kamera, stempel waktu, paket XMP, dan thumbnail, lalu menampilkan laporan Sebelum -> Sesudah yang transparan.
+
+INTI GRATIS OFFLINE (TANPA BATAS, TANPA WATERMARK)
+• Sensor Piksel Permanen: Buat kotak sensor dengan Buram Gaussian, Mosaik piksel, Blok hitam, atau Derau kriptografis, lengkap dengan pengatur kekuatan, undo/redo, dan kaca pembesar asli.
+• Sensor Wajah Otomatis: Deteksi wajah langsung di perangkat dengan chip interaktif.
+• Hapus EXIF Sekali Ketuk: Hapus GPS, merek/model kamera, nomor seri, MakerNote, XMP/IPTC, dan thumbnail.
+• Ekspor Resolusi Penuh: Simpan JPEG, PNG, atau WebP bersih tanpa watermark.
+• Lab Sampel & Brankas Privasi: Uji fitur dalam 2 detik, simpan preset, lihat riwayat audit, dan ekspor/impor cadangan JSON.
+
+ALAT PRO STUDIO (100% DI PERANGKAT)
+• Sensor Otomatis Multi-Kelas: Deteksi Pelat Nomor, QR/Barcode, dan teks PII sensitif (email, telepon, kartu dengan cek Luhn, KTP/SSN, alamat, dan token API).
+• Pembersih Foto Massal: Bersihkan hingga 50 foto sekaligus dalam satu proses aman memori.
+• Preset EXIF Granular: Pilih Hapus Total, Aman Jual Beli (simpan tanggal & orientasi, hapus GPS/seri), atau Enkode Ulang Ketat.
+• Sensor Video MP4 Lokal: Sensor bingkai demi bingkai dengan pelacakan wajah/pelat, audio tetap terjaga, dan GPS dihapus.
+• Pratinjau Pro di Setelan untuk mencoba semua alat Pro secara lokal.
+
+FITUR ASLI ANDROID
+• Target Berbagi Bersihkan & Teruskan untuk foto, video, dan batch.
+• Tile Pengaturan Cepat untuk pembersihan 1-ketuk.
+• Widget Perisai Privasi di layar utama dan pintasan peluncur.
+
+JAMINAN PRIVASI OPEN SOURCE
+• 100% Open Source di bawah Lisensi Apache 2.0.
+• Nol iklan, nol pelacak, tanpa wajib daftar.
+• Versi FOSS (F-Droid, IzzyOnDroid, GitHub) menghapus total izin INTERNET.

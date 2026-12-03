@@ -30,6 +30,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import io.appfactory.veilcam.MainActivity
+import io.appfactory.veilcam.R
 import io.appfactory.veilcam.data.preferences.UserPreferencesRepository
 import io.appfactory.veilcam.domain.model.PrivacyTelemetry
 
@@ -74,27 +75,32 @@ private fun VeilCamWidgetContent(context: Context, telemetry: PrivacyTelemetry) 
             .padding(14.dp),
         verticalAlignment = Alignment.Vertical.CenterVertically,
     ) {
-        WidgetHeaderRow(telemetry = telemetry, amber = amber, emerald = emerald)
+        WidgetHeaderRow(context = context, telemetry = telemetry, amber = amber, emerald = emerald)
         Spacer(modifier = GlanceModifier.height(10.dp))
-        WidgetMetricsRow(telemetry = telemetry, card = card, silver = silver, muted = muted)
+        WidgetMetricsRow(context = context, telemetry = telemetry, card = card, silver = silver, muted = muted)
         Spacer(modifier = GlanceModifier.height(10.dp))
         WidgetActionRow(context = context, card = card, silver = silver, amber = amber)
     }
 }
 
 @Composable
-private fun WidgetHeaderRow(telemetry: PrivacyTelemetry, amber: ColorProvider, emerald: ColorProvider) {
+private fun WidgetHeaderRow(
+    context: Context,
+    telemetry: PrivacyTelemetry,
+    amber: ColorProvider,
+    emerald: ColorProvider,
+) {
     Row(
         modifier = GlanceModifier.fillMaxWidth(),
         verticalAlignment = Alignment.Vertical.CenterVertically,
     ) {
         Text(
-            text = "VEILCAM SHIELD",
+            text = context.getString(R.string.widget_header_title),
             style = TextStyle(color = amber, fontSize = 12.sp, fontWeight = FontWeight.Bold),
         )
         Spacer(modifier = GlanceModifier.defaultWeight())
         Text(
-            text = "${telemetry.totalPhotosScrubbed} SCRUBBED",
+            text = context.getString(R.string.widget_scrubbed_count, telemetry.totalPhotosScrubbed),
             style = TextStyle(color = emerald, fontSize = 11.sp, fontWeight = FontWeight.Medium),
         )
     }
@@ -102,6 +108,7 @@ private fun WidgetHeaderRow(telemetry: PrivacyTelemetry, amber: ColorProvider, e
 
 @Composable
 private fun WidgetMetricsRow(
+    context: Context,
     telemetry: PrivacyTelemetry,
     card: ColorProvider,
     silver: ColorProvider,
@@ -114,7 +121,7 @@ private fun WidgetMetricsRow(
             valueColor = silver,
             labelColor = muted,
             value = telemetry.totalGpsLeaksBlocked.toString(),
-            label = "GPS Blocked",
+            label = context.getString(R.string.metric_gps_blocked),
         )
         Spacer(modifier = GlanceModifier.width(8.dp))
         WidgetMetricTile(
@@ -123,7 +130,7 @@ private fun WidgetMetricsRow(
             valueColor = silver,
             labelColor = muted,
             value = telemetry.totalExifTagsRemoved.toString(),
-            label = "EXIF Stripped",
+            label = context.getString(R.string.metric_exif_stripped),
         )
     }
 }
@@ -159,7 +166,7 @@ private fun WidgetActionRow(context: Context, card: ColorProvider, silver: Color
             horizontalAlignment = Alignment.Horizontal.CenterHorizontally,
         ) {
             Text(
-                text = "Scrub Photo",
+                text = context.getString(R.string.tile_label),
                 style = TextStyle(color = amberText, fontSize = 12.sp, fontWeight = FontWeight.Bold),
             )
         }
@@ -176,7 +183,7 @@ private fun WidgetActionRow(context: Context, card: ColorProvider, silver: Color
             horizontalAlignment = Alignment.Horizontal.CenterHorizontally,
         ) {
             Text(
-                text = "Batch",
+                text = context.getString(R.string.widget_btn_batch),
                 style = TextStyle(color = silver, fontSize = 12.sp, fontWeight = FontWeight.Medium),
             )
         }

@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ベールカム</string>
+    <string name="share_clean_forward">消去して共有</string>
+    <string name="share_batch_scrub">一括プライバシー消去 (ベールカム)</string>
+    <string name="tile_label">写真を消去</string>
+    <string name="tile_subtitle">GPS削除とぼかし</string>
+    <string name="widget_label">ベールカム プライバシー保護</string>
+    <string name="widget_description">削除されたGPSやEXIF追跡タグ数と1タップ保護を表示します。</string>
+    <string name="widget_header_title">ベールカム 保護シールド</string>
+    <string name="widget_scrubbed_count">%1$d 件消去済み</string>
+    <string name="widget_btn_batch">一括</string>
+    <string name="shortcut_scrub_short">写真を消去</string>
+    <string name="shortcut_scrub_long">写真を加工してEXIFを削除</string>
+    <string name="shortcut_batch_short">一括処理</string>
+    <string name="shortcut_batch_long">最大50枚の写真を一括消去</string>
+    <string name="shortcut_video_short">動画マスク</string>
+    <string name="shortcut_video_long">ローカルMP4動画をマスク処理</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">スタジオ</string>
+    <string name="nav_pipeline">一括と動画</string>
+    <string name="nav_vault">保管庫</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- Shared Metrics, Actions & Badges -->
+    <string name="metric_gps_blocked">GPS遮断</string>
+    <string name="metric_exif_stripped">EXIF削除</string>
+    <string name="metric_cleaned">処理済み</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="state_on">オン</string>
+    <string name="state_off">オフ</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_preview">PRO プレビュー</string>
+    <string name="badge_free_edition">無料版</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="cd_percent_value">%1$dパーセント</string>
+
+    <!-- Domain Enums -->
+    <string name="style_blur">ぼかし</string>
+    <string name="style_mosaic">モザイク</string>
+    <string name="style_blackout">黒塗り</string>
+    <string name="style_noise">ノイズ</string>
+
+    <string name="category_manual">手動</string>
+    <string name="category_face">顔</string>
+    <string name="category_plate">ナンバー</string>
+    <string name="category_pii">個人情報</string>
+    <string name="category_qr">QR・コード</string>
+
+    <string name="policy_full_wipe_label">完全消去</string>
+    <string name="policy_full_wipe_desc">すべてのGPS座標、カメラシリアル番号、日時、XMP、埋め込みサムネイルを削除します。</string>
+    <string name="policy_marketplace_safe_label">フリマ出品向け</string>
+    <string name="policy_marketplace_safe_desc">撮影日と向きを保持し、GPS・機器シリアル・所有者・XMP・サムネイルを削除します。</string>
+    <string name="policy_lockdown_label">厳格再エンコード</string>
+    <string name="policy_lockdown_desc">メタデータ領域やサムネイルを一切含まないクリーンなファイルへ再エンコードします。</string>
+
+    <string name="risk_critical">重大</string>
+    <string name="risk_high">高</string>
+    <string name="risk_medium">中</string>
+    <string name="risk_low">情報</string>
+
+    <string name="theme_darkroom">暗室</string>
+    <string name="theme_silver_paper">印画紙</string>
+    <string name="theme_system">システム</string>
+
+    <string name="pipeline_mode_batch">一括 (最大50枚)</string>
+    <string name="pipeline_mode_video">MP4 動画保護</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">システム既定</string>
+    <string name="settings_language_title">言語</string>
+    <string name="settings_language_change">変更</string>
+    <string name="settings_language_dialog_title">言語を選択</string>
+
+    <!-- Darkroom Canvas & Mask Chips -->
+    <string name="cd_darkroom_workbench_photo">暗室ワークベンチの写真</string>
+    <string name="studio_peeking_original">元画像を表示中</string>
+    <string name="mask_state_masked">マスク中</string>
+    <string name="mask_state_visible">表示中</string>
+    <string name="cd_mask_chip_toggle">%1$s %2$s、%3$s。タップして切り替え。</string>
+    <string name="mask_unmasked">解除済み</string>
+    <string name="cd_remove_mask">%1$s マスクを削除</string>
+
+    <!-- Metadata Diff Sheet -->
+    <string name="diff_exif_scrub_policy">EXIF 削除ポリシー</string>
+    <string name="diff_empty_message">このファイルからGPS、シリアル番号、XMP、隠しEXIFタグは検出されませんでした。</string>
+    <string name="diff_sheet_title">消去前 -&gt; 消去後 メタデータ差分</string>
+    <string name="diff_badge_stripped">%1$d 件削除</string>
+    <string name="diff_badge_clean">クリーン</string>
+    <string name="cd_pro_feature">Pro 機能</string>
+    <string name="cd_critical_privacy_leak">重大なプライバシー漏洩</string>
+    <string name="diff_entry_category_risk">%1$s · %2$s</string>
+
+    <!-- Pro Preview Sheet -->
+    <string name="pro_sheet_title">ベールカム Pro スタジオ</string>
+    <string name="pro_sheet_requested">選択機能: %1$s</string>
+    <string name="pro_sheet_intro">ベールカム無料版ではオフラインでの手動ぼかし・モザイク・黒塗り、自動顔検出、高解像度保存、EXIF完全消去が無制限に使えます。Proは高度なAIと一括機能を追加します:</string>
+    <string name="pro_bullet_1">車のナンバー、個人情報テキスト（メール・電話・カード・住所）、QR・バーコードの自動マスク</string>
+    <string name="pro_bullet_2">共有シートからの一括写真消去（1回あたり最大50枚）</string>
+    <string name="pro_bullet_3">詳細なEXIFプリセット: フリマ出品向け＆厳格再エンコード</string>
+    <string name="pro_bullet_4">ローカルMP4動画のフレーム単位マスクとメタデータ消去</string>
+    <string name="pro_btn_unlock">ベールカム Pro を解除</string>
+    <string name="pro_btn_enable_preview">Pro プレビューを有効化 (無料QAモード)</string>
+    <string name="pro_btn_continue_free">無料版で続ける</string>
+
+    <!-- Studio Empty Tray & Workbench -->
+    <string name="studio_subtitle">オフライン暗室・プライバシー編集スタジオ</string>
+    <string name="studio_contact_tray_title">コンタクトシート</string>
+    <string name="studio_contact_tray_desc">写真を読み込んで顔を自動マスクし、隠れたGPS/EXIF/XMPメタデータを消去して、透かしなしのクリーンなフル解像度コピーを送信します。</string>
+    <string name="studio_btn_pick_photo">端末から写真を選択</string>
+    <string name="studio_btn_camera">カメラ</string>
+    <string name="studio_btn_sample_lab">サンプル体験</string>
+    <string name="studio_share_banner_title">クリーン共有ターゲット</string>
+    <string name="studio_share_banner_desc">カメラ、ギャラリー、Signal、WhatsAppなどから直接写真を共有し、メタデータを消去してから安全に転送できます。</string>
+
+    <string name="share_chooser_clean_forward">ベールカムで消去して転送</string>
+    <string name="studio_busy_scrubbing">EXIFとピクセルを処理中…</string>
+    <string name="studio_busy_scanning">端末内でスキャン中…</string>
+    <string name="cd_close_photo">写真を閉じる</string>
+    <string name="cd_undo_redaction">編集を元に戻す</string>
+    <string name="cd_redo_redaction">編集をやり直す</string>
+    <string name="cd_inspect_exif_diff">%1$d 件のEXIF漏洩の前後差分を確認</string>
+    <string name="studio_exif_leaks_diff">%1$d 件のEXIF · 差分</string>
+    <string name="studio_exif_clean_diff">EXIF 安全 · 差分</string>
+    <string name="cd_loupe_peek">長押しまたはタップで加工前の元画像を表示</string>
+    <string name="cd_loupe_peek_action">元画像プレビューを切り替え</string>
+    <string name="studio_strength_label">強度</string>
+    <string name="cd_redaction_strength">マスクの強度</string>
+    <string name="scan_chip_faces">顔</string>
+    <string name="scan_chip_plates">ナンバー</string>
+    <string name="scan_chip_plates_pro">ナンバー · PRO</string>
+    <string name="scan_chip_pii_qr">個人情報とQR</string>
+    <string name="scan_chip_pii_qr_pro">個人情報とQR · PRO</string>
+    <string name="scan_chip_drawing_box">枠を描画中</string>
+    <string name="scan_chip_draw_box">+ 手動枠を追加</string>
+    <string name="studio_btn_save_clean">クリーン保存</string>
+
+    <string name="studio_status_generating_sample">暗室サンプルを生成中…</string>
+    <string name="studio_status_sample_failed">サンプルの生成に失敗しました</string>
+    <string name="studio_status_faces_detected">%1$d 人の顔を検出しました。タップでオン・オフできます。</string>
+    <string name="studio_status_loaded_ready">%1$s を読み込みました • 編集できます。</string>
+    <string name="studio_status_open_failed">画像を開けませんでした。</string>
+    <string name="pro_feature_plates">ナンバープレート自動検出</string>
+    <string name="pro_feature_pii_qr">個人情報・QR自動マスク</string>
+    <string name="studio_status_detection_unavailable">この画像では検出を利用できません。</string>
+    <string name="studio_status_added_regions">%1$d 件の検出領域を追加しました。</string>
+    <string name="studio_status_no_additional_regions">追加の領域は検出されませんでした。</string>
+    <string name="studio_status_applied_preset">プリセット「%1$s」を適用しました。</string>
+    <string name="studio_status_preset_active">プリセット「%1$s」が有効です。</string>
+    <string name="studio_status_removed_mask">マスクを削除しました。</string>
+    <string name="studio_manual_box_label">枠 #%1$d</string>
+    <string name="studio_status_added_manual">手動マスク枠を追加しました。</string>
+    <string name="studio_status_scrubbed_summary">EXIF %1$d 件・マスク %2$d 件を処理済み</string>
+    <string name="studio_status_saved_gallery_suffix"> • Pictures/VeilCam に保存</string>
+    <string name="studio_status_export_failed">書き出しに失敗しました。</string>
+    <string name="studio_status_pro_enabled">Pro プレビュー有効 — すべてのAI・一括機能が利用可能です。</string>
+
+    <!-- Batch & Video Pipeline -->
+    <string name="pipeline_title">一括処理と MP4 動画</string>
+    <string name="pipeline_subtitle">大容量オフライン消去と MP4 フレーム単位マスク</string>
+    <string name="pipeline_batch_queue_title">複数写真キュー</string>
+    <string name="pipeline_queue_count">%1$d / %2$d</string>
+    <string name="pipeline_btn_pick_batch">最大50枚の写真を選択</string>
+    <string name="pipeline_btn_replace_batch">キューを変更 (%1$d 枚選択中)</string>
+    <string name="pipeline_save_to_gallery">Pictures/VeilCam にコピーを保存</string>
+    <string name="pipeline_batch_progress">%1$d/%2$d • %3$s</string>
+    <string name="pipeline_btn_scrub_queue">オフラインで一括消去</string>
+    <string name="pipeline_btn_unlock_batch">一括処理を解除 (Pro プレビュー)</string>
+    <string name="pipeline_batch_empty_hint">一括消去を始めるには上で写真を1枚以上選択してください。</string>
+    <string name="pipeline_batch_complete">一括処理完了: %1$d/%2$d 枚消去</string>
+    <string name="pipeline_batch_stats">EXIF削除: %1$d · GPS遮断: %2$d · マスク: %3$d</string>
+    <string name="share_chooser_forward_batch">消去済みの一括写真を共有</string>
+    <string name="pipeline_btn_share_batch">クリーンな %1$d 枚をすべて共有</string>
+    <string name="pipeline_video_title">ローカル MP4 フレームマスク</string>
+    <string name="pipeline_btn_pick_video">ローカル MP4 動画を選択</string>
+    <string name="pipeline_video_gps_present">GPSメタデータあり</string>
+    <string name="pipeline_video_no_gps">GPSタグなし</string>
+    <string name="cd_video_playback_position">動画の再生位置</string>
+    <string name="cd_video_position_of">%1$s / %2$s</string>
+    <string name="pipeline_btn_scan_frame">フレーム解析</string>
+    <string name="pipeline_chip_track_faces">顔を追跡</string>
+    <string name="pipeline_video_encoding">フレーム %1$d/%2$d をエンコード中…</string>
+    <string name="pipeline_btn_export_video">クリーン MP4 を書き出す</string>
+    <string name="pipeline_btn_unlock_video">動画マスクを解除 (Pro プレビュー)</string>
+    <string name="pipeline_video_ready">クリーン MP4 完成 (%1$d フレーム · メタデータ削除済み)</string>
+    <string name="share_chooser_redacted_mp4">マスク済み MP4 を共有</string>
+    <string name="pipeline_btn_share_video">クリーン MP4 を共有</string>
+    <string name="pro_feature_batch">一括写真消去 (最大50枚)</string>
+    <string name="pro_feature_video">ローカル MP4 動画マスク</string>
+    <string name="pipeline_batch_source_name">一括 (%1$d 枚)</string>
+    <string name="pipeline_error_batch_failed">一括処理に失敗しました。</string>
+    <string name="pipeline_error_permission_denied">権限が拒否されました。</string>
+    <string name="pipeline_error_video_inspect">MP4 動画を解析できませんでした。</string>
+    <string name="pipeline_error_video_encode">この端末では動画エンコードを利用できません。</string>
+    <string name="pipeline_video_track_label">トラック #%1$d</string>
+
+    <!-- Audit Vault -->
+    <string name="share_chooser_export_vault">ベールカム保管庫 JSON を書き出す</string>
+    <string name="vault_title">監査保管庫</string>
+    <string name="vault_subtitle">画像を含まないローカル履歴台帳と再利用可能なEXIF/マスク設定</string>
+    <string name="vault_btn_export_json">JSON 書き出し</string>
+    <string name="vault_btn_import_json">JSON 読み込み</string>
+    <string name="vault_presets_header">マスクプリセット</string>
+    <string name="vault_btn_new_preset">新規プリセット</string>
+    <string name="vault_history_header">消去履歴</string>
+    <string name="vault_btn_clear_all">すべて消去</string>
+    <string name="vault_empty_history">記録はまだありません。スタジオで写真を消去するとプライバシー台帳が始まります。</string>
+    <string name="vault_ledger_title">累計プライバシー保護</string>
+    <string name="vault_metric_regions_veiled">マスク領域</string>
+    <string name="vault_metric_files">ファイル</string>
+    <string name="vault_preset_summary">%1$s (%2$d%%) · %3$s · GPS削除: %4$s</string>
+    <string name="cd_delete_preset">プリセット %1$s を削除</string>
+    <string name="vault_history_meta">%1$s · EXIF %2$d · マスク %3$d</string>
+    <string name="vault_history_gps_blocked"> · GPS遮断済み</string>
+    <string name="cd_delete_audit_item">履歴 %1$s を削除</string>
+    <string name="vault_dialog_new_preset_title">新規マスクプリセット</string>
+    <string name="vault_dialog_preset_name_label">プリセット名</string>
+    <string name="vault_dialog_strip_camera">カメラ機種名を削除</string>
+    <string name="vault_dialog_detect_faces">顔を自動検出</string>
+    <string name="vault_dialog_detect_plates">ナンバーを自動検出</string>
+    <string name="vault_dialog_save_preset">プリセットを保存</string>
+    <string name="vault_status_activated_preset">「%1$s」を有効化しました。</string>
+    <string name="vault_default_custom_preset_name">カスタムプリセット</string>
+    <string name="vault_status_saved_preset">プリセット「%1$s」を保存しました。</string>
+    <string name="vault_status_deleted_preset">プリセットを削除しました。</string>
+    <string name="vault_status_history_cleared">監査履歴を消去しました。</string>
+    <string name="vault_status_exported_json">プリセットと台帳のJSONを書き出しました。</string>
+    <string name="vault_error_export_failed">書き出しに失敗しました。</string>
+    <string name="vault_error_read_backup">バックアップファイルを読み込めません。</string>
+    <string name="vault_status_imported_records">%1$d 件のレコードを読み込みました。</string>
+    <string name="vault_error_invalid_backup">無効なバックアップ JSON ファイルです。</string>
+
+    <!-- Studio Settings -->
+    <string name="settings_title">スタジオ設定</string>
+    <string name="settings_tier_title">プランと Pro プレビュー</string>
+    <string name="settings_billing_live">PLAY 課金有効</string>
+    <string name="settings_billing_off">課金オフ (QA モード)</string>
+    <string name="settings_tier_desc">実行時に無料版と Pro プレビューを切り替え、ナンバー/個人情報/QR自動マスク、50枚一括処理、詳細EXIF設定、MP4動画マスクをテストできます。</string>
+    <string name="settings_tier_free">無料プラン</string>
+    <string name="settings_tier_pro">Pro プレビュー</string>
+    <string name="settings_appearance_title">暗室の外観</string>
+    <string name="settings_dynamic_color_title">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_subtitle">壁紙色調の適用 (オフで暗室パレットを維持)</string>
+    <string name="settings_haptics_title">シャッター触覚フィードバック</string>
+    <string name="settings_haptics_subtitle">マスク切替、描画、元画像ルーペでの微細な振動</string>
+    <string name="settings_defaults_title">マスク・書き出しの既定値</string>
+    <string name="settings_export_quality">書き出し品質</string>
+    <string name="cd_export_quality">書き出し品質</string>
+    <string name="settings_auto_scan_faces_title">読み込み時に顔を自動スキャン</string>
+    <string name="settings_auto_scan_faces_subtitle">写真を開いたときに自動で人の顔を検出します</string>
+    <string name="settings_sync_title">プリセット同期 (任意)</string>
+    <string name="settings_channel_tenant">チャネル: %1$s · テナント: %2$s</string>
+    <string name="settings_foss_sync_note" formatted="false">FOSS 版は Google Play Services・Firebase・通信権限を一切持たない 100% オフライン版です。バックアップには保管庫 -&gt; JSON 書き出しをご利用ください。</string>
+    <string name="settings_play_sync_desc">任意の Google ログインにより、プリセットと集計統計のみを /tenants/%1$s/users/{uid}/... に同期します。</string>
+    <string name="settings_btn_sign_in">Google でログイン (任意)</string>
+    <string name="settings_btn_syncing">同期中…</string>
+    <string name="settings_btn_sync_presets">プリセットを同期</string>
+    <string name="settings_btn_sign_out">ログアウト</string>
+    <string name="settings_privacy_title" formatted="false">100% 端末完結プライバシー設計</string>
+    <string name="settings_privacy_desc">広告・追跡・未加工画像の送信は一切ありません。ぼかし、モザイク、EXIF/GPS消去、各種検出、MP4エンコードはすべて端末上で実行されます。</string>
+    <string name="settings_build_tenant">ビルド: %1$s · テナント: %2$s</string>
+    <string name="settings_status_signed_in">ログイン済み (%1$s)。</string>
+    <string name="settings_status_signin_cancelled">ログインがキャンセルされました。</string>
+    <string name="settings_status_signed_out">ログアウトしました。</string>
+    <string name="settings_status_sync_deferred">オフラインのためクラウド同期を保留しました。</string>
+</resources>

@@ -1,0 +1,29 @@
+VeloCam è un editor per la privacy offline pensato per sfocare volti e rimuovere metadati dalle foto senza svelare posizione o identità. Oscura volti, targhe o testi sensibili senza internet, censura screenshot prima di pubblicarli ed elimina i tag EXIF senza pubblicità né account.
+
+Condividendo da Fotocamera, Galleria, Signal o WhatsApp, VeloCam intercetta la condivisione, elimina coordinate GPS nascoste, seriali fotocamera, date, pacchetti XMP e miniature integrate, mostrando un report chiaro Prima -> Dopo.
+
+NUCLEO GRATUITO OFFLINE (ILLIMITATO, ZERO FILIGRANE)
+• Oscuramento manuale irreversibile: Disegna maschere con Sfocatura gaussiana, Mosaico, Barra nera o Rumore crittografico con intensità regolabile, annulla/ripeti e lente originale.
+• Rilevamento automatico volti: Trova i volti sul dispositivo con controlli interattivi.
+• Pulizia EXIF e condivisione: Rimozione completa in un tocco di GPS, marca/modello, seriali, MakerNote, XMP/IPTC e miniature.
+• Esportazione a piena risoluzione: JPEG, PNG o WebP puliti senza filigrane.
+• Foto di prova e Cassaforte: Verifica tutto in 2 secondi, salva profili, controlla la cronologia locale ed esporta in JSON.
+
+STRUMENTI PRO STUDIO (100% SUL DISPOSITIVO)
+• Auto-oscuramento multiclasse: Rileva targhe, codici QR/barre e dati PII (email, telefoni, carte con verifica Luhn, documenti, indirizzi e token API).
+• Pulizia batch: Pulisci fino a 50 foto in un solo passaggio dal menu Condividi.
+• Profili EXIF granulari: Pulizia totale, Sicuro per annunci (mantiene data e orientamento) o Ricodifica totale.
+• Velo video MP4 locale: Oscuramento fotogramma per fotogramma con tracciamento volti/targhe, audio preservato e rimozione GPS.
+• Anteprima Pro in tempo reale: Prova tutte le funzioni Pro dalle Impostazioni.
+
+FUNZIONI ANDROID NATIVE
+• Destinazione Pulisci e inoltra per foto, video e batch fino a 50 immagini.
+• Riquadro nelle Impostazioni Rapide per pulire una foto in 1 tocco.
+• Widget Scudo Privacy sulla schermata Home con contatori e azioni rapide.
+• Scorciatoie launcher per Pulisci foto, Batch e Velo video.
+
+GARANZIA OPEN SOURCE
+• 100% open source con licenza Apache 2.0.
+• Zero annunci, zero tracker, nessuna registrazione richiesta.
+• Le build FOSS (F-Droid, IzzyOnDroid, GitHub) rimuovono del tutto i permessi di rete.
+• Accesso Google opzionale su Play: le tue foto restano sempre sul dispositivo.

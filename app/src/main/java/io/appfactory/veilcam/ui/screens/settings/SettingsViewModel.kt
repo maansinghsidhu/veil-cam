@@ -1,9 +1,11 @@
 package io.appfactory.veilcam.ui.screens.settings
 
 import android.app.Activity
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.appfactory.veilcam.BuildConfig
+import io.appfactory.veilcam.R
 import io.appfactory.veilcam.data.preferences.UserPreferencesRepository
 import io.appfactory.veilcam.data.repository.VeilCamRepository
 import io.appfactory.veilcam.domain.model.ExportFormat
@@ -24,6 +26,7 @@ import kotlinx.coroutines.launch
 
 @Suppress("TooManyFunctions")
 class SettingsViewModel(
+    private val context: Context,
     private val repository: VeilCamRepository,
     private val preferencesRepository: UserPreferencesRepository,
     private val entitlementRepository: EntitlementRepository,
@@ -105,7 +108,8 @@ class SettingsViewModel(
                     _uiState.update {
                         it.copy(
                             isSyncing = false,
-                            syncStatusMessage = "Signed in (${signedIn.provider}).",
+                            syncStatusMessage =
+                            context.getString(R.string.settings_status_signed_in, signedIn.provider),
                         )
                     }
                 }
@@ -113,7 +117,8 @@ class SettingsViewModel(
                     _uiState.update {
                         it.copy(
                             isSyncing = false,
-                            syncStatusMessage = err.localizedMessage ?: "Sign-in cancelled.",
+                            syncStatusMessage =
+                            err.localizedMessage ?: context.getString(R.string.settings_status_signin_cancelled),
                         )
                     }
                 }
@@ -123,7 +128,9 @@ class SettingsViewModel(
     fun signOut() {
         viewModelScope.launch {
             accountAuthRepository.signOut()
-            _uiState.update { it.copy(syncStatusMessage = "Signed out.") }
+            _uiState.update {
+                it.copy(syncStatusMessage = context.getString(R.string.settings_status_signed_out))
+            }
         }
     }
 
@@ -148,7 +155,8 @@ class SettingsViewModel(
                 _uiState.update {
                     it.copy(
                         isSyncing = false,
-                        syncStatusMessage = err.localizedMessage ?: "Cloud sync deferred offline.",
+                        syncStatusMessage =
+                        err.localizedMessage ?: context.getString(R.string.settings_status_sync_deferred),
                     )
                 }
             }

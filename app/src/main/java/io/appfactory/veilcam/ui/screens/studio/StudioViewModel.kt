@@ -5,6 +5,7 @@ import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.appfactory.veilcam.R
 import io.appfactory.veilcam.data.repository.VeilCamRepository
 import io.appfactory.veilcam.domain.model.DetectionCategory
 import io.appfactory.veilcam.domain.model.ExifPolicyPreset
@@ -77,12 +78,18 @@ class StudioViewModel(
 
     fun loadSamplePhoto() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isScanning = true, statusMessage = "Generating Darkroom Sample…") }
+            _uiState.update {
+                it.copy(isScanning = true, statusMessage = context.getString(R.string.studio_status_generating_sample))
+            }
             runCatching { SampleDarkroomGenerator.generateSamplePhotoUri(context) }
                 .onSuccess { uri -> loadPhoto(uri, "Sample_Street_Receipt.jpg") }
                 .onFailure { err ->
                     _uiState.update {
-                        it.copy(isScanning = false, statusMessage = err.localizedMessage ?: "Sample failed")
+                        it.copy(
+                            isScanning = false,
+                            statusMessage =
+                            err.localizedMessage ?: context.getString(R.string.studio_status_sample_failed),
+                        )
                     }
                 }
         }
@@ -135,16 +142,20 @@ class StudioViewModel(
                             lastExportResult = null,
                             statusMessage =
                             if (initialMasks.isNotEmpty()) {
-                                "Auto-detected ${initialMasks.size} face(s). Tap any face to toggle."
+                                context.getString(R.string.studio_status_faces_detected, initialMasks.size)
                             } else {
-                                "Loaded ${loaded.displayName} • Ready to redact."
+                                context.getString(R.string.studio_status_loaded_ready, loaded.displayName)
                             },
                         )
                     }
                     schedulePreviewRender()
                 }.onFailure { err ->
                     _uiState.update {
-                        it.copy(isScanning = false, statusMessage = err.localizedMessage ?: "Could not open image.")
+                        it.copy(
+                            isScanning = false,
+                            statusMessage =
+                            err.localizedMessage ?: context.getString(R.string.studio_status_open_failed),
+                        )
                     }
                 }
             }
@@ -154,7 +165,7 @@ class StudioViewModel(
         val isPro = tier.value == AppTier.PRO
         if ((detectPlates || detectPiiAndQr) && !isPro) {
             val featureLabel =
-                if (detectPlates) "License Plate Auto-Scan" else "Sensitive PII & QR Auto-Redaction"
+                context.getString(if (detectPlates) R.string.pro_feature_plates else R.string.pro_feature_pii_qr)
             _uiState.update { it.copy(proPromptFeature = featureLabel) }
             return
         }
@@ -180,17 +191,26 @@ class StudioViewModel(
                         }.onFailure { if (it is CancellationException) throw it }.getOrNull()
                     if (res == null) {
                         _uiState.update {
-                            it.copy(isScanning = false, statusMessage = "Detection unavailable on this frame.")
+                            it.copy(
+                                isScanning = false,
+                                statusMessage = context.getString(R.string.studio_status_detection_unavailable),
+                            )
                         }
                         return@launch
                     }
                     val merged = mergeNewMasks(state.masks, res.masks)
                     val added = merged.size - state.masks.size
                     if (added > 0) {
-                        commitMaskMutation(merged, "Added $added auto-detected region(s).")
+                        commitMaskMutation(
+                            merged,
+                            context.getString(R.string.studio_status_added_regions, added),
+                        )
                     } else {
                         _uiState.update {
-                            it.copy(isScanning = false, statusMessage = "No additional regions detected.")
+                            it.copy(
+                                isScanning = false,
+                                statusMessage = context.getString(R.string.studio_status_no_additional_regions),
+                            )
                         }
                     }
                 } finally {
@@ -215,9 +235,11 @@ class StudioViewModel(
                 m.copy(style = preset.redactionStyle, intensity = preset.blurRadius)
             }
         if (updated.isNotEmpty()) {
-            commitMaskMutation(updated, "Applied preset '${preset.name}'.")
+            commitMaskMutation(updated, context.getString(R.string.studio_status_applied_preset, preset.name))
         } else {
-            _uiState.update { it.copy(statusMessage = "Preset '${preset.name}' active.") }
+            _uiState.update {
+                it.copy(statusMessage = context.getString(R.string.studio_status_preset_active, preset.name))
+            }
         }
     }
 
@@ -235,7 +257,7 @@ class StudioViewModel(
 
     fun deleteMask(maskId: String) {
         val updated = _uiState.value.masks.filterNot { it.id == maskId }
-        commitMaskMutation(updated, "Removed redaction mask.")
+        commitMaskMutation(updated, context.getString(R.string.studio_status_removed_mask))
     }
 
     fun addManualRect(rect: NormalizedRect) {
@@ -249,9 +271,9 @@ class StudioViewModel(
                 style = state.activeStyle,
                 intensity = state.activeIntensity,
                 isEnabled = true,
-                detailLabel = "Box #$manualCount",
+                detailLabel = context.getString(R.string.studio_manual_box_label, manualCount),
             )
-        commitMaskMutation(state.masks + newMask, "Added manual redaction box.")
+        commitMaskMutation(state.masks + newMask, context.getString(R.string.studio_status_added_manual))
     }
 
     fun setDrawMode(enabled: Boolean) {
@@ -321,7 +343,9 @@ class StudioViewModel(
 
     fun selectExifPolicy(policy: ExifPolicyPreset) {
         if (policy.isProOnly && tier.value != AppTier.PRO) {
-            _uiState.update { it.copy(showDiffSheet = false, proPromptFeature = policy.label) }
+            _uiState.update {
+                it.copy(showDiffSheet = false, proPromptFeature = context.getString(policy.labelRes))
+            }
             return
         }
         _uiState.update { it.copy(exifPolicy = policy) }
@@ -377,8 +401,16 @@ class StudioViewModel(
                         pendingShareUri = if (openShareSheet) export.shareUri else null,
                         statusMessage =
                         buildString {
-                            append("Scrubbed $tagsStripped EXIF tag(s), ${export.masksApplied} mask(s)")
-                            if (export.savedGalleryUri != null) append(" • Saved to Pictures/VeilCam")
+                            append(
+                                context.getString(
+                                    R.string.studio_status_scrubbed_summary,
+                                    tagsStripped,
+                                    export.masksApplied,
+                                ),
+                            )
+                            if (export.savedGalleryUri != null) {
+                                append(context.getString(R.string.studio_status_saved_gallery_suffix))
+                            }
                         },
                     )
                 }
@@ -386,7 +418,8 @@ class StudioViewModel(
                 _uiState.update {
                     it.copy(
                         isExporting = false,
-                        statusMessage = err.localizedMessage ?: "Export failed.",
+                        statusMessage =
+                        err.localizedMessage ?: context.getString(R.string.studio_status_export_failed),
                     )
                 }
             }
@@ -405,7 +438,10 @@ class StudioViewModel(
         viewModelScope.launch {
             entitlementRepository.setPreviewTier(AppTier.PRO)
             _uiState.update {
-                it.copy(proPromptFeature = null, statusMessage = "Pro Preview enabled — all AI & batch tools live.")
+                it.copy(
+                    proPromptFeature = null,
+                    statusMessage = context.getString(R.string.studio_status_pro_enabled),
+                )
             }
         }
     }

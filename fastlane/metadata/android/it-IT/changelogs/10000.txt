@@ -1,0 +1,6 @@
+VeloCam v1.0.0 — Prima release open source:
+- Studio camera oscura offline con sfocatura, mosaico, oscuramento e rumore + lente
+- Rilevamento automatico volti + Pro per targhe, PII e codici QR/barre
+- Rimozione EXIF/GPS/XMP/MakerNote con confronto Prima -> Dopo
+- Pulizia batch (fino a 50 foto) e oscuramento video MP4 locale
+- Condivisione pulita, riquadro rapido, widget e scorciatoie app

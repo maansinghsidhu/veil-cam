@@ -50,10 +50,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.veilcam.R
 import io.appfactory.veilcam.domain.model.RedactionPreset
 import io.appfactory.veilcam.domain.model.RedactionStyle
 import io.appfactory.veilcam.domain.model.ScrubAuditRecord
@@ -85,7 +87,9 @@ fun VaultScreen(
                 putExtra(Intent.EXTRA_STREAM, uri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-        context.startActivity(Intent.createChooser(share, "Export VeilCam Vault JSON"))
+        context.startActivity(
+            Intent.createChooser(share, context.getString(R.string.share_chooser_export_vault)),
+        )
         viewModel.consumePendingBackupShareUri()
     }
 
@@ -144,9 +148,9 @@ fun VaultScreen(
 
 @Composable
 private fun VaultHeader(statusMessage: String?) {
-    Text(text = "Audit Vault", style = MaterialTheme.typography.headlineMedium)
+    Text(text = stringResource(R.string.vault_title), style = MaterialTheme.typography.headlineMedium)
     Text(
-        text = "Zero-image local telemetry ledger & reusable EXIF/redaction presets",
+        text = stringResource(R.string.vault_subtitle),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -162,12 +166,12 @@ private fun VaultBackupRow(onExportJson: () -> Unit, onImportJson: () -> Unit) {
         OutlinedButton(onClick = onExportJson, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
             Icon(Icons.Default.FileUpload, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Export JSON")
+            Text(stringResource(R.string.vault_btn_export_json))
         }
         OutlinedButton(onClick = onImportJson, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
             Icon(Icons.Default.FileDownload, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Import JSON")
+            Text(stringResource(R.string.vault_btn_import_json))
         }
     }
 }
@@ -179,11 +183,11 @@ private fun PresetsSectionHeader(onAddPreset: () -> Unit) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = "Redaction Presets", style = MaterialTheme.typography.titleLarge)
+        Text(text = stringResource(R.string.vault_presets_header), style = MaterialTheme.typography.titleLarge)
         TextButton(onClick = onAddPreset, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(4.dp))
-            Text("New Preset")
+            Text(stringResource(R.string.vault_btn_new_preset))
         }
     }
 }
@@ -195,10 +199,10 @@ private fun HistorySectionHeader(hasHistory: Boolean, onClearAll: () -> Unit) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = "Scrub History", style = MaterialTheme.typography.titleLarge)
+        Text(text = stringResource(R.string.vault_history_header), style = MaterialTheme.typography.titleLarge)
         if (hasHistory) {
             TextButton(onClick = onClearAll, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Clear All", color = MaterialTheme.colorScheme.secondary)
+                Text(stringResource(R.string.vault_btn_clear_all), color = MaterialTheme.colorScheme.secondary)
             }
         }
     }
@@ -212,7 +216,7 @@ private fun EmptyHistoryCard() {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Text(
-            text = "No scrub sessions recorded yet. Clean a photo in Studio to start your privacy ledger.",
+            text = stringResource(R.string.vault_empty_history),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(16.dp),
@@ -234,7 +238,7 @@ private fun LedgerSummaryCard(state: VaultUiState) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.Shield, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(8.dp))
-                Text("Cumulative Privacy Protection", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.vault_ledger_title), style = MaterialTheme.typography.titleMedium)
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -246,7 +250,7 @@ private fun LedgerSummaryCard(state: VaultUiState) {
                         style = MonoTelemetryLarge,
                         color = MaterialTheme.colorScheme.secondary,
                     )
-                    Text("GPS Blocked", style = MaterialTheme.typography.labelSmall)
+                    Text(stringResource(R.string.metric_gps_blocked), style = MaterialTheme.typography.labelSmall)
                 }
                 Column {
                     Text(
@@ -254,7 +258,7 @@ private fun LedgerSummaryCard(state: VaultUiState) {
                         style = MonoTelemetryLarge,
                         color = MaterialTheme.colorScheme.primary,
                     )
-                    Text("EXIF Stripped", style = MaterialTheme.typography.labelSmall)
+                    Text(stringResource(R.string.metric_exif_stripped), style = MaterialTheme.typography.labelSmall)
                 }
                 Column {
                     Text(
@@ -262,11 +266,14 @@ private fun LedgerSummaryCard(state: VaultUiState) {
                         style = MonoTelemetryLarge,
                         color = MaterialTheme.colorScheme.tertiary,
                     )
-                    Text("Regions Veiled", style = MaterialTheme.typography.labelSmall)
+                    Text(
+                        stringResource(R.string.vault_metric_regions_veiled),
+                        style = MaterialTheme.typography.labelSmall,
+                    )
                 }
                 Column {
                     Text(state.telemetry.totalPhotosScrubbed.toString(), style = MonoTelemetryLarge)
-                    Text("Files", style = MaterialTheme.typography.labelSmall)
+                    Text(stringResource(R.string.vault_metric_files), style = MaterialTheme.typography.labelSmall)
                 }
             }
         }
@@ -312,8 +319,13 @@ private fun PresetCard(preset: RedactionPreset, isActive: Boolean, onActivate: (
                 )
                 Text(
                     text =
-                    "${preset.redactionStyle.label} (${preset.blurRadius}%) · " +
-                        "${preset.defaultExportFormat.name} · GPS Strip: ${preset.stripGps}",
+                    stringResource(
+                        R.string.vault_preset_summary,
+                        stringResource(preset.redactionStyle.labelRes),
+                        preset.blurRadius,
+                        preset.defaultExportFormat.name,
+                        stringResource(if (preset.stripGps) R.string.state_on else R.string.state_off),
+                    ),
                     style = MonoTelemetrySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -323,7 +335,10 @@ private fun PresetCard(preset: RedactionPreset, isActive: Boolean, onActivate: (
                 !preset.presetId.startsWith("preset_lockdown")
             ) {
                 IconButton(onClick = onDelete, modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.Default.Delete, contentDescription = "Delete preset ${preset.name}")
+                    Icon(
+                        Icons.Default.Delete,
+                        contentDescription = stringResource(R.string.cd_delete_preset, preset.name),
+                    )
                 }
             }
         }
@@ -361,17 +376,24 @@ private fun HistoryRow(record: ScrubAuditRecord, onDelete: () -> Unit) {
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }
+                val historyMeta =
+                    stringResource(
+                        R.string.vault_history_meta,
+                        formatter.format(Date(record.timestampMs)),
+                        record.exifTagsStripped,
+                        record.totalMasksApplied,
+                    ) + if (record.gpsLeakBlocked) stringResource(R.string.vault_history_gps_blocked) else ""
                 Text(
-                    text =
-                    "${formatter.format(Date(record.timestampMs))} · " +
-                        "${record.exifTagsStripped} EXIF · ${record.totalMasksApplied} masks" +
-                        if (record.gpsLeakBlocked) " · GPS BLOCKED" else "",
+                    text = historyMeta,
                     style = MonoTelemetrySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             IconButton(onClick = onDelete, modifier = Modifier.size(48.dp)) {
-                Icon(Icons.Default.Delete, contentDescription = "Delete audit item ${record.sourceName}")
+                Icon(
+                    Icons.Default.Delete,
+                    contentDescription = stringResource(R.string.cd_delete_audit_item, record.sourceName),
+                )
             }
         }
     }
@@ -387,7 +409,7 @@ private fun CreatePresetDialog(onCreate: (CreatePresetRequest) -> Unit, onDismis
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("New Redaction Preset") },
+        title = { Text(stringResource(R.string.vault_dialog_new_preset_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -396,7 +418,7 @@ private fun CreatePresetDialog(onCreate: (CreatePresetRequest) -> Unit, onDismis
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Preset Name") },
+                    label = { Text(stringResource(R.string.vault_dialog_preset_name_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -408,14 +430,14 @@ private fun CreatePresetDialog(onCreate: (CreatePresetRequest) -> Unit, onDismis
                         FilterChip(
                             selected = style == option,
                             onClick = { style = option },
-                            label = { Text(option.label, maxLines = 1) },
+                            label = { Text(stringResource(option.labelRes), maxLines = 1) },
                             modifier = Modifier.heightIn(min = 48.dp),
                         )
                     }
                 }
-                DialogSwitchRow("Strip Camera Make/Model", stripCamera) { stripCamera = it }
-                DialogSwitchRow("Auto-Detect Faces", detectFaces) { detectFaces = it }
-                DialogSwitchRow("Auto-Detect Plates", detectPlates) { detectPlates = it }
+                DialogSwitchRow(stringResource(R.string.vault_dialog_strip_camera), stripCamera) { stripCamera = it }
+                DialogSwitchRow(stringResource(R.string.vault_dialog_detect_faces), detectFaces) { detectFaces = it }
+                DialogSwitchRow(stringResource(R.string.vault_dialog_detect_plates), detectPlates) { detectPlates = it }
             }
         },
         confirmButton = {
@@ -433,12 +455,12 @@ private fun CreatePresetDialog(onCreate: (CreatePresetRequest) -> Unit, onDismis
                     ),
                 )
             }) {
-                Text("Save Preset")
+                Text(stringResource(R.string.vault_dialog_save_preset))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.action_cancel))
             }
         },
     )

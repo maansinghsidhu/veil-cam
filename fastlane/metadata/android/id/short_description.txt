@@ -1,0 +1,1 @@
+Sensor wajah, pelat, PII & hapus GPS EXIF offline. Open source, tanpa iklan.

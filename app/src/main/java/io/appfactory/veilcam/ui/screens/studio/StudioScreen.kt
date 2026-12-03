@@ -70,6 +70,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
@@ -81,6 +82,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.veilcam.R
 import io.appfactory.veilcam.domain.model.RedactionStyle
 import io.appfactory.veilcam.platform.AppTier
 import io.appfactory.veilcam.ui.components.DarkroomCanvas
@@ -137,7 +139,9 @@ fun StudioScreen(viewModel: StudioViewModel, triggerPhotoPickerSignal: Int, modi
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
             runCatching {
-                context.startActivity(Intent.createChooser(shareIntent, "Clean & Forward via VeilCam"))
+                context.startActivity(
+                    Intent.createChooser(shareIntent, context.getString(R.string.share_chooser_clean_forward)),
+                )
             }
             viewModel.consumePendingShareUri()
         },
@@ -242,7 +246,10 @@ private fun StudioBusyOverlay(isScanning: Boolean, isExporting: Boolean, modifie
             )
             Spacer(Modifier.width(12.dp))
             Text(
-                text = if (isExporting) "Scrubbing EXIF & Pixels…" else "Scanning On-Device…",
+                text =
+                stringResource(
+                    if (isExporting) R.string.studio_busy_scrubbing else R.string.studio_busy_scanning,
+                ),
                 style = MaterialTheme.typography.titleSmall,
             )
         }
@@ -356,7 +363,7 @@ private fun WorkbenchTelemetryTopBar(state: StudioUiState, viewModel: StudioView
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = viewModel::clearPhoto, modifier = Modifier.size(48.dp)) {
-                Icon(Icons.Default.Close, contentDescription = "Close photo")
+                Icon(Icons.Default.Close, contentDescription = stringResource(R.string.cd_close_photo))
             }
             ExifDiffPill(leaksCount = leaksCount, onClick = { viewModel.setDiffSheetVisible(true) })
         }
@@ -368,10 +375,10 @@ private fun WorkbenchTelemetryTopBar(state: StudioUiState, viewModel: StudioView
                 modifier = Modifier.padding(end = 4.dp),
             )
             IconButton(onClick = viewModel::undo, enabled = state.canUndo, modifier = Modifier.size(48.dp)) {
-                Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = "Undo redaction")
+                Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = stringResource(R.string.cd_undo_redaction))
             }
             IconButton(onClick = viewModel::redo, enabled = state.canRedo, modifier = Modifier.size(48.dp)) {
-                Icon(Icons.AutoMirrored.Filled.Redo, contentDescription = "Redo redaction")
+                Icon(Icons.AutoMirrored.Filled.Redo, contentDescription = stringResource(R.string.cd_redo_redaction))
             }
             LoupePeekButton(
                 isPeeking = state.isPeekingOriginal,
@@ -396,6 +403,7 @@ private fun ExifDiffPill(leaksCount: Int, onClick: () -> Unit) {
         } else {
             MaterialTheme.colorScheme.onTertiaryContainer
         }
+    val inspectCd = stringResource(R.string.cd_inspect_exif_diff, leaksCount)
     Surface(
         color = bg,
         shape = RoundedCornerShape(10.dp),
@@ -404,7 +412,7 @@ private fun ExifDiffPill(leaksCount: Int, onClick: () -> Unit) {
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(10.dp))
             .clickable(onClick = onClick)
-            .semantics { contentDescription = "Inspect $leaksCount EXIF leaks before and after diff" },
+            .semantics { contentDescription = inspectCd },
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -412,7 +420,12 @@ private fun ExifDiffPill(leaksCount: Int, onClick: () -> Unit) {
         ) {
             AnimatedContent(targetState = leaksCount, label = "leakCounter") { count ->
                 Text(
-                    text = if (count > 0) "$count EXIF LEAKS · DIFF" else "EXIF CLEAN · DIFF",
+                    text =
+                    if (count > 0) {
+                        stringResource(R.string.studio_exif_leaks_diff, count)
+                    } else {
+                        stringResource(R.string.studio_exif_clean_diff)
+                    },
                     style = MaterialTheme.typography.labelMedium,
                     color = fg,
                 )
@@ -424,6 +437,8 @@ private fun ExifDiffPill(leaksCount: Int, onClick: () -> Unit) {
 @Composable
 private fun LoupePeekButton(isPeeking: Boolean, hapticsEnabled: Boolean, onPeekChange: (Boolean) -> Unit) {
     val haptics = LocalHapticFeedback.current
+    val peekCd = stringResource(R.string.cd_loupe_peek)
+    val peekAction = stringResource(R.string.cd_loupe_peek_action)
     Surface(
         color = if (isPeeking) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = RoundedCornerShape(10.dp),
@@ -443,8 +458,8 @@ private fun LoupePeekButton(isPeeking: Boolean, hapticsEnabled: Boolean, onPeekC
             }
             .semantics {
                 role = Role.Button
-                contentDescription = "Hold or tap to toggle original unredacted photo"
-                onClick(label = "Toggle original photo preview") {
+                contentDescription = peekCd
+                onClick(label = peekAction) {
                     onPeekChange(!isPeeking)
                     true
                 }
@@ -488,9 +503,11 @@ private fun WorkbenchControlDeck(
             onSelectStyle = viewModel::updateStyle,
         )
         if (state.activeStyle != RedactionStyle.SOLID_BLACK) {
+            val strengthCd = stringResource(R.string.cd_redaction_strength)
+            val strengthStateCd = stringResource(R.string.cd_percent_value, state.activeIntensity)
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = "STRENGTH",
+                    text = stringResource(R.string.studio_strength_label),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -508,11 +525,15 @@ private fun WorkbenchControlDeck(
                         .weight(1f)
                         .padding(horizontal = 10.dp)
                         .semantics {
-                            contentDescription = "Redaction strength"
-                            stateDescription = "${state.activeIntensity} percent"
+                            contentDescription = strengthCd
+                            stateDescription = strengthStateCd
                         },
                 )
-                Text("${state.activeIntensity}%", style = MonoTelemetrySmall, color = MaterialTheme.colorScheme.primary)
+                Text(
+                    stringResource(R.string.percent_format, state.activeIntensity),
+                    style = MonoTelemetrySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
             }
         }
         ExportActionRow(
@@ -531,14 +552,16 @@ private fun AutoScanPillRow(isPro: Boolean, isDrawMode: Boolean, viewModel: Stud
         FilterChip(
             selected = false,
             onClick = { viewModel.scanCategory(detectFaces = true) },
-            label = { Text("Faces") },
+            label = { Text(stringResource(R.string.scan_chip_faces)) },
             leadingIcon = { Icon(Icons.Default.Face, contentDescription = null, modifier = Modifier.size(16.dp)) },
             modifier = Modifier.heightIn(min = 48.dp),
         )
         FilterChip(
             selected = false,
             onClick = { viewModel.scanCategory(detectPlates = true) },
-            label = { Text(if (isPro) "Plates" else "Plates · PRO") },
+            label = {
+                Text(stringResource(if (isPro) R.string.scan_chip_plates else R.string.scan_chip_plates_pro))
+            },
             leadingIcon = {
                 Icon(
                     if (isPro) Icons.Default.DirectionsCar else Icons.Default.Lock,
@@ -552,7 +575,9 @@ private fun AutoScanPillRow(isPro: Boolean, isDrawMode: Boolean, viewModel: Stud
         FilterChip(
             selected = false,
             onClick = { viewModel.scanCategory(detectPiiAndQr = true) },
-            label = { Text(if (isPro) "PII & QR" else "PII & QR · PRO") },
+            label = {
+                Text(stringResource(if (isPro) R.string.scan_chip_pii_qr else R.string.scan_chip_pii_qr_pro))
+            },
             leadingIcon = {
                 Icon(
                     if (isPro) Icons.Default.QrCodeScanner else Icons.Default.Lock,
@@ -566,7 +591,9 @@ private fun AutoScanPillRow(isPro: Boolean, isDrawMode: Boolean, viewModel: Stud
         FilterChip(
             selected = isDrawMode,
             onClick = { viewModel.setDrawMode(!isDrawMode) },
-            label = { Text(if (isDrawMode) "Drawing Box" else "+ Draw Box") },
+            label = {
+                Text(stringResource(if (isDrawMode) R.string.scan_chip_drawing_box else R.string.scan_chip_draw_box))
+            },
             leadingIcon = {
                 Icon(Icons.Default.AddBox, contentDescription = null, modifier = Modifier.size(16.dp))
             },
@@ -618,7 +645,7 @@ private fun RedactionStyleRow(
             ) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 12.dp)) {
                     Text(
-                        text = style.label,
+                        text = stringResource(style.labelRes),
                         style = MaterialTheme.typography.labelLarge,
                         color = fg,
                         maxLines = 1,
@@ -635,7 +662,7 @@ private fun ExportActionRow(onSaveClean: () -> Unit, onCleanAndForward: () -> Un
         OutlinedButton(onClick = onSaveClean, modifier = Modifier.weight(1f).heightIn(min = 50.dp)) {
             Icon(Icons.Default.SaveAlt, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Save Clean")
+            Text(stringResource(R.string.studio_btn_save_clean))
         }
         Button(
             onClick = onCleanAndForward,
@@ -648,7 +675,7 @@ private fun ExportActionRow(onSaveClean: () -> Unit, onCleanAndForward: () -> Un
         ) {
             Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Clean & Forward")
+            Text(stringResource(R.string.share_clean_forward))
         }
     }
 }

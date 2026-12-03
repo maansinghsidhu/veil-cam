@@ -2,6 +2,8 @@ package io.appfactory.veilcam.ui.screens.pipeline
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.annotation.StringRes
+import io.appfactory.veilcam.R
 import io.appfactory.veilcam.domain.model.BatchScrubSummary
 import io.appfactory.veilcam.domain.model.ExifPolicyPreset
 import io.appfactory.veilcam.domain.model.RedactionMask
@@ -14,6 +16,15 @@ import io.appfactory.veilcam.domain.video.VideoRedactionResult
 enum class PipelineMode(val label: String) {
     BATCH_PHOTOS("Batch (Up to 50)"),
     MP4_VIDEO("MP4 Video Veil"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                BATCH_PHOTOS -> R.string.pipeline_mode_batch
+                MP4_VIDEO -> R.string.pipeline_mode_video
+            }
 }
 
 data class PipelineUiState(

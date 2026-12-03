@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VeilCam</string>
+    <string name="share_clean_forward">Temizle ve İlet</string>
+    <string name="share_batch_scrub">Toplu Temizlik (VeilCam)</string>
+    <string name="tile_label">Fotoğrafı Temizle</string>
+    <string name="tile_subtitle">GPS\'i Sil ve Gizle</string>
+    <string name="widget_label">VeilCam Gizlilik Kalkanı</string>
+    <string name="widget_description">Tek dokunuşla fotoğraf gizleme ile engellenen GPS ve EXIF sızıntılarını gösterir.</string>
+    <string name="widget_header_title">VEILCAM KALKANI</string>
+    <string name="widget_scrubbed_count">%1$d TEMİZLENDİ</string>
+    <string name="widget_btn_batch">Toplu</string>
+    <string name="shortcut_scrub_short">Fotoğraf Temizle</string>
+    <string name="shortcut_scrub_long">Fotoğraf Gizle ve EXIF Sil</string>
+    <string name="shortcut_batch_short">Toplu İşlem</string>
+    <string name="shortcut_batch_long">50\'ye Kadar Fotoğrafı Temizle</string>
+    <string name="shortcut_video_short">Video Perdesi</string>
+    <string name="shortcut_video_long">Yerel MP4 Videoyu Gizle</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">Stüdyo</string>
+    <string name="nav_pipeline">Toplu ve Video</string>
+    <string name="nav_vault">Kasa</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <!-- Shared Metrics, Actions & Badges -->
+    <string name="metric_gps_blocked">Engellenen GPS</string>
+    <string name="metric_exif_stripped">Silinen EXIF</string>
+    <string name="metric_cleaned">Temizlenen</string>
+    <string name="action_cancel">İptal</string>
+    <string name="state_on">Açık</string>
+    <string name="state_off">Kapalı</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_preview">PRO ÖNİZLEME</string>
+    <string name="badge_free_edition">ÜCRETSİZ SÜRÜM</string>
+    <string name="percent_format">%%%1$d</string>
+    <string name="cd_percent_value">yüzde %1$d</string>
+
+    <!-- Domain Enums -->
+    <string name="style_blur">Bulanıklaştır</string>
+    <string name="style_mosaic">Mozaik</string>
+    <string name="style_blackout">Karart</string>
+    <string name="style_noise">Gürültü</string>
+
+    <string name="category_manual">Manuel</string>
+    <string name="category_face">Yüz</string>
+    <string name="category_plate">Plaka</string>
+    <string name="category_pii">Kişisel Veri</string>
+    <string name="category_qr">QR / Kod</string>
+
+    <string name="policy_full_wipe_label">Tam Silme</string>
+    <string name="policy_full_wipe_desc">Tüm GPS koordinatlarını, kamera seri numaralarını, tarihleri, XMP paketlerini ve gömülü küçük resimleri siler.</string>
+    <string name="policy_marketplace_safe_label">İlan İçin Güvenli</string>
+    <string name="policy_marketplace_safe_desc">Tarih ve yönü korurken GPS, seri numaraları, sahip bilgisi, XMP ve küçük resimleri siler.</string>
+    <string name="policy_lockdown_label">Sıkı Yeniden Kodlama</string>
+    <string name="policy_lockdown_desc">Ham pikselleri meta veri bölümü veya küçük resim olmadan temiz bir dosyaya yeniden kodlar.</string>
+
+    <string name="risk_critical">KRİTİK</string>
+    <string name="risk_high">YÜKSEK</string>
+    <string name="risk_medium">ORTA</string>
+    <string name="risk_low">BİLGİ</string>
+
+    <string name="theme_darkroom">Karanlık Oda</string>
+    <string name="theme_silver_paper">Gümüş Kağıt</string>
+    <string name="theme_system">Sistem</string>
+
+    <string name="pipeline_mode_batch">Toplu (50\'ye kadar)</string>
+    <string name="pipeline_mode_video">MP4 Video Perdesi</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">Sistem Varsayılanı</string>
+    <string name="settings_language_title">Dil</string>
+    <string name="settings_language_change">Değiştir</string>
+    <string name="settings_language_dialog_title">Dil Seçin</string>
+
+    <!-- Darkroom Canvas & Mask Chips -->
+    <string name="cd_darkroom_workbench_photo">Karanlık oda düzenleme fotoğrafı</string>
+    <string name="studio_peeking_original">ORİJİNAL GÖRÜNÜM</string>
+    <string name="mask_state_masked">gizlendi</string>
+    <string name="mask_state_visible">görünür</string>
+    <string name="cd_mask_chip_toggle">%1$s %2$s, %3$s. Değiştirmek için dokunun.</string>
+    <string name="mask_unmasked">Gizlenmedi</string>
+    <string name="cd_remove_mask">%1$s maskesini kaldır</string>
+
+    <!-- Metadata Diff Sheet -->
+    <string name="diff_exif_scrub_policy">EXIF TEMİZLEME İLKESİ</string>
+    <string name="diff_empty_message">Bu dosyada GPS, cihaz seri numarası, XMP veya gizli EXIF etiketi bulunamadı.</string>
+    <string name="diff_sheet_title">Önce -&gt; Sonra Meta Veri Farkı</string>
+    <string name="diff_badge_stripped">%1$d SİLİNDİ</string>
+    <string name="diff_badge_clean">TEMİZ</string>
+    <string name="cd_pro_feature">Pro özelliği</string>
+    <string name="cd_critical_privacy_leak">Kritik gizlilik sızıntısı</string>
+    <string name="diff_entry_category_risk">%1$s · %2$s</string>
+
+    <!-- Pro Preview Sheet -->
+    <string name="pro_sheet_title">VeilCam Pro Stüdyo</string>
+    <string name="pro_sheet_requested">İstenen: %1$s</string>
+    <string name="pro_sheet_intro">VeilCam Ücretsiz sürümü sınırsız çevrimdışı manuel bulanıklaştırma/mozaik/karartma, Otomatik Yüz algılama, tam çözünürlüklü dışa aktarma ve EXIF temizliği sunar. Pro ise çoklu yapay zeka ve iş hatları ekler:</string>
+    <string name="pro_bullet_1">Otomatik Plaka, Kişisel Veri (E-posta/Telefon/Kart/Adres) ve QR/Barkod gizleme</string>
+    <string name="pro_bullet_2">Paylaşım menüsünden toplu fotoğraf temizleme (tek seferde 50 fotoğrafa kadar)</string>
+    <string name="pro_bullet_3">Ayrıntılı EXIF profilleri: İlan İçin Güvenli ve kayıpsız Sıkı Yeniden Kodlama</string>
+    <string name="pro_bullet_4">Yerel MP4 video kare kare gizleme ve meta veri temizliği</string>
+    <string name="pro_btn_unlock">VeilCam Pro\'yu Aç</string>
+    <string name="pro_btn_enable_preview">Pro Önizlemeyi Aç (Ücretsiz QA Modu)</string>
+    <string name="pro_btn_continue_free">Ücretsiz Sürümle Devam Et</string>
+
+    <!-- Studio Empty Tray & Workbench -->
+    <string name="studio_subtitle">Çevrimdışı Karanlık Oda ve Gizlilik Stüdyosu</string>
+    <string name="studio_contact_tray_title">Gizleme Çalışma Tepsisi</string>
+    <string name="studio_contact_tray_desc">Yüzleri otomatik gizlemek, gizli GPS/EXIF/XMP verilerini silmek ve filigransız temiz tam çözünürlüklü kopya iletmek için bir fotoğraf yükleyin.</string>
+    <string name="studio_btn_pick_photo">Cihazdan Fotoğraf Seç</string>
+    <string name="studio_btn_camera">Kamera</string>
+    <string name="studio_btn_sample_lab">Örnek Lab</string>
+    <string name="studio_share_banner_title">TEMİZLE VE İLET PAYLAŞIM HEDEFİ</string>
+    <string name="studio_share_banner_desc">Meta verileri temizleyip güvenle iletmek için Kamera, Galeri, Signal veya WhatsApp\'tan fotoğraf ya da toplu seçim paylaşın.</string>
+
+    <string name="share_chooser_clean_forward">VeilCam ile Temizle ve İlet</string>
+    <string name="studio_busy_scrubbing">EXIF ve Pikseller Temizleniyor…</string>
+    <string name="studio_busy_scanning">Cihazda Taranıyor…</string>
+    <string name="cd_close_photo">Fotoğrafı kapat</string>
+    <string name="cd_undo_redaction">Gizlemeyi geri al</string>
+    <string name="cd_redo_redaction">Gizlemeyi yinele</string>
+    <string name="cd_inspect_exif_diff">%1$d EXIF sızıntısının önceki ve sonraki farkını incele</string>
+    <string name="studio_exif_leaks_diff">%1$d EXIF SIZINTISI · FARK</string>
+    <string name="studio_exif_clean_diff">EXIF TEMİZ · FARK</string>
+    <string name="cd_loupe_peek">Gizlenmemiş orijinal fotoğrafı görmek için basılı tutun veya dokunun</string>
+    <string name="cd_loupe_peek_action">Orijinal fotoğraf önizlemesini aç/kapat</string>
+    <string name="studio_strength_label">YOĞUNLUK</string>
+    <string name="cd_redaction_strength">Gizleme yoğunluğu</string>
+    <string name="scan_chip_faces">Yüzler</string>
+    <string name="scan_chip_plates">Plakalar</string>
+    <string name="scan_chip_plates_pro">Plakalar · PRO</string>
+    <string name="scan_chip_pii_qr">PII ve QR</string>
+    <string name="scan_chip_pii_qr_pro">PII ve QR · PRO</string>
+    <string name="scan_chip_drawing_box">Kutu Çiziliyor</string>
+    <string name="scan_chip_draw_box">+ Kutu Çiz</string>
+    <string name="studio_btn_save_clean">Temiz Kaydet</string>
+
+    <string name="studio_status_generating_sample">Karanlık oda örneği oluşturuluyor…</string>
+    <string name="studio_status_sample_failed">Örnek başarısız</string>
+    <string name="studio_status_faces_detected">%1$d yüz otomatik algılandı. Değiştirmek için dokunun.</string>
+    <string name="studio_status_loaded_ready">%1$s yüklendi • Gizlemeye hazır.</string>
+    <string name="studio_status_open_failed">Görüntü açılamadı.</string>
+    <string name="pro_feature_plates">Otomatik Plaka Tarama</string>
+    <string name="pro_feature_pii_qr">Hassas PII ve QR Otomatik Gizleme</string>
+    <string name="studio_status_detection_unavailable">Bu karede algılama kullanılamıyor.</string>
+    <string name="studio_status_added_regions">%1$d otomatik algılanan bölge eklendi.</string>
+    <string name="studio_status_no_additional_regions">Ek bölge algılanmadı.</string>
+    <string name="studio_status_applied_preset">\'%1$s\' ön ayarı uygulandı.</string>
+    <string name="studio_status_preset_active">\'%1$s\' ön ayarı etkin.</string>
+    <string name="studio_status_removed_mask">Maske kaldırıldı.</string>
+    <string name="studio_manual_box_label">Kutu #%1$d</string>
+    <string name="studio_status_added_manual">Manuel gizleme kutusu eklendi.</string>
+    <string name="studio_status_scrubbed_summary">%1$d EXIF etiketi silindi, %2$d maske</string>
+    <string name="studio_status_saved_gallery_suffix"> • Pictures/VeilCam klasörüne kaydedildi</string>
+    <string name="studio_status_export_failed">Dışa aktarma başarısız.</string>
+    <string name="studio_status_pro_enabled">Pro Önizleme etkin — tüm yapay zeka ve toplu araçlar hazır.</string>
+
+    <!-- Batch & Video Pipeline -->
+    <string name="pipeline_title">Toplu ve MP4 Perdesi</string>
+    <string name="pipeline_subtitle">Yüksek hacimli çevrimdışı temizlik ve MP4 kare gizleme</string>
+    <string name="pipeline_batch_queue_title">Çoklu Fotoğraf Kuyruğu</string>
+    <string name="pipeline_queue_count">%1$d / %2$d</string>
+    <string name="pipeline_btn_pick_batch">50\'ye Kadar Fotoğraf Seç</string>
+    <string name="pipeline_btn_replace_batch">Kuyruğu Değiştir (%1$d seçili)</string>
+    <string name="pipeline_save_to_gallery">Kopyaları Pictures/VeilCam\'e kaydet</string>
+    <string name="pipeline_batch_progress">%1$d/%2$d • %3$s</string>
+    <string name="pipeline_btn_scrub_queue">Kuyruğu Çevrimdışı Temizle</string>
+    <string name="pipeline_btn_unlock_batch">Toplu Temizliği Aç (Pro Önizleme)</string>
+    <string name="pipeline_batch_empty_hint">Toplu temizliği başlatmak için yukarıdan en az bir fotoğraf seçin.</string>
+    <string name="pipeline_batch_complete">Toplu İşlem Tamamlandı: %1$d/%2$d Temizlendi</string>
+    <string name="pipeline_batch_stats">Silinen EXIF: %1$d · Engellenen GPS: %2$d · Maske: %3$d</string>
+    <string name="share_chooser_forward_batch">Temizlenen Toplu Fotoğrafları İlet</string>
+    <string name="pipeline_btn_share_batch">Temizlenen %1$d Fotoğrafı Paylaş</string>
+    <string name="pipeline_video_title">Yerel MP4 Kare Gizleme</string>
+    <string name="pipeline_btn_pick_video">Yerel MP4 Video Seç</string>
+    <string name="pipeline_video_gps_present">GPS META VERİSİ MEVCUT</string>
+    <string name="pipeline_video_no_gps">GPS Etiketi Yok</string>
+    <string name="cd_video_playback_position">Video oynatma konumu</string>
+    <string name="cd_video_position_of">%1$s / %2$s</string>
+    <string name="pipeline_btn_scan_frame">Kareyi Tara</string>
+    <string name="pipeline_chip_track_faces">Yüzleri İzle</string>
+    <string name="pipeline_video_encoding">Kare kodlanıyor %1$d/%2$d…</string>
+    <string name="pipeline_btn_export_video">Temiz MP4 Dışa Aktar</string>
+    <string name="pipeline_btn_unlock_video">Video Perdesini Aç (Pro Önizleme)</string>
+    <string name="pipeline_video_ready">Temiz MP4 Hazır (%1$d kare · Meta Veri Silindi)</string>
+    <string name="share_chooser_redacted_mp4">Gizlenen MP4\'ü Paylaş</string>
+    <string name="pipeline_btn_share_video">Temiz MP4\'ü Paylaş</string>
+    <string name="pro_feature_batch">Toplu Fotoğraf Temizliği (50\'ye kadar)</string>
+    <string name="pro_feature_video">Yerel MP4 Video Gizleme</string>
+    <string name="pipeline_batch_source_name">Toplu (%1$d fotoğraf)</string>
+    <string name="pipeline_error_batch_failed">Toplu işlem başarısız.</string>
+    <string name="pipeline_error_permission_denied">İzin reddedildi.</string>
+    <string name="pipeline_error_video_inspect">MP4 video incelenemedi.</string>
+    <string name="pipeline_error_video_encode">Bu cihazda video kodlama kullanılamıyor.</string>
+    <string name="pipeline_video_track_label">İz #%1$d</string>
+
+    <!-- Audit Vault -->
+    <string name="share_chooser_export_vault">VeilCam Kasa JSON Dışa Aktar</string>
+    <string name="vault_title">Denetim Kasası</string>
+    <string name="vault_subtitle">Görüntüsüz yerel telemetri defteri ve yeniden kullanılabilir EXIF/gizleme ön ayarları</string>
+    <string name="vault_btn_export_json">JSON Dışa Aktar</string>
+    <string name="vault_btn_import_json">JSON İçe Aktar</string>
+    <string name="vault_presets_header">Gizleme Ön Ayarları</string>
+    <string name="vault_btn_new_preset">Yeni Ön Ayar</string>
+    <string name="vault_history_header">Temizlik Geçmişi</string>
+    <string name="vault_btn_clear_all">Tümünü Temizle</string>
+    <string name="vault_empty_history">Henüz kayıt yok. Gizlilik defterinizi başlatmak için Stüdyo\'da bir fotoğraf temizleyin.</string>
+    <string name="vault_ledger_title">Toplam Gizlilik Koruması</string>
+    <string name="vault_metric_regions_veiled">Gizlenen Alan</string>
+    <string name="vault_metric_files">Dosya</string>
+    <string name="vault_preset_summary">%1$s (%%%2$d) · %3$s · GPS Silme: %4$s</string>
+    <string name="cd_delete_preset">%1$s ön ayarını sil</string>
+    <string name="vault_history_meta">%1$s · %2$d EXIF · %3$d maske</string>
+    <string name="vault_history_gps_blocked"> · GPS ENGELLENDİ</string>
+    <string name="cd_delete_audit_item">%1$s kaydını sil</string>
+    <string name="vault_dialog_new_preset_title">Yeni Gizleme Ön Ayarı</string>
+    <string name="vault_dialog_preset_name_label">Ön Ayar Adı</string>
+    <string name="vault_dialog_strip_camera">Kamera Marka/Modelini Sil</string>
+    <string name="vault_dialog_detect_faces">Yüzleri Otomatik Algıla</string>
+    <string name="vault_dialog_detect_plates">Plakaları Otomatik Algıla</string>
+    <string name="vault_dialog_save_preset">Ön Ayarı Kaydet</string>
+    <string name="vault_status_activated_preset">\'%1$s\' etkinleştirildi.</string>
+    <string name="vault_default_custom_preset_name">Özel Ön Ayar</string>
+    <string name="vault_status_saved_preset">\'%1$s\' ön ayarı kaydedildi.</string>
+    <string name="vault_status_deleted_preset">Ön ayar silindi.</string>
+    <string name="vault_status_history_cleared">Denetim geçmişi temizlendi.</string>
+    <string name="vault_status_exported_json">Ön ayarlar ve defter JSON dışa aktarıldı.</string>
+    <string name="vault_error_export_failed">Dışa aktarma başarısız.</string>
+    <string name="vault_error_read_backup">Yedek dosyası okunamıyor.</string>
+    <string name="vault_status_imported_records">%1$d kayıt içe aktarıldı.</string>
+    <string name="vault_error_invalid_backup">Geçersiz yedek JSON dosyası.</string>
+
+    <!-- Studio Settings -->
+    <string name="settings_title">Stüdyo Ayarları</string>
+    <string name="settings_tier_title">Paket ve Pro Önizleme</string>
+    <string name="settings_billing_live">PLAY FATURALANDIRMA AKTİF</string>
+    <string name="settings_billing_off">FATURALANDIRMA KAPALI (QA)</string>
+    <string name="settings_tier_desc">Plaka, PII/QR otomatik gizleme, 50 fotoğraflık Toplu İşlem, ayrıntılı EXIF profilleri ve MP4 Video Perdesini denemek için Ücretsiz ile Pro Önizleme arasında geçiş yapın.</string>
+    <string name="settings_tier_free">Ücretsiz Paket</string>
+    <string name="settings_tier_pro">Pro Önizleme</string>
+    <string name="settings_appearance_title">Karanlık Oda Görünümü</string>
+    <string name="settings_dynamic_color_title">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_subtitle">İsteğe bağlı duvar kağıdı tonu (kapalıyken Karanlık Oda paleti korunur)</string>
+    <string name="settings_haptics_title">Deklanşör Dokunsal Geri Bildirimi</string>
+    <string name="settings_haptics_subtitle">Maske değiştirme, çizim ve orijinal büyüteçte dokunsal tepki</string>
+    <string name="settings_defaults_title">Gizleme ve Dışa Aktarma Varsayılanları</string>
+    <string name="settings_export_quality">Dışa Aktarma Kalitesi</string>
+    <string name="cd_export_quality">Dışa aktarma kalitesi</string>
+    <string name="settings_auto_scan_faces_title">Yüklemede Yüzleri Otomatik Tara</string>
+    <string name="settings_auto_scan_faces_subtitle">Fotoğraf açıldığında insan yüzlerini otomatik çerçevele</string>
+    <string name="settings_sync_title">İsteğe Bağlı Ön Ayar Eşitleme</string>
+    <string name="settings_channel_tenant">Kanal: %1$s · Kiracı: %2$s</string>
+    <string name="settings_foss_sync_note" formatted="false">FOSS derlemeleri Google Play Services, Firebase ve ağ izni olmadan %100 çevrimdışıdır. Yedekler için Kasa -&gt; JSON Dışa Aktar kullanın.</string>
+    <string name="settings_play_sync_desc">İsteğe bağlı Google oturumu yalnızca ön ayarları ve toplam istatistikleri /tenants/%1$s/users/{uid}/... altında eşitler.</string>
+    <string name="settings_btn_sign_in">Google ile Giriş Yap (İsteğe Bağlı)</string>
+    <string name="settings_btn_syncing">Eşitleniyor…</string>
+    <string name="settings_btn_sync_presets">Ön Ayarları Eşitle</string>
+    <string name="settings_btn_sign_out">Çıkış Yap</string>
+    <string name="settings_privacy_title" formatted="false">%100 Cihaz İçi Gizlilik Mimarisi</string>
+    <string name="settings_privacy_desc">Sıfır reklam, sıfır izleyici, sıfır gizlenmemiş yükleme. Tüm bulanıklaştırma, mozaik, EXIF/GPS temizliği, algılama ve MP4 kodlama cihazınızda yerel çalışır.</string>
+    <string name="settings_build_tenant">Derleme: %1$s · Kiracı: %2$s</string>
+    <string name="settings_status_signed_in">Giriş yapıldı (%1$s).</string>
+    <string name="settings_status_signin_cancelled">Giriş iptal edildi.</string>
+    <string name="settings_status_signed_out">Çıkış yapıldı.</string>
+    <string name="settings_status_sync_deferred">Çevrimdışı olduğu için bulut eşitleme ertelendi.</string>
+</resources>

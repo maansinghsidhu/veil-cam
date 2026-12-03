@@ -1,6 +1,8 @@
 package io.appfactory.veilcam.ui.screens.settings
 
 import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -14,37 +16,49 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.veilcam.R
 import io.appfactory.veilcam.domain.model.ExportFormat
 import io.appfactory.veilcam.domain.model.RedactionStyle
 import io.appfactory.veilcam.domain.model.ThemeMode
 import io.appfactory.veilcam.platform.AccountState
+import io.appfactory.veilcam.platform.AppLocaleManager
 import io.appfactory.veilcam.platform.AppTier
 import io.appfactory.veilcam.platform.TenantConfig
 import io.appfactory.veilcam.ui.components.DarkroomSegmentedControl
@@ -55,7 +69,8 @@ import io.appfactory.veilcam.ui.theme.MonoTelemetrySmall
 fun SettingsScreen(viewModel: SettingsViewModel, modifier: Modifier = Modifier) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val activity = context as? Activity
+    val activity = context.findActivity()
+    var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier =
@@ -64,10 +79,15 @@ fun SettingsScreen(viewModel: SettingsViewModel, modifier: Modifier = Modifier) 
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text(text = "Studio Settings", style = MaterialTheme.typography.headlineMedium)
+        Text(
+            text = stringResource(R.string.settings_title),
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier.semantics { heading() },
+        )
 
         TierPreviewSection(state = state, onSelectTier = viewModel::setPreviewTier)
         AppearanceSection(state = state, viewModel = viewModel)
+        LanguageSectionCard(onOpenLanguagePicker = { showLanguageDialog = true })
         DefaultsSection(state = state, viewModel = viewModel)
         AccountAndTenantSyncSection(
             state = state,
@@ -76,6 +96,10 @@ fun SettingsScreen(viewModel: SettingsViewModel, modifier: Modifier = Modifier) 
             onSync = viewModel::syncTenantMetadata,
         )
         PrivacyGuaranteeCard(state = state)
+    }
+
+    if (showLanguageDialog) {
+        LanguagePickerDialog(onDismiss = { showLanguageDialog = false })
     }
 }
 
@@ -95,25 +119,26 @@ private fun TierPreviewSection(state: SettingsUiState, onSelectTier: (AppTier) -
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Tier & Pro Preview", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.settings_tier_title), style = MaterialTheme.typography.titleMedium)
                 Text(
-                    text = if (state.isBillingLive) "PLAY BILLING LIVE" else "BILLING OFF (QA MODE)",
+                    text =
+                    stringResource(
+                        if (state.isBillingLive) R.string.settings_billing_live else R.string.settings_billing_off,
+                    ),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
             Text(
-                text =
-                "Switch between Free and Pro Preview at runtime to test Plates, PII/QR auto-redaction, " +
-                    "50-photo Batch Scrub, Marketplace/Lockdown presets, and MP4 Video Veil.",
+                text = stringResource(R.string.settings_tier_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             DarkroomSegmentedControl(
                 options =
                 listOf(
-                    SegmentedOption(AppTier.FREE, "Free Tier"),
-                    SegmentedOption(AppTier.PRO, "Pro Preview"),
+                    SegmentedOption(AppTier.FREE, stringResource(R.string.settings_tier_free)),
+                    SegmentedOption(AppTier.PRO, stringResource(R.string.settings_tier_pro)),
                 ),
                 selectedValue = state.tier,
                 onSelect = onSelectTier,
@@ -133,21 +158,21 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp)),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("Darkroom Appearance", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_appearance_title), style = MaterialTheme.typography.titleMedium)
             DarkroomSegmentedControl(
-                options = ThemeMode.entries.map { SegmentedOption(it, it.label) },
+                options = ThemeMode.entries.map { SegmentedOption(it, stringResource(it.labelRes)) },
                 selectedValue = state.preferences.themeMode,
                 onSelect = viewModel::setThemeMode,
             )
             SettingSwitchRow(
-                title = "Material You Dynamic Color",
-                subtitle = "Opt-in wallpaper tinting (off preserves Darkroom palette)",
+                title = stringResource(R.string.settings_dynamic_color_title),
+                subtitle = stringResource(R.string.settings_dynamic_color_subtitle),
                 checked = state.preferences.dynamicColor,
                 onCheckedChange = viewModel::setDynamicColor,
             )
             SettingSwitchRow(
-                title = "Shutter-Detent Haptics",
-                subtitle = "Tactile feedback on mask toggles, drawing, and loupe peek",
+                title = stringResource(R.string.settings_haptics_title),
+                subtitle = stringResource(R.string.settings_haptics_subtitle),
                 checked = state.preferences.hapticsEnabled,
                 onCheckedChange = viewModel::setHapticsEnabled,
             )
@@ -156,7 +181,113 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
 }
 
 @Composable
+private fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
+    val context = LocalContext.current
+    val currentLanguage =
+        AppLocaleManager.displayNameForTag(
+            AppLocaleManager.getSelectedLocaleTag(context),
+            stringResource(R.string.language_system_default),
+        )
+    Surface(
+        onClick = onOpenLanguagePicker,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = RoundedCornerShape(16.dp),
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp)),
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Icon(Icons.Outlined.Language, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = stringResource(R.string.settings_language_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    Text(
+                        text = currentLanguage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Text(
+                text = stringResource(R.string.settings_language_change),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+}
+
+@Composable
+private fun LanguagePickerDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val currentTag = AppLocaleManager.getSelectedLocaleTag(context)
+    val options =
+        listOf(AppLocaleManager.SYSTEM_DEFAULT_TAG to stringResource(R.string.language_system_default)) +
+            AppLocaleManager.supportedLocales.map { it.languageTag to it.nativeName }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_language_dialog_title)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                for ((tag, label) in options) {
+                    val selected = currentTag.equals(tag, ignoreCase = true)
+                    Row(
+                        modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(
+                                selected = selected,
+                                role = Role.RadioButton,
+                                onClick = {
+                                    onDismiss()
+                                    context.findActivity()?.let { activity ->
+                                        AppLocaleManager.setApplicationLocale(activity, tag)
+                                    }
+                                },
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = selected, onClick = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(label, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
+@Composable
 private fun DefaultsSection(state: SettingsUiState, viewModel: SettingsViewModel) {
+    val qualityCd = stringResource(R.string.cd_export_quality)
+    val qualityStateCd = stringResource(R.string.cd_percent_value, state.preferences.exportQuality)
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = RoundedCornerShape(16.dp),
@@ -166,7 +297,7 @@ private fun DefaultsSection(state: SettingsUiState, viewModel: SettingsViewModel
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp)),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Redaction & Export Defaults", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_defaults_title), style = MaterialTheme.typography.titleMedium)
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -175,7 +306,7 @@ private fun DefaultsSection(state: SettingsUiState, viewModel: SettingsViewModel
                     FilterChip(
                         selected = state.preferences.defaultStyle == style,
                         onClick = { viewModel.setDefaultStyle(style) },
-                        label = { Text(style.label, maxLines = 1) },
+                        label = { Text(stringResource(style.labelRes), maxLines = 1) },
                         modifier = Modifier.heightIn(min = 48.dp),
                     )
                 }
@@ -194,7 +325,7 @@ private fun DefaultsSection(state: SettingsUiState, viewModel: SettingsViewModel
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Export Quality", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.settings_export_quality), style = MaterialTheme.typography.bodySmall)
                 Slider(
                     value = state.preferences.exportQuality.toFloat(),
                     onValueChange = { viewModel.setExportQuality(it.toInt()) },
@@ -209,19 +340,19 @@ private fun DefaultsSection(state: SettingsUiState, viewModel: SettingsViewModel
                         .weight(1f)
                         .padding(horizontal = 10.dp)
                         .semantics {
-                            contentDescription = "Export quality"
-                            stateDescription = "${state.preferences.exportQuality} percent"
+                            contentDescription = qualityCd
+                            stateDescription = qualityStateCd
                         },
                 )
                 Text(
-                    "${state.preferences.exportQuality}%",
+                    stringResource(R.string.percent_format, state.preferences.exportQuality),
                     style = MonoTelemetrySmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
             SettingSwitchRow(
-                title = "Auto-Scan Faces on Photo Load",
-                subtitle = "Automatically bracket human faces when opening a photo",
+                title = stringResource(R.string.settings_auto_scan_faces_title),
+                subtitle = stringResource(R.string.settings_auto_scan_faces_subtitle),
                 checked = state.preferences.autoScanFacesOnLoad,
                 onCheckedChange = viewModel::setAutoScanFacesOnLoad,
             )
@@ -248,18 +379,21 @@ private fun AccountAndTenantSyncSection(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.CloudSync, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(8.dp))
-                Text("Optional Preset Sync", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.settings_sync_title), style = MaterialTheme.typography.titleMedium)
             }
             Text(
-                text = "Channel: ${state.distributionChannel} · Tenant: ${TenantConfig.APP_TENANT_ID}",
+                text =
+                stringResource(
+                    R.string.settings_channel_tenant,
+                    state.distributionChannel,
+                    TenantConfig.APP_TENANT_ID,
+                ),
                 style = MonoTelemetrySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (state.isFossBuild) {
                 Text(
-                    text =
-                    "FOSS builds are 100% offline with zero Google Play Services, zero Firebase, " +
-                        "and zero network permissions. Use Audit Vault -> Export JSON for backups.",
+                    text = stringResource(R.string.settings_foss_sync_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.tertiary,
                 )
@@ -285,9 +419,7 @@ private fun PlayAccountSyncContent(
     when (val acc = state.accountState) {
         AccountState.SignedOut -> {
             Text(
-                text =
-                "Optional Google Sign-In syncs only redaction presets and aggregate telemetry " +
-                    "under /tenants/${TenantConfig.APP_TENANT_ID}/users/{uid}/...",
+                text = stringResource(R.string.settings_play_sync_desc, TenantConfig.APP_TENANT_ID),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -295,7 +427,7 @@ private fun PlayAccountSyncContent(
                 onClick = onSignIn,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) {
-                Text("Sign in with Google (Optional)")
+                Text(stringResource(R.string.settings_btn_sign_in))
             }
         }
         is AccountState.SignedIn -> {
@@ -312,13 +444,17 @@ private fun PlayAccountSyncContent(
                     enabled = !state.isSyncing,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                 ) {
-                    Text(if (state.isSyncing) "Syncing…" else "Sync Presets")
+                    Text(
+                        stringResource(
+                            if (state.isSyncing) R.string.settings_btn_syncing else R.string.settings_btn_sync_presets,
+                        ),
+                    )
                 }
                 OutlinedButton(
                     onClick = onSignOut,
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text("Sign Out")
+                    Text(stringResource(R.string.settings_btn_sign_out))
                 }
             }
         }
@@ -351,18 +487,21 @@ private fun PrivacyGuaranteeCard(state: SettingsUiState) {
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(Modifier.width(8.dp))
-                Text("100% On-Device Privacy Architecture", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.settings_privacy_title), style = MaterialTheme.typography.titleSmall)
             }
             Text(
-                text =
-                "Zero ads, zero trackers, zero unredacted cloud uploads. All blur, pixel mosaic, " +
-                    "EXIF/GPS scrubbing, face/plate/PII/QR detection, and MP4 encoding run locally on your device.",
+                text = stringResource(R.string.settings_privacy_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                text = "Build: ${state.distributionChannel} · Tenant: ${TenantConfig.APP_TENANT_ID}",
+                text =
+                stringResource(
+                    R.string.settings_build_tenant,
+                    state.distributionChannel,
+                    TenantConfig.APP_TENANT_ID,
+                ),
                 style = MonoTelemetrySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

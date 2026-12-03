@@ -62,9 +62,11 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.appfactory.veilcam.R
 import io.appfactory.veilcam.domain.model.NormalizedRect
 import io.appfactory.veilcam.domain.model.RedactionMask
 import io.appfactory.veilcam.ui.theme.CrimsonTape
@@ -214,7 +216,7 @@ private fun DarkroomInteractiveViewport(
     Box(modifier = gestureModifier) {
         Image(
             bitmap = imageBitmap,
-            contentDescription = "Darkroom redaction workbench photo",
+            contentDescription = stringResource(R.string.cd_darkroom_workbench_photo),
             contentScale = ContentScale.Fit,
             modifier = Modifier.fillMaxSize(),
         )
@@ -312,7 +314,7 @@ private fun PeekOriginalBadge(visible: Boolean, modifier: Modifier = Modifier) {
     ) {
         Surface(color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(8.dp)) {
             Text(
-                text = "PEEKING ORIGINAL",
+                text = stringResource(R.string.studio_peeking_original),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
@@ -515,8 +517,12 @@ private fun MaskChipItem(
             mask.isEnabled -> MaterialTheme.colorScheme.onSecondaryContainer
             else -> MaterialTheme.colorScheme.onSurfaceVariant
         }
-    val labelText = mask.detailLabel.ifBlank { mask.category.label }
-    val stateText = if (mask.isEnabled) "masked" else "visible"
+    val categoryLabel = stringResource(mask.category.labelRes)
+    val labelText = mask.detailLabel.ifBlank { categoryLabel }
+    val stateText = stringResource(if (mask.isEnabled) R.string.mask_state_masked else R.string.mask_state_visible)
+    val chipCd = stringResource(R.string.cd_mask_chip_toggle, categoryLabel, labelText, stateText)
+    val styleText = stringResource(if (mask.isEnabled) mask.style.labelRes else R.string.mask_unmasked)
+    val removeCd = stringResource(R.string.cd_remove_mask, labelText)
 
     Surface(
         color = containerColor,
@@ -535,7 +541,7 @@ private fun MaskChipItem(
                 onToggle()
             }
             .semantics {
-                contentDescription = "${mask.category.label} $labelText, $stateText. Tap to toggle."
+                contentDescription = chipCd
             },
     ) {
         Row(
@@ -552,7 +558,7 @@ private fun MaskChipItem(
             Column {
                 Text(labelText, style = MaterialTheme.typography.labelLarge, color = contentColor, maxLines = 1)
                 Text(
-                    text = if (mask.isEnabled) mask.style.label else "Unmasked",
+                    text = styleText,
                     style = MaterialTheme.typography.labelSmall,
                     color = contentColor.copy(alpha = 0.8f),
                 )
@@ -560,7 +566,7 @@ private fun MaskChipItem(
             IconButton(onClick = onDelete, modifier = Modifier.size(48.dp)) {
                 Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = "Remove $labelText mask",
+                    contentDescription = removeCd,
                     tint = contentColor,
                     modifier = Modifier.size(16.dp),
                 )

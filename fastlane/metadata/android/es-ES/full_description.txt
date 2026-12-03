@@ -1,0 +1,29 @@
+VeloCam es un editor de privacidad para difuminar rostros y borrar metadatos de fotos sin conexión, pensado para compartir sin filtrar tu ubicación ni tu identidad. Oculta caras, matrículas o texto sensible offline, censura capturas de pantalla antes de publicarlas y elimina metadatos EXIF de cualquier imagen sin anuncios ni cuentas.
+
+Tanto si compartes desde Cámara, Galería, Signal o WhatsApp, VeloCam intercepta tu hoja de compartir, elimina coordenadas GPS ocultas, números de serie de cámara, marcas de tiempo, paquetes XMP y miniaturas incrustadas, y te muestra una comparativa transparente Antes -> Después antes de reenviar o guardar.
+
+NÚCLEO GRATIS OFFLINE (ILIMITADO, SIN MARCAS DE AGUA)
+• Redacción manual irreversible: Dibuja máscaras personalizadas con Desenfoque gaussiano, Mosaico pixelado, Tachado negro o Ruido criptográfico con intensidad ajustable, deshacer/rehacer y lupa para ver el original.
+• Detección automática de rostros: Encuentra caras en el dispositivo con máscaras interactivas y controles accesibles.
+• Borrado de metadatos y envío seguro: Borrado total en un toque de latitud/longitud/altitud GPS, marca y modelo de cámara, números de serie, MakerNote, XMP/IPTC y miniaturas EXIF.
+• Exportación en máxima resolución: Guarda archivos JPEG, PNG o WebP limpios sin marcas de agua ni límites de tamaño.
+• Foto de prueba y Bóveda de privacidad: Verifica el borrado EXIF en 2 segundos con una imagen sintética, guarda preajustes, revisa tu historial local y exporta/importa copias JSON.
+
+HERRAMIENTAS PRO STUDIO (100% EN EL DISPOSITIVO)
+• Auto-redacción multiclase: Detecta matrículas, códigos QR/barras y texto PII sensible (correos, teléfonos, tarjetas con validación Luhn, documentos, direcciones y tokens API).
+• Limpieza por lotes: Borra y redacta hasta 50 fotos en una sola pasada segura desde el menú compartir o el selector.
+• Políticas EXIF granulares: Elige Borrado total, Seguro para venta (conserva fecha y orientación, elimina GPS/series/XMP) o Recodificación total.
+• Velo de video MP4 local: Redacción cuadro a cuadro con máscaras fijas o seguimiento de rostros y matrículas, recodificación H.264, audio intacto y eliminación de GPS.
+• Vista Previa Pro en tiempo real: Prueba todas las funciones Pro localmente desde Ajustes.
+
+FUNCIONES NATIVAS DE ANDROID
+• Destino de compartir Limpiar y reenviar para fotos, videos y lotes de hasta 50 imágenes.
+• Mosaico en Ajustes Rápidos para elegir y limpiar una foto en un toque.
+• Widget Escudo de privacidad en la pantalla de inicio con contadores y accesos rápidos.
+• Accesos directos en el lanzador para Limpiar foto, Por lotes y Velo de video.
+
+GARANTÍA DE PRIVACIDAD DE CÓDIGO ABIERTO
+• 100% código abierto bajo licencia Apache 2.0.
+• Cero anuncios, cero rastreadores y cero registro obligatorio.
+• Las compilaciones FOSS (F-Droid, IzzyOnDroid, GitHub Releases) eliminan por completo los permisos INTERNET y ACCESS_NETWORK_STATE.
+• El inicio de sesión con Google en la versión Play es opcional y nunca sube fotos ni datos PII.

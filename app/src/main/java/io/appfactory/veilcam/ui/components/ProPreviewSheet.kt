@@ -28,8 +28,10 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.appfactory.veilcam.BuildConfig
+import io.appfactory.veilcam.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,9 +53,7 @@ fun ProPreviewSheet(featureTitle: String, onEnableProPreview: () -> Unit, onDism
             ProSheetHeader(featureTitle = featureTitle)
             Spacer(Modifier.height(14.dp))
             Text(
-                text =
-                "VeilCam Free gives you unlimited offline manual blur/mosaic/blackout, " +
-                    "Auto-Face detection, full-res exports, and EXIF wipes. Pro adds multi-class AI & pipelines:",
+                text = stringResource(R.string.pro_sheet_intro),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -68,12 +68,14 @@ fun ProPreviewSheet(featureTitle: String, onEnableProPreview: () -> Unit, onDism
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(
-                    if (BuildConfig.BILLING_ENABLED) "Unlock VeilCam Pro" else "Enable Pro Preview (Free QA Mode)",
+                    stringResource(
+                        if (BuildConfig.BILLING_ENABLED) R.string.pro_btn_unlock else R.string.pro_btn_enable_preview,
+                    ),
                 )
             }
             Spacer(Modifier.height(8.dp))
             OutlinedButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
-                Text("Continue with Free Tier")
+                Text(stringResource(R.string.pro_btn_continue_free))
             }
         }
     }
@@ -95,9 +97,9 @@ private fun ProSheetHeader(featureTitle: String) {
         }
         Spacer(Modifier.width(12.dp))
         Column {
-            Text(text = "VeilCam Pro Studio", style = MaterialTheme.typography.titleLarge)
+            Text(text = stringResource(R.string.pro_sheet_title), style = MaterialTheme.typography.titleLarge)
             Text(
-                text = "Requested: $featureTitle",
+                text = stringResource(R.string.pro_sheet_requested, featureTitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -109,10 +111,10 @@ private fun ProSheetHeader(featureTitle: String) {
 private fun ProFeatureBulletsCard() {
     val bullets =
         listOf(
-            "Auto License Plate, PII Text (Email/Phone/Card/Address) & QR/Barcode redaction",
-            "Batch multi-photo Share-Sheet scrubbing (up to 50 photos per pass)",
-            "Granular EXIF presets: Marketplace Safe & Lockdown lossless re-encode",
-            "Local frame-by-frame MP4 video redaction & metadata scrubbing",
+            stringResource(R.string.pro_bullet_1),
+            stringResource(R.string.pro_bullet_2),
+            stringResource(R.string.pro_bullet_3),
+            stringResource(R.string.pro_bullet_4),
         )
     Column(
         modifier =

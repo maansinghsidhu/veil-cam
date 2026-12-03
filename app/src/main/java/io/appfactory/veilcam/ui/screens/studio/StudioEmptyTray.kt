@@ -31,7 +31,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.appfactory.veilcam.R
 import io.appfactory.veilcam.domain.model.PrivacyTelemetry
 import io.appfactory.veilcam.ui.theme.MonoTelemetryLarge
 
@@ -70,9 +72,9 @@ private fun EmptyTrayHeader(isPro: Boolean) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
-            Text(text = "VeilCam", style = MaterialTheme.typography.headlineMedium)
+            Text(text = stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
             Text(
-                text = "Offline Darkroom & Redaction Studio",
+                text = stringResource(R.string.studio_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -85,7 +87,7 @@ private fun EmptyTrayHeader(isPro: Boolean) {
             modifier = Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(8.dp)),
         ) {
             Text(
-                text = if (isPro) "PRO PREVIEW" else "FREE EDITION",
+                text = stringResource(if (isPro) R.string.badge_pro_preview else R.string.badge_free_edition),
                 style = MaterialTheme.typography.labelMedium,
                 color =
                 if (isPro) {
@@ -116,17 +118,17 @@ private fun EmptyTrayTelemetryBanner(telemetry: PrivacyTelemetry) {
         ) {
             TelemetryMetric(
                 value = telemetry.totalGpsLeaksBlocked.toString(),
-                label = "GPS Blocked",
+                label = stringResource(R.string.metric_gps_blocked),
                 accentColor = MaterialTheme.colorScheme.secondary,
             )
             TelemetryMetric(
                 value = telemetry.totalExifTagsRemoved.toString(),
-                label = "EXIF Stripped",
+                label = stringResource(R.string.metric_exif_stripped),
                 accentColor = MaterialTheme.colorScheme.primary,
             )
             TelemetryMetric(
                 value = telemetry.totalPhotosScrubbed.toString(),
-                label = "Cleaned",
+                label = stringResource(R.string.metric_cleaned),
                 accentColor = MaterialTheme.colorScheme.tertiary,
             )
         }
@@ -152,12 +154,13 @@ private fun EmptyTrayDropzoneCard(onPickPhoto: () -> Unit, onTakePhoto: () -> Un
                     modifier = Modifier.size(22.dp),
                 )
                 Spacer(Modifier.width(10.dp))
-                Text(text = "Redaction Contact Tray", style = MaterialTheme.typography.titleLarge)
+                Text(
+                    text = stringResource(R.string.studio_contact_tray_title),
+                    style = MaterialTheme.typography.titleLarge,
+                )
             }
             Text(
-                text =
-                "Load any photo to auto-mask faces, strip hidden GPS/EXIF/XMP metadata, " +
-                    "and forward a clean full-resolution copy with zero watermarks.",
+                text = stringResource(R.string.studio_contact_tray_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -172,18 +175,18 @@ private fun EmptyTrayDropzoneCard(onPickPhoto: () -> Unit, onTakePhoto: () -> Un
             ) {
                 Icon(Icons.Default.PhotoLibrary, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Pick Photo from Device")
+                Text(stringResource(R.string.studio_btn_pick_photo))
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedButton(onClick = onTakePhoto, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                     Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Camera")
+                    Text(stringResource(R.string.studio_btn_camera))
                 }
                 OutlinedButton(onClick = onLoadSample, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                     Icon(Icons.Default.Science, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Sample Lab")
+                    Text(stringResource(R.string.studio_btn_sample_lab))
                 }
             }
         }
@@ -199,15 +202,13 @@ private fun EmptyTrayShareBanner() {
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(
-                text = "CLEAN & FORWARD SHARE TARGET",
+                text = stringResource(R.string.studio_share_banner_title),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text =
-                "Share any photo or batch directly from Camera, Gallery, Signal, or WhatsApp " +
-                    "to VeilCam to scrub metadata and forward cleanly.",
+                text = stringResource(R.string.studio_share_banner_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

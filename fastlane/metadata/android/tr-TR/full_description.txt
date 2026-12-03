@@ -1,0 +1,27 @@
+VeilCam, konum veya kimlik sızdırmadan paylaşım yapmanız için geliştirilmiş çevrimdışı bir yüz bulanıklaştırma ve fotoğraf meta veri temizleme stüdyosudur. İnternet, reklam ve hesap olmadan yüzleri, plakaları veya hassas metinleri gizleyin ve EXIF verilerini tamamen silin.
+
+Kamera, Galeri, Signal veya WhatsApp üzerinden paylaşım yaptığınızda VeilCam gizli GPS koordinatlarını, kamera seri numaralarını, zaman damgalarını, XMP paketlerini ve gömülü küçük resimleri siler ve şeffaf bir Önce -> Sonra raporu sunar.
+
+ÜCRETSİZ ÇEVRİMDIŞI ÇEKİRDEK (SINIRSIZ, FİLİGRANSIZ)
+• Geri Döndürülemez Manuel Gizleme: Gauss Bulanıklığı, Mozaik, Siyah Bant veya Kriptografik Gürültü ile özel alanlar çizin; yoğunluk ayarı, geri al/yinele ve orijinal büyüteç kullanın.
+• Otomatik Yüz Gizleme: Cihaz üzerinde yüzleri otomatik bulup tek dokunuşla yönetin.
+• Tek Dokunuşta EXIF Temizliği: GPS, kamera marka/modeli, seri numaraları, MakerNote, XMP/IPTC ve küçük resimleri silin.
+• Tam Çözünürlüklü Dışa Aktarma: Filigransız temiz JPEG, PNG veya WebP kaydedin.
+• Örnek Lab & Denetim Kasası: 2 saniyede test edin, ön ayarları kaydedin, denetim geçmişini inceleyin ve JSON yedek alın.
+
+PRO STÜDYO ARAÇLARI (%100 CİHAZDA)
+• Çoklu Otomatik Gizleme: Plakaları, QR/Barkodları ve hassas PII metinlerini (e-posta, telefon, Luhn doğrulamalı kart, kimlik, adres, API belirteci) otomatik gizleyin.
+• Toplu Fotoğraf Temizleyici: Tek seferde 50 fotoğrafa kadar güvenle temizleyin.
+• Ayrıntılı EXIF İlke Ön Ayarları: Tam Silme, İlan İçin Güvenli (tarih ve yönü korur, GPS/serileri siler) veya Sıkı Yeniden Kodlama.
+• Yerel MP4 Video Perdesi: Kare kare gizleme, yüz/plaka takibi, ses korumalı H.264 kodlama ve GPS silme.
+• Ayarlar'daki Pro Önizleme anahtarıyla tüm Pro araçları yerel olarak deneyin.
+
+YEREL ANDROID ÖZELLİKLERİ
+• Fotoğraf, video ve 50'li toplu gönderimler için Temizle ve İlet paylaşım hedefi.
+• Tek dokunuşla temizlik için Hızlı Ayarlar karesi.
+• Ana ekran Gizlilik Kalkanı Widget'ı ve başlatıcı kısayolları.
+
+AÇIK KAYNAK GİZLİLİK GARANTİSİ
+• Apache 2.0 Lisansı ile %100 açık kaynak.
+• Sıfır reklam, sıfır izleyici, zorunlu üyelik yok.
+• FOSS sürümleri (F-Droid, IzzyOnDroid, GitHub) INTERNET iznini tamamen kaldırır.

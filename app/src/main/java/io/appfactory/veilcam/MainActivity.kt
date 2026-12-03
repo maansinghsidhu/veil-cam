@@ -1,5 +1,6 @@
 package io.appfactory.veilcam
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
@@ -12,12 +13,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.IntentCompat
+import io.appfactory.veilcam.platform.AppLocaleManager
 import io.appfactory.veilcam.platform.ScrubLatestTileService
 import io.appfactory.veilcam.ui.AppRoot
 import io.appfactory.veilcam.ui.LaunchCommand
 
 class MainActivity : ComponentActivity() {
     private var pendingCommand by mutableStateOf<LaunchCommand>(LaunchCommand.None)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

@@ -1,0 +1,6 @@
+VoileCam v1.0.0 — Première version open source :
+- Studio chambre noire hors ligne : flou, mosaïque, bande noire, bruit + loupe originale
+- Détection auto des visages + Pro pour plaques, textes PII et codes QR/barres
+- Effacement EXIF/GPS/XMP/MakerNote avec comparaison Avant -> Après
+- Nettoyage par lot (jusqu'à 50 photos) et masquage vidéo MP4 local
+- Cible de partage propre, tuile rapide, widget et raccourcis

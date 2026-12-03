@@ -2,6 +2,7 @@ package io.appfactory.veilcam.ui
 
 import android.net.Uri
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -35,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -42,6 +44,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import io.appfactory.veilcam.AppContainer
+import io.appfactory.veilcam.R
 import io.appfactory.veilcam.VeilCamApplication
 import io.appfactory.veilcam.domain.model.ThemeMode
 import io.appfactory.veilcam.domain.model.UserPreferences
@@ -61,6 +64,17 @@ enum class VeilCamTab(val label: String, val icon: ImageVector) {
     PIPELINE("Batch & Video", Icons.Default.BurstMode),
     VAULT("Vault", Icons.Default.History),
     SETTINGS("Settings", Icons.Default.Settings),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                STUDIO -> R.string.nav_studio
+                PIPELINE -> R.string.nav_pipeline
+                VAULT -> R.string.nav_vault
+                SETTINGS -> R.string.nav_settings
+            }
 }
 
 sealed interface LaunchCommand {
@@ -184,6 +198,7 @@ private fun createVeilCamViewModelFactory(
             ) as T
         modelClass.isAssignableFrom(SettingsViewModel::class.java) ->
             SettingsViewModel(
+                context = appContext,
                 repository = container.repository,
                 preferencesRepository = container.preferencesRepository,
                 entitlementRepository = container.entitlementRepository,
@@ -268,7 +283,11 @@ private fun VeilCamAdaptiveScaffold(
                             onClick = { onSelectTab(tab) },
                             icon = { Icon(tab.icon, contentDescription = null) },
                             label = {
-                                Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(
+                                    stringResource(tab.labelRes),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
                             },
                         )
                     }
@@ -300,7 +319,11 @@ private fun VeilCamAdaptiveScaffold(
                                 onClick = { onSelectTab(tab) },
                                 icon = { Icon(tab.icon, contentDescription = null) },
                                 label = {
-                                    Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(
+                                        stringResource(tab.labelRes),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
                                 },
                             )
                         }

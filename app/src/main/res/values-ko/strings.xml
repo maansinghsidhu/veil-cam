@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">베일캠</string>
+    <string name="share_clean_forward">지우고 전달</string>
+    <string name="share_batch_scrub">일괄 삭제 (베일캠)</string>
+    <string name="tile_label">사진 지우기</string>
+    <string name="tile_subtitle">GPS 제거 및 가리기</string>
+    <string name="widget_label">베일캠 개인정보 보호</string>
+    <string name="widget_description">제거된 GPS 및 EXIF 추적 정보와 원탭 사진 가리기를 표시합니다.</string>
+    <string name="widget_header_title">베일캠 쉴드</string>
+    <string name="widget_scrubbed_count">%1$d건 삭제됨</string>
+    <string name="widget_btn_batch">일괄</string>
+    <string name="shortcut_scrub_short">사진 지우기</string>
+    <string name="shortcut_scrub_long">사진 가리기 및 EXIF 삭제</string>
+    <string name="shortcut_batch_short">일괄 삭제</string>
+    <string name="shortcut_batch_long">최대 50장 사진 일괄 삭제</string>
+    <string name="shortcut_video_short">동영상 가리기</string>
+    <string name="shortcut_video_long">로컬 MP4 동영상 가리기</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">스튜디오</string>
+    <string name="nav_pipeline">일괄 및 동영상</string>
+    <string name="nav_vault">보관함</string>
+    <string name="nav_settings">설정</string>
+
+    <!-- Shared Metrics, Actions & Badges -->
+    <string name="metric_gps_blocked">GPS 차단</string>
+    <string name="metric_exif_stripped">EXIF 삭제</string>
+    <string name="metric_cleaned">완료</string>
+    <string name="action_cancel">취소</string>
+    <string name="state_on">켜짐</string>
+    <string name="state_off">꺼짐</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_preview">PRO 미리보기</string>
+    <string name="badge_free_edition">무료 에디션</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="cd_percent_value">%1$d퍼센트</string>
+
+    <!-- Domain Enums -->
+    <string name="style_blur">흐림</string>
+    <string name="style_mosaic">모자이크</string>
+    <string name="style_blackout">검은 가림</string>
+    <string name="style_noise">노이즈</string>
+
+    <string name="category_manual">수동</string>
+    <string name="category_face">얼굴</string>
+    <string name="category_plate">번호판</string>
+    <string name="category_pii">개인정보</string>
+    <string name="category_qr">QR / 코드</string>
+
+    <string name="policy_full_wipe_label">완전 삭제</string>
+    <string name="policy_full_wipe_desc">모든 GPS 좌표, 카메라 시리얼 번호, 타임스탬프, XMP 패킷 및 내장 썸네일을 제거합니다.</string>
+    <string name="policy_marketplace_safe_label">중고거래 안전</string>
+    <string name="policy_marketplace_safe_desc">촬영 날짜와 방향은 유지하고 GPS, 시리얼, 소유자, XMP 및 썸네일을 제거합니다.</string>
+    <string name="policy_lockdown_label">완전 재인코딩</string>
+    <string name="policy_lockdown_desc">메타데이터 세그먼트나 썸네일이 전혀 없는 깨끗한 컨테이너로 픽셀을 재인코딩합니다.</string>
+
+    <string name="risk_critical">치명적</string>
+    <string name="risk_high">높음</string>
+    <string name="risk_medium">보통</string>
+    <string name="risk_low">정보</string>
+
+    <string name="theme_darkroom">암실</string>
+    <string name="theme_silver_paper">인화지</string>
+    <string name="theme_system">시스템</string>
+
+    <string name="pipeline_mode_batch">일괄 (최대 50장)</string>
+    <string name="pipeline_mode_video">MP4 동영상 가리기</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">시스템 기본값</string>
+    <string name="settings_language_title">언어</string>
+    <string name="settings_language_change">변경</string>
+    <string name="settings_language_dialog_title">언어 선택</string>
+
+    <!-- Darkroom Canvas & Mask Chips -->
+    <string name="cd_darkroom_workbench_photo">암실 작업대 사진</string>
+    <string name="studio_peeking_original">원본 확인 중</string>
+    <string name="mask_state_masked">가려짐</string>
+    <string name="mask_state_visible">보임</string>
+    <string name="cd_mask_chip_toggle">%1$s %2$s, %3$s. 전환하려면 탭하세요.</string>
+    <string name="mask_unmasked">해제됨</string>
+    <string name="cd_remove_mask">%1$s 마스크 제거</string>
+
+    <!-- Metadata Diff Sheet -->
+    <string name="diff_exif_scrub_policy">EXIF 삭제 정책</string>
+    <string name="diff_empty_message">이 파일에서 GPS, 기기 시리얼, XMP 또는 숨겨진 EXIF 태그가 감지되지 않았습니다.</string>
+    <string name="diff_sheet_title">삭제 전 -&gt; 후 메타데이터 비교</string>
+    <string name="diff_badge_stripped">%1$d개 삭제됨</string>
+    <string name="diff_badge_clean">깨끗함</string>
+    <string name="cd_pro_feature">Pro 기능</string>
+    <string name="cd_critical_privacy_leak">치명적인 개인정보 유출</string>
+    <string name="diff_entry_category_risk">%1$s · %2$s</string>
+
+    <!-- Pro Preview Sheet -->
+    <string name="pro_sheet_title">베일캠 Pro 스튜디오</string>
+    <string name="pro_sheet_requested">요청됨: %1$s</string>
+    <string name="pro_sheet_intro">베일캠 무료 버전은 오프라인 무제한 수동 흐림/모자이크/가림, 자동 얼굴 인식, 원본 해상도 내보내기, EXIF 완전 삭제를 제공합니다. Pro는 다중 AI와 파이프라인을 추가합니다:</string>
+    <string name="pro_bullet_1">자동차 번호판, 개인정보 텍스트(이메일/전화/카드/주소) 및 QR/바코드 자동 가리기</string>
+    <string name="pro_bullet_2">공유 시트 일괄 사진 삭제 (한 번에 최대 50장)</string>
+    <string name="pro_bullet_3">세부 EXIF 프리셋: 중고거래 안전 및 무손실 완전 재인코딩</string>
+    <string name="pro_bullet_4">로컬 MP4 동영상 프레임별 가리기 및 메타데이터 제거</string>
+    <string name="pro_btn_unlock">베일캠 Pro 잠금 해제</string>
+    <string name="pro_btn_enable_preview">Pro 미리보기 활성화 (무료 QA 모드)</string>
+    <string name="pro_btn_continue_free">무료 버전으로 계속</string>
+
+    <!-- Studio Empty Tray & Workbench -->
+    <string name="studio_subtitle">오프라인 암실 &amp; 프라이버시 편집 스튜디오</string>
+    <string name="studio_contact_tray_title">가리기 작업 트레이</string>
+    <string name="studio_contact_tray_desc">사진을 불러와 얼굴을 자동으로 가리고 숨겨진 GPS/EXIF/XMP 메타데이터를 삭제한 뒤 워터마크 없는 고화질 사본을 전달하세요.</string>
+    <string name="studio_btn_pick_photo">기기에서 사진 선택</string>
+    <string name="studio_btn_camera">카메라</string>
+    <string name="studio_btn_sample_lab">샘플 체험</string>
+    <string name="studio_share_banner_title">안전 공유 대상</string>
+    <string name="studio_share_banner_desc">카메라, 갤러리, Signal 또는 WhatsApp에서 사진이나 여러 장을 베일캠으로 바로 공유해 메타데이터를 지우고 전달하세요.</string>
+
+    <string name="share_chooser_clean_forward">베일캠으로 지우고 전달</string>
+    <string name="studio_busy_scrubbing">EXIF 및 픽셀 지우는 중…</string>
+    <string name="studio_busy_scanning">기기 내에서 스캔 중…</string>
+    <string name="cd_close_photo">사진 닫기</string>
+    <string name="cd_undo_redaction">가리기 실행 취소</string>
+    <string name="cd_redo_redaction">가리기 다시 실행</string>
+    <string name="cd_inspect_exif_diff">%1$d개의 EXIF 유출 전후 비교 보기</string>
+    <string name="studio_exif_leaks_diff">EXIF 유출 %1$d건 · 비교</string>
+    <string name="studio_exif_clean_diff">EXIF 안전 · 비교</string>
+    <string name="cd_loupe_peek">길게 누르거나 탭하여 가리기 전 원본 보기</string>
+    <string name="cd_loupe_peek_action">원본 미리보기 전환</string>
+    <string name="studio_strength_label">강도</string>
+    <string name="cd_redaction_strength">가리기 강도</string>
+    <string name="scan_chip_faces">얼굴</string>
+    <string name="scan_chip_plates">번호판</string>
+    <string name="scan_chip_plates_pro">번호판 · PRO</string>
+    <string name="scan_chip_pii_qr">개인정보 &amp; QR</string>
+    <string name="scan_chip_pii_qr_pro">개인정보 &amp; QR · PRO</string>
+    <string name="scan_chip_drawing_box">영역 그리는 중</string>
+    <string name="scan_chip_draw_box">+ 영역 그리기</string>
+    <string name="studio_btn_save_clean">깨끗하게 저장</string>
+
+    <string name="studio_status_generating_sample">암실 샘플 생성 중…</string>
+    <string name="studio_status_sample_failed">샘플 생성 실패</string>
+    <string name="studio_status_faces_detected">얼굴 %1$d개 감지됨. 탭하여 전환하세요.</string>
+    <string name="studio_status_loaded_ready">%1$s 불러옴 • 편집 준비 완료.</string>
+    <string name="studio_status_open_failed">이미지를 열 수 없습니다.</string>
+    <string name="pro_feature_plates">번호판 자동 스캔</string>
+    <string name="pro_feature_pii_qr">개인정보 및 QR 자동 가리기</string>
+    <string name="studio_status_detection_unavailable">이 프레임에서는 감지를 사용할 수 없습니다.</string>
+    <string name="studio_status_added_regions">자동 감지된 영역 %1$d개를 추가했습니다.</string>
+    <string name="studio_status_no_additional_regions">추가 영역이 감지되지 않았습니다.</string>
+    <string name="studio_status_applied_preset">\'%1$s\' 프리셋을 적용했습니다.</string>
+    <string name="studio_status_preset_active">\'%1$s\' 프리셋이 활성화되었습니다.</string>
+    <string name="studio_status_removed_mask">마스크를 제거했습니다.</string>
+    <string name="studio_manual_box_label">영역 #%1$d</string>
+    <string name="studio_status_added_manual">수동 가리기 영역을 추가했습니다.</string>
+    <string name="studio_status_scrubbed_summary">EXIF %1$d개 삭제, 마스크 %2$d개 적용</string>
+    <string name="studio_status_saved_gallery_suffix"> • Pictures/VeilCam에 저장됨</string>
+    <string name="studio_status_export_failed">내보내기 실패.</string>
+    <string name="studio_status_pro_enabled">Pro 미리보기 활성화 — 모든 AI 및 일괄 도구를 사용할 수 있습니다.</string>
+
+    <!-- Batch & Video Pipeline -->
+    <string name="pipeline_title">일괄 및 MP4 동영상</string>
+    <string name="pipeline_subtitle">대용량 오프라인 삭제 및 MP4 프레임별 가리기</string>
+    <string name="pipeline_batch_queue_title">다중 사진 대기열</string>
+    <string name="pipeline_queue_count">%1$d / %2$d</string>
+    <string name="pipeline_btn_pick_batch">최대 50장 선택</string>
+    <string name="pipeline_btn_replace_batch">대기열 변경 (%1$d장 선택됨)</string>
+    <string name="pipeline_save_to_gallery">Pictures/VeilCam에 사본 저장</string>
+    <string name="pipeline_batch_progress">%1$d/%2$d • %3$s</string>
+    <string name="pipeline_btn_scrub_queue">오프라인 일괄 삭제</string>
+    <string name="pipeline_btn_unlock_batch">일괄 삭제 잠금 해제 (Pro 미리보기)</string>
+    <string name="pipeline_batch_empty_hint">일괄 삭제를 실행하려면 위에서 사진을 1장 이상 선택하세요.</string>
+    <string name="pipeline_batch_complete">일괄 처리 완료: %1$d/%2$d장 완료</string>
+    <string name="pipeline_batch_stats">EXIF 삭제: %1$d · GPS 차단: %2$d · 마스크: %3$d</string>
+    <string name="share_chooser_forward_batch">정리된 일괄 사진 전달</string>
+    <string name="pipeline_btn_share_batch">정리된 %1$d장 모두 공유</string>
+    <string name="pipeline_video_title">로컬 MP4 프레임 가리기</string>
+    <string name="pipeline_btn_pick_video">로컬 MP4 동영상 선택</string>
+    <string name="pipeline_video_gps_present">GPS 메타데이터 있음</string>
+    <string name="pipeline_video_no_gps">GPS 태그 없음</string>
+    <string name="cd_video_playback_position">동영상 재생 위치</string>
+    <string name="cd_video_position_of">%1$s / %2$s</string>
+    <string name="pipeline_btn_scan_frame">프레임 스캔</string>
+    <string name="pipeline_chip_track_faces">얼굴 추적</string>
+    <string name="pipeline_video_encoding">프레임 %1$d/%2$d 인코딩 중…</string>
+    <string name="pipeline_btn_export_video">깨끗한 MP4 내보내기</string>
+    <string name="pipeline_btn_unlock_video">동영상 가리기 잠금 해제 (Pro)</string>
+    <string name="pipeline_video_ready">깨끗한 MP4 준비 완료 (%1$d프레임 · 메타데이터 삭제됨)</string>
+    <string name="share_chooser_redacted_mp4">가려진 MP4 공유</string>
+    <string name="pipeline_btn_share_video">깨끗한 MP4 공유</string>
+    <string name="pro_feature_batch">다중 사진 일괄 삭제 (최대 50장)</string>
+    <string name="pro_feature_video">로컬 MP4 동영상 가리기</string>
+    <string name="pipeline_batch_source_name">일괄 (%1$d장)</string>
+    <string name="pipeline_error_batch_failed">일괄 처리 실패.</string>
+    <string name="pipeline_error_permission_denied">권한이 거부되었습니다.</string>
+    <string name="pipeline_error_video_inspect">MP4 동영상을 검사할 수 없습니다.</string>
+    <string name="pipeline_error_video_encode">이 기기에서는 동영상 인코딩을 사용할 수 없습니다.</string>
+    <string name="pipeline_video_track_label">트랙 #%1$d</string>
+
+    <!-- Audit Vault -->
+    <string name="share_chooser_export_vault">베일캠 보관함 JSON 내보내기</string>
+    <string name="vault_title">감사 보관함</string>
+    <string name="vault_subtitle">이미지 없는 로컬 통계 원장 및 재사용 가능한 EXIF/가리기 프리셋</string>
+    <string name="vault_btn_export_json">JSON 내보내기</string>
+    <string name="vault_btn_import_json">JSON 가져오기</string>
+    <string name="vault_presets_header">가리기 프리셋</string>
+    <string name="vault_btn_new_preset">새 프리셋</string>
+    <string name="vault_history_header">삭제 기록</string>
+    <string name="vault_btn_clear_all">모두 지우기</string>
+    <string name="vault_empty_history">기록된 작업이 없습니다. 스튜디오에서 사진을 정리해 개인정보 원장을 시작하세요.</string>
+    <string name="vault_ledger_title">누적 개인정보 보호 현황</string>
+    <string name="vault_metric_regions_veiled">가린 영역</string>
+    <string name="vault_metric_files">파일</string>
+    <string name="vault_preset_summary">%1$s (%2$d%%) · %3$s · GPS 삭제: %4$s</string>
+    <string name="cd_delete_preset">프리셋 %1$s 삭제</string>
+    <string name="vault_history_meta">%1$s · EXIF %2$d · 마스크 %3$d</string>
+    <string name="vault_history_gps_blocked"> · GPS 차단됨</string>
+    <string name="cd_delete_audit_item">기록 %1$s 삭제</string>
+    <string name="vault_dialog_new_preset_title">새 가리기 프리셋</string>
+    <string name="vault_dialog_preset_name_label">프리셋 이름</string>
+    <string name="vault_dialog_strip_camera">카메라 제조사/모델 삭제</string>
+    <string name="vault_dialog_detect_faces">얼굴 자동 감지</string>
+    <string name="vault_dialog_detect_plates">번호판 자동 감지</string>
+    <string name="vault_dialog_save_preset">프리셋 저장</string>
+    <string name="vault_status_activated_preset">\'%1$s\' 활성화됨.</string>
+    <string name="vault_default_custom_preset_name">사용자 프리셋</string>
+    <string name="vault_status_saved_preset">프리셋 \'%1$s\' 저장됨.</string>
+    <string name="vault_status_deleted_preset">프리셋이 삭제되었습니다.</string>
+    <string name="vault_status_history_cleared">감사 기록이 삭제되었습니다.</string>
+    <string name="vault_status_exported_json">프리셋 및 원장 JSON을 내보냈습니다.</string>
+    <string name="vault_error_export_failed">내보내기 실패.</string>
+    <string name="vault_error_read_backup">백업 파일을 읽을 수 없습니다.</string>
+    <string name="vault_status_imported_records">%1$d개의 레코드를 가져왔습니다.</string>
+    <string name="vault_error_invalid_backup">유효하지 않은 JSON 백업 파일입니다.</string>
+
+    <!-- Studio Settings -->
+    <string name="settings_title">스튜디오 설정</string>
+    <string name="settings_tier_title">등급 및 Pro 미리보기</string>
+    <string name="settings_billing_live">PLAY 결제 활성</string>
+    <string name="settings_billing_off">결제 꺼짐 (QA 모드)</string>
+    <string name="settings_tier_desc">실행 중에 무료와 Pro 미리보기를 전환하여 번호판, 개인정보/QR 자동 가리기, 50장 일괄 처리, 세부 EXIF 정책, MP4 동영상 가리기를 테스트하세요.</string>
+    <string name="settings_tier_free">무료 등급</string>
+    <string name="settings_tier_pro">Pro 미리보기</string>
+    <string name="settings_appearance_title">암실 화면 테마</string>
+    <string name="settings_dynamic_color_title">Material You 다이내믹 컬러</string>
+    <string name="settings_dynamic_color_subtitle">배경화면 색상 적용 (끄면 암실 팔레트 유지)</string>
+    <string name="settings_haptics_title">셔터 햅틱 피드백</string>
+    <string name="settings_haptics_subtitle">마스크 전환, 그리기 및 원본 돋보기 시 촉각 반응</string>
+    <string name="settings_defaults_title">가리기 및 내보내기 기본값</string>
+    <string name="settings_export_quality">내보내기 품질</string>
+    <string name="cd_export_quality">내보내기 품질</string>
+    <string name="settings_auto_scan_faces_title">불러올 때 얼굴 자동 스캔</string>
+    <string name="settings_auto_scan_faces_subtitle">사진을 열 때 사람의 얼굴을 자동으로 표시합니다</string>
+    <string name="settings_sync_title">선택적 프리셋 동기화</string>
+    <string name="settings_channel_tenant">채널: %1$s · 테넌트: %2$s</string>
+    <string name="settings_foss_sync_note" formatted="false">FOSS 빌드는 Google Play Services, Firebase 및 네트워크 권한이 없는 100% 오프라인 버전입니다. 백업은 보관함 -&gt; JSON 내보내기를 사용하세요.</string>
+    <string name="settings_play_sync_desc">선택적 Google 로그인 시 프리셋과 집계 통계만 /tenants/%1$s/users/{uid}/... 경로에 동기화됩니다.</string>
+    <string name="settings_btn_sign_in">Google로 로그인 (선택)</string>
+    <string name="settings_btn_syncing">동기화 중…</string>
+    <string name="settings_btn_sync_presets">프리셋 동기화</string>
+    <string name="settings_btn_sign_out">로그아웃</string>
+    <string name="settings_privacy_title" formatted="false">100% 온디바이스 프라이버시 아키텍처</string>
+    <string name="settings_privacy_desc">광고, 추적기, 무가공 업로드가 전혀 없습니다. 흐림, 모자이크, EXIF/GPS 삭제, 얼굴/번호판/개인정보/QR 감지 및 MP4 인코딩은 모두 기기에서 로컬로 실행됩니다.</string>
+    <string name="settings_build_tenant">빌드: %1$s · 테넌트: %2$s</string>
+    <string name="settings_status_signed_in">로그인됨 (%1$s).</string>
+    <string name="settings_status_signin_cancelled">로그인이 취소되었습니다.</string>
+    <string name="settings_status_signed_out">로그아웃되었습니다.</string>
+    <string name="settings_status_sync_deferred">오프라인 상태여서 클라우드 동기화가 보류되었습니다.</string>
+</resources>

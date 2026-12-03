@@ -1,0 +1,6 @@
+VeilCam v1.0.0 — İlk açık kaynak sürüm:
+- Bulanıklaştırma, Mozaik, Karartma ve Gürültü + orijinal büyüteçli çevrimdışı stüdyo
+- Otomatik Yüz algılama + Pro Plaka, PII metin ve QR/barkod gizleme
+- Önce -> Sonra fark raporuyla EXIF/GPS/XMP/MakerNote temizliği
+- Toplu fotoğraf temizleme (50 fotoğrafa kadar) ve yerel MP4 video gizleme
+- Temizle ve İlet paylaşım hedefi, Hızlı Ayarlar karesi, Widget ve Kısayollar

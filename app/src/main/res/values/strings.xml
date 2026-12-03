@@ -4,12 +4,264 @@
     <string name="share_clean_forward">Clean &amp; Forward</string>
     <string name="share_batch_scrub">Batch Scrub (VeilCam)</string>
     <string name="tile_label">Scrub Photo</string>
+    <string name="tile_subtitle">Strip GPS &amp; Veil</string>
     <string name="widget_label">VeilCam Privacy Shield</string>
     <string name="widget_description">Shows stripped GPS and EXIF tracker leaks with 1-tap photo redaction.</string>
+    <string name="widget_header_title">VEILCAM SHIELD</string>
+    <string name="widget_scrubbed_count">%1$d SCRUBBED</string>
+    <string name="widget_btn_batch">Batch</string>
     <string name="shortcut_scrub_short">Scrub Photo</string>
     <string name="shortcut_scrub_long">Scrub Photo &amp; Strip EXIF</string>
     <string name="shortcut_batch_short">Batch Scrub</string>
     <string name="shortcut_batch_long">Batch Scrub up to 50 Photos</string>
     <string name="shortcut_video_short">Video Veil</string>
     <string name="shortcut_video_long">Redact Local MP4 Video</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">Studio</string>
+    <string name="nav_pipeline">Batch &amp; Video</string>
+    <string name="nav_vault">Vault</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Shared Metrics, Actions & Badges -->
+    <string name="metric_gps_blocked">GPS Blocked</string>
+    <string name="metric_exif_stripped">EXIF Stripped</string>
+    <string name="metric_cleaned">Cleaned</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="state_on">On</string>
+    <string name="state_off">Off</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_preview">PRO PREVIEW</string>
+    <string name="badge_free_edition">FREE EDITION</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="cd_percent_value">%1$d percent</string>
+
+    <!-- Domain Enums -->
+    <string name="style_blur">Blur</string>
+    <string name="style_mosaic">Mosaic</string>
+    <string name="style_blackout">Blackout</string>
+    <string name="style_noise">Noise</string>
+
+    <string name="category_manual">Manual</string>
+    <string name="category_face">Face</string>
+    <string name="category_plate">Plate</string>
+    <string name="category_pii">PII</string>
+    <string name="category_qr">QR / Code</string>
+
+    <string name="policy_full_wipe_label">Full Wipe</string>
+    <string name="policy_full_wipe_desc">Strips all GPS coordinates, camera serials, timestamps, XMP packets, and embedded thumbnails.</string>
+    <string name="policy_marketplace_safe_label">Marketplace Safe</string>
+    <string name="policy_marketplace_safe_desc">Strips GPS, device serials, owner, XMP &amp; thumbnails while keeping photo date and orientation.</string>
+    <string name="policy_lockdown_label">Lockdown Re-encode</string>
+    <string name="policy_lockdown_desc">Re-encodes raw pixels into a clean container with zero metadata segments or thumbnails.</string>
+
+    <string name="risk_critical">CRITICAL</string>
+    <string name="risk_high">HIGH</string>
+    <string name="risk_medium">MEDIUM</string>
+    <string name="risk_low">INFO</string>
+
+    <string name="theme_darkroom">Darkroom</string>
+    <string name="theme_silver_paper">Silver Paper</string>
+    <string name="theme_system">System</string>
+
+    <string name="pipeline_mode_batch">Batch (Up to 50)</string>
+    <string name="pipeline_mode_video">MP4 Video Veil</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">System Default</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_change">Change</string>
+    <string name="settings_language_dialog_title">Choose Language</string>
+
+    <!-- Darkroom Canvas & Mask Chips -->
+    <string name="cd_darkroom_workbench_photo">Darkroom redaction workbench photo</string>
+    <string name="studio_peeking_original">PEEKING ORIGINAL</string>
+    <string name="mask_state_masked">masked</string>
+    <string name="mask_state_visible">visible</string>
+    <string name="cd_mask_chip_toggle">%1$s %2$s, %3$s. Tap to toggle.</string>
+    <string name="mask_unmasked">Unmasked</string>
+    <string name="cd_remove_mask">Remove %1$s mask</string>
+
+    <!-- Metadata Diff Sheet -->
+    <string name="diff_exif_scrub_policy">EXIF SCRUB POLICY</string>
+    <string name="diff_empty_message">Zero GPS, device serials, XMP, or hidden EXIF tags detected in this file.</string>
+    <string name="diff_sheet_title">Before -&gt; After Metadata Diff</string>
+    <string name="diff_badge_stripped">%1$d STRIPPED</string>
+    <string name="diff_badge_clean">CLEAN</string>
+    <string name="cd_pro_feature">Pro feature</string>
+    <string name="cd_critical_privacy_leak">Critical privacy leak</string>
+    <string name="diff_entry_category_risk">%1$s · %2$s</string>
+
+    <!-- Pro Preview Sheet -->
+    <string name="pro_sheet_title">VeilCam Pro Studio</string>
+    <string name="pro_sheet_requested">Requested: %1$s</string>
+    <string name="pro_sheet_intro">VeilCam Free gives you unlimited offline manual blur/mosaic/blackout, Auto-Face detection, full-res exports, and EXIF wipes. Pro adds multi-class AI &amp; pipelines:</string>
+    <string name="pro_bullet_1">Auto License Plate, PII Text (Email/Phone/Card/Address) &amp; QR/Barcode redaction</string>
+    <string name="pro_bullet_2">Batch multi-photo Share-Sheet scrubbing (up to 50 photos per pass)</string>
+    <string name="pro_bullet_3">Granular EXIF presets: Marketplace Safe &amp; Lockdown lossless re-encode</string>
+    <string name="pro_bullet_4">Local frame-by-frame MP4 video redaction &amp; metadata scrubbing</string>
+    <string name="pro_btn_unlock">Unlock VeilCam Pro</string>
+    <string name="pro_btn_enable_preview">Enable Pro Preview (Free QA Mode)</string>
+    <string name="pro_btn_continue_free">Continue with Free Tier</string>
+
+    <!-- Studio Empty Tray & Workbench -->
+    <string name="studio_subtitle">Offline Darkroom &amp; Redaction Studio</string>
+    <string name="studio_contact_tray_title">Redaction Contact Tray</string>
+    <string name="studio_contact_tray_desc">Load any photo to auto-mask faces, strip hidden GPS/EXIF/XMP metadata, and forward a clean full-resolution copy with zero watermarks.</string>
+    <string name="studio_btn_pick_photo">Pick Photo from Device</string>
+    <string name="studio_btn_camera">Camera</string>
+    <string name="studio_btn_sample_lab">Sample Lab</string>
+    <string name="studio_share_banner_title">CLEAN &amp; FORWARD SHARE TARGET</string>
+    <string name="studio_share_banner_desc">Share any photo or batch directly from Camera, Gallery, Signal, or WhatsApp to VeilCam to scrub metadata and forward cleanly.</string>
+
+    <string name="share_chooser_clean_forward">Clean &amp; Forward via VeilCam</string>
+    <string name="studio_busy_scrubbing">Scrubbing EXIF &amp; Pixels…</string>
+    <string name="studio_busy_scanning">Scanning On-Device…</string>
+    <string name="cd_close_photo">Close photo</string>
+    <string name="cd_undo_redaction">Undo redaction</string>
+    <string name="cd_redo_redaction">Redo redaction</string>
+    <string name="cd_inspect_exif_diff">Inspect %1$d EXIF leaks before and after diff</string>
+    <string name="studio_exif_leaks_diff">%1$d EXIF LEAKS · DIFF</string>
+    <string name="studio_exif_clean_diff">EXIF CLEAN · DIFF</string>
+    <string name="cd_loupe_peek">Hold or tap to toggle original unredacted photo</string>
+    <string name="cd_loupe_peek_action">Toggle original photo preview</string>
+    <string name="studio_strength_label">STRENGTH</string>
+    <string name="cd_redaction_strength">Redaction strength</string>
+    <string name="scan_chip_faces">Faces</string>
+    <string name="scan_chip_plates">Plates</string>
+    <string name="scan_chip_plates_pro">Plates · PRO</string>
+    <string name="scan_chip_pii_qr">PII &amp; QR</string>
+    <string name="scan_chip_pii_qr_pro">PII &amp; QR · PRO</string>
+    <string name="scan_chip_drawing_box">Drawing Box</string>
+    <string name="scan_chip_draw_box">+ Draw Box</string>
+    <string name="studio_btn_save_clean">Save Clean</string>
+
+    <string name="studio_status_generating_sample">Generating Darkroom Sample…</string>
+    <string name="studio_status_sample_failed">Sample failed</string>
+    <string name="studio_status_faces_detected">Auto-detected %1$d face(s). Tap any face to toggle.</string>
+    <string name="studio_status_loaded_ready">Loaded %1$s • Ready to redact.</string>
+    <string name="studio_status_open_failed">Could not open image.</string>
+    <string name="pro_feature_plates">License Plate Auto-Scan</string>
+    <string name="pro_feature_pii_qr">Sensitive PII &amp; QR Auto-Redaction</string>
+    <string name="studio_status_detection_unavailable">Detection unavailable on this frame.</string>
+    <string name="studio_status_added_regions">Added %1$d auto-detected region(s).</string>
+    <string name="studio_status_no_additional_regions">No additional regions detected.</string>
+    <string name="studio_status_applied_preset">Applied preset \'%1$s\'.</string>
+    <string name="studio_status_preset_active">Preset \'%1$s\' active.</string>
+    <string name="studio_status_removed_mask">Removed redaction mask.</string>
+    <string name="studio_manual_box_label">Box #%1$d</string>
+    <string name="studio_status_added_manual">Added manual redaction box.</string>
+    <string name="studio_status_scrubbed_summary">Scrubbed %1$d EXIF tag(s), %2$d mask(s)</string>
+    <string name="studio_status_saved_gallery_suffix"> • Saved to Pictures/VeilCam</string>
+    <string name="studio_status_export_failed">Export failed.</string>
+    <string name="studio_status_pro_enabled">Pro Preview enabled — all AI &amp; batch tools live.</string>
+
+    <!-- Batch & Video Pipeline -->
+    <string name="pipeline_title">Batch &amp; Video Veil</string>
+    <string name="pipeline_subtitle">High-volume offline scrubbing &amp; MP4 frame redaction</string>
+    <string name="pipeline_batch_queue_title">Multi-Photo Queue</string>
+    <string name="pipeline_queue_count">%1$d / %2$d</string>
+    <string name="pipeline_btn_pick_batch">Pick Up to 50 Photos</string>
+    <string name="pipeline_btn_replace_batch">Replace Queue (%1$d selected)</string>
+    <string name="pipeline_save_to_gallery">Save copies to Pictures/VeilCam</string>
+    <string name="pipeline_batch_progress">%1$d/%2$d • %3$s</string>
+    <string name="pipeline_btn_scrub_queue">Scrub Queue Offline</string>
+    <string name="pipeline_btn_unlock_batch">Unlock Batch Scrub (Pro Preview)</string>
+    <string name="pipeline_batch_empty_hint">Pick at least one photo above to enable batch scrubbing.</string>
+    <string name="pipeline_batch_complete">Batch Complete: %1$d/%2$d Cleaned</string>
+    <string name="pipeline_batch_stats">EXIF Stripped: %1$d · GPS Blocked: %2$d · Masks: %3$d</string>
+    <string name="share_chooser_forward_batch">Forward Cleaned Batch</string>
+    <string name="pipeline_btn_share_batch">Share All %1$d Cleaned Photos</string>
+    <string name="pipeline_video_title">Local MP4 Frame Redaction</string>
+    <string name="pipeline_btn_pick_video">Pick Local MP4 Video</string>
+    <string name="pipeline_video_gps_present">GPS METADATA PRESENT</string>
+    <string name="pipeline_video_no_gps">No GPS Tag</string>
+    <string name="cd_video_playback_position">Video playback position</string>
+    <string name="cd_video_position_of">%1$s of %2$s</string>
+    <string name="pipeline_btn_scan_frame">Scan Frame</string>
+    <string name="pipeline_chip_track_faces">Track Faces</string>
+    <string name="pipeline_video_encoding">Encoding frame %1$d/%2$d…</string>
+    <string name="pipeline_btn_export_video">Export Clean MP4</string>
+    <string name="pipeline_btn_unlock_video">Unlock Video Veil (Pro Preview)</string>
+    <string name="pipeline_video_ready">Clean MP4 Ready (%1$d frames · Metadata Stripped)</string>
+    <string name="share_chooser_redacted_mp4">Share Redacted MP4</string>
+    <string name="pipeline_btn_share_video">Share Clean MP4</string>
+    <string name="pro_feature_batch">Batch Multi-Photo Scrub (Up to 50)</string>
+    <string name="pro_feature_video">Local MP4 Video Redaction</string>
+    <string name="pipeline_batch_source_name">Batch (%1$d photos)</string>
+    <string name="pipeline_error_batch_failed">Batch failed.</string>
+    <string name="pipeline_error_permission_denied">Permission denied.</string>
+    <string name="pipeline_error_video_inspect">Could not inspect MP4 video.</string>
+    <string name="pipeline_error_video_encode">Video encode unavailable on this device.</string>
+    <string name="pipeline_video_track_label">Track #%1$d</string>
+
+    <!-- Audit Vault -->
+    <string name="share_chooser_export_vault">Export VeilCam Vault JSON</string>
+    <string name="vault_title">Audit Vault</string>
+    <string name="vault_subtitle">Zero-image local telemetry ledger &amp; reusable EXIF/redaction presets</string>
+    <string name="vault_btn_export_json">Export JSON</string>
+    <string name="vault_btn_import_json">Import JSON</string>
+    <string name="vault_presets_header">Redaction Presets</string>
+    <string name="vault_btn_new_preset">New Preset</string>
+    <string name="vault_history_header">Scrub History</string>
+    <string name="vault_btn_clear_all">Clear All</string>
+    <string name="vault_empty_history">No scrub sessions recorded yet. Clean a photo in Studio to start your privacy ledger.</string>
+    <string name="vault_ledger_title">Cumulative Privacy Protection</string>
+    <string name="vault_metric_regions_veiled">Regions Veiled</string>
+    <string name="vault_metric_files">Files</string>
+    <string name="vault_preset_summary">%1$s (%2$d%%) · %3$s · GPS Strip: %4$s</string>
+    <string name="cd_delete_preset">Delete preset %1$s</string>
+    <string name="vault_history_meta">%1$s · %2$d EXIF · %3$d masks</string>
+    <string name="vault_history_gps_blocked"> · GPS BLOCKED</string>
+    <string name="cd_delete_audit_item">Delete audit item %1$s</string>
+    <string name="vault_dialog_new_preset_title">New Redaction Preset</string>
+    <string name="vault_dialog_preset_name_label">Preset Name</string>
+    <string name="vault_dialog_strip_camera">Strip Camera Make/Model</string>
+    <string name="vault_dialog_detect_faces">Auto-Detect Faces</string>
+    <string name="vault_dialog_detect_plates">Auto-Detect Plates</string>
+    <string name="vault_dialog_save_preset">Save Preset</string>
+    <string name="vault_status_activated_preset">Activated \'%1$s\'.</string>
+    <string name="vault_default_custom_preset_name">Custom Preset</string>
+    <string name="vault_status_saved_preset">Saved preset \'%1$s\'.</string>
+    <string name="vault_status_deleted_preset">Deleted preset.</string>
+    <string name="vault_status_history_cleared">Audit history cleared.</string>
+    <string name="vault_status_exported_json">Exported presets &amp; ledger JSON.</string>
+    <string name="vault_error_export_failed">Export failed.</string>
+    <string name="vault_error_read_backup">Unable to read backup file.</string>
+    <string name="vault_status_imported_records">Imported %1$d preset/ledger record(s).</string>
+    <string name="vault_error_invalid_backup">Invalid backup JSON file.</string>
+
+    <!-- Studio Settings -->
+    <string name="settings_title">Studio Settings</string>
+    <string name="settings_tier_title">Tier &amp; Pro Preview</string>
+    <string name="settings_billing_live">PLAY BILLING LIVE</string>
+    <string name="settings_billing_off">BILLING OFF (QA MODE)</string>
+    <string name="settings_tier_desc">Switch between Free and Pro Preview at runtime to test Plates, PII/QR auto-redaction, 50-photo Batch Scrub, Marketplace/Lockdown presets, and MP4 Video Veil.</string>
+    <string name="settings_tier_free">Free Tier</string>
+    <string name="settings_tier_pro">Pro Preview</string>
+    <string name="settings_appearance_title">Darkroom Appearance</string>
+    <string name="settings_dynamic_color_title">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_subtitle">Opt-in wallpaper tinting (off preserves Darkroom palette)</string>
+    <string name="settings_haptics_title">Shutter-Detent Haptics</string>
+    <string name="settings_haptics_subtitle">Tactile feedback on mask toggles, drawing, and loupe peek</string>
+    <string name="settings_defaults_title">Redaction &amp; Export Defaults</string>
+    <string name="settings_export_quality">Export Quality</string>
+    <string name="cd_export_quality">Export quality</string>
+    <string name="settings_auto_scan_faces_title">Auto-Scan Faces on Photo Load</string>
+    <string name="settings_auto_scan_faces_subtitle">Automatically bracket human faces when opening a photo</string>
+    <string name="settings_sync_title">Optional Preset Sync</string>
+    <string name="settings_channel_tenant">Channel: %1$s · Tenant: %2$s</string>
+    <string name="settings_foss_sync_note" formatted="false">FOSS builds are 100% offline with zero Google Play Services, zero Firebase, and zero network permissions. Use Audit Vault -&gt; Export JSON for backups.</string>
+    <string name="settings_play_sync_desc">Optional Google Sign-In syncs only redaction presets and aggregate telemetry under /tenants/%1$s/users/{uid}/...</string>
+    <string name="settings_btn_sign_in">Sign in with Google (Optional)</string>
+    <string name="settings_btn_syncing">Syncing…</string>
+    <string name="settings_btn_sync_presets">Sync Presets</string>
+    <string name="settings_btn_sign_out">Sign Out</string>
+    <string name="settings_privacy_title" formatted="false">100% On-Device Privacy Architecture</string>
+    <string name="settings_privacy_desc">Zero ads, zero trackers, zero unredacted cloud uploads. All blur, pixel mosaic, EXIF/GPS scrubbing, face/plate/PII/QR detection, and MP4 encoding run locally on your device.</string>
+    <string name="settings_build_tenant">Build: %1$s · Tenant: %2$s</string>
+    <string name="settings_status_signed_in">Signed in (%1$s).</string>
+    <string name="settings_status_signin_cancelled">Sign-in cancelled.</string>
+    <string name="settings_status_signed_out">Signed out.</string>
+    <string name="settings_status_sync_deferred">Cloud sync deferred offline.</string>
 </resources>

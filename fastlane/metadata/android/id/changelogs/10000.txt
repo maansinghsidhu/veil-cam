@@ -1,0 +1,6 @@
+VeilCam v1.0.0 — Rilis awal open source:
+- Studio kamar gelap offline dengan Buram, Mosaik, Hitamkan & Derau + intip asli
+- Deteksi wajah otomatis + Pro untuk pelat nomor, teks PII & QR/barcode
+- Penghapus EXIF/GPS/XMP/MakerNote dengan laporan Sebelum -> Sesudah
+- Pembersihan massal (hingga 50 foto) & sensor video MP4 lokal
+- Target Berbagi bersih, Tile Pengaturan Cepat, Widget & Pintasan Aplikasi

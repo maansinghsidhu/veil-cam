@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">隐纱相机</string>
+    <string name="share_clean_forward">清理并转发</string>
+    <string name="share_batch_scrub">批量脱敏 (隐纱相机)</string>
+    <string name="tile_label">擦除照片</string>
+    <string name="tile_subtitle">清除 GPS 并打码</string>
+    <string name="widget_label">隐纱隐私护盾</string>
+    <string name="widget_description">展示已拦截的 GPS 与 EXIF 泄露，支持一键照片脱敏。</string>
+    <string name="widget_header_title">隐纱隐私护盾</string>
+    <string name="widget_scrubbed_count">已清理 %1$d 张</string>
+    <string name="widget_btn_batch">批量</string>
+    <string name="shortcut_scrub_short">擦除照片</string>
+    <string name="shortcut_scrub_long">照片打码并清除 EXIF</string>
+    <string name="shortcut_batch_short">批量清理</string>
+    <string name="shortcut_batch_long">批量处理最多 50 张照片</string>
+    <string name="shortcut_video_short">视频打码</string>
+    <string name="shortcut_video_long">本地 MP4 视频脱敏</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">暗房工作室</string>
+    <string name="nav_pipeline">批量与视频</string>
+    <string name="nav_vault">隐私保险库</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- Shared Metrics, Actions & Badges -->
+    <string name="metric_gps_blocked">已拦截 GPS</string>
+    <string name="metric_exif_stripped">已擦除 EXIF</string>
+    <string name="metric_cleaned">已清理</string>
+    <string name="action_cancel">取消</string>
+    <string name="state_on">开启</string>
+    <string name="state_off">关闭</string>
+    <string name="badge_pro">PRO</string>
+    <string name="badge_pro_preview">PRO 预览</string>
+    <string name="badge_free_edition">免费版</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="cd_percent_value">百分之 %1$d</string>
+
+    <!-- Domain Enums -->
+    <string name="style_blur">模糊</string>
+    <string name="style_mosaic">马赛克</string>
+    <string name="style_blackout">黑条遮盖</string>
+    <string name="style_noise">加密噪点</string>
+
+    <string name="category_manual">手动</string>
+    <string name="category_face">人脸</string>
+    <string name="category_plate">车牌</string>
+    <string name="category_pii">敏感信息</string>
+    <string name="category_qr">二维码/条码</string>
+
+    <string name="policy_full_wipe_label">彻底抹除</string>
+    <string name="policy_full_wipe_desc">清除全部 GPS 坐标、相机序列号、拍摄时间、XMP 数据包与内嵌缩略图。</string>
+    <string name="policy_marketplace_safe_label">二手交易安全</string>
+    <string name="policy_marketplace_safe_desc">保留日期和方向，清除 GPS、设备序列号、作者、XMP 与缩略图。</string>
+    <string name="policy_lockdown_label">锁定重编码</string>
+    <string name="policy_lockdown_desc">将原始像素重新编码为不含任何元数据段或缩略图的纯净文件。</string>
+
+    <string name="risk_critical">高危</string>
+    <string name="risk_high">高</string>
+    <string name="risk_medium">中</string>
+    <string name="risk_low">信息</string>
+
+    <string name="theme_darkroom">暗房深色</string>
+    <string name="theme_silver_paper">银盐浅色</string>
+    <string name="theme_system">跟随系统</string>
+
+    <string name="pipeline_mode_batch">批量 (最多 50 张)</string>
+    <string name="pipeline_mode_video">MP4 视频遮罩</string>
+
+    <!-- Language Picker -->
+    <string name="language_system_default">跟随系统</string>
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_change">更改</string>
+    <string name="settings_language_dialog_title">选择语言</string>
+
+    <!-- Darkroom Canvas & Mask Chips -->
+    <string name="cd_darkroom_workbench_photo">暗房脱敏工作台照片</string>
+    <string name="studio_peeking_original">正在查看原图</string>
+    <string name="mask_state_masked">已遮罩</string>
+    <string name="mask_state_visible">可见</string>
+    <string name="cd_mask_chip_toggle">%1$s %2$s，%3$s。点击切换。</string>
+    <string name="mask_unmasked">未遮罩</string>
+    <string name="cd_remove_mask">移除 %1$s 遮罩</string>
+
+    <!-- Metadata Diff Sheet -->
+    <string name="diff_exif_scrub_policy">EXIF 擦除策略</string>
+    <string name="diff_empty_message">此文件中未检测到 GPS、设备序列号、XMP 或隐藏的 EXIF 标签。</string>
+    <string name="diff_sheet_title">清理前后元数据对比</string>
+    <string name="diff_badge_stripped">已擦除 %1$d 项</string>
+    <string name="diff_badge_clean">纯净</string>
+    <string name="cd_pro_feature">Pro 功能</string>
+    <string name="cd_critical_privacy_leak">严重隐私泄露</string>
+    <string name="diff_entry_category_risk">%1$s · %2$s</string>
+
+    <!-- Pro Preview Sheet -->
+    <string name="pro_sheet_title">隐纱相机 Pro 工作室</string>
+    <string name="pro_sheet_requested">请求的功能: %1$s</string>
+    <string name="pro_sheet_intro">隐纱相机免费版提供无限离线手动模糊/马赛克/黑条、自动人脸识别、原图分辨率导出与 EXIF 擦除。Pro 版新增多类别 AI 与批量管线:</string>
+    <string name="pro_bullet_1">自动识别并遮盖车牌、敏感 PII 文本（邮箱/电话/银行卡/地址）及二维码/条形码</string>
+    <string name="pro_bullet_2">系统分享菜单批量处理照片（单次最多 50 张）</string>
+    <string name="pro_bullet_3">精细化 EXIF 策略预设：二手交易安全与无损锁定重编码</string>
+    <string name="pro_bullet_4">本地 MP4 视频逐帧脱敏与容器元数据清除</string>
+    <string name="pro_btn_unlock">解锁隐纱相机 Pro</string>
+    <string name="pro_btn_enable_preview">开启 Pro 预览（免费测试模式）</string>
+    <string name="pro_btn_continue_free">继续使用免费版</string>
+
+    <!-- Studio Empty Tray & Workbench -->
+    <string name="studio_subtitle">离线暗房与隐私脱敏工作室</string>
+    <string name="studio_contact_tray_title">暗房脱敏工作台</string>
+    <string name="studio_contact_tray_desc">加载任意照片，自动遮盖人脸、清除隐藏的 GPS/EXIF/XMP 元数据，并转发无水印的高清纯净副本。</string>
+    <string name="studio_btn_pick_photo">从设备选择照片</string>
+    <string name="studio_btn_camera">拍照</string>
+    <string name="studio_btn_sample_lab">示例实验室</string>
+    <string name="studio_share_banner_title">清理并转发分享目标</string>
+    <string name="studio_share_banner_desc">直接从相机、相册、Signal 或微信/WhatsApp 将照片或相册批量分享到隐纱相机，擦除元数据后安全转发。</string>
+
+    <string name="share_chooser_clean_forward">通过隐纱相机清理并转发</string>
+    <string name="studio_busy_scrubbing">正在擦除 EXIF 与像素…</string>
+    <string name="studio_busy_scanning">正在本地扫描…</string>
+    <string name="cd_close_photo">关闭照片</string>
+    <string name="cd_undo_redaction">撤销脱敏</string>
+    <string name="cd_redo_redaction">重做脱敏</string>
+    <string name="cd_inspect_exif_diff">查看 %1$d 项 EXIF 泄露前后对比</string>
+    <string name="studio_exif_leaks_diff">%1$d 项 EXIF 泄露 · 对比</string>
+    <string name="studio_exif_clean_diff">EXIF 纯净 · 对比</string>
+    <string name="cd_loupe_peek">按住或点击以查看未打码原图</string>
+    <string name="cd_loupe_peek_action">切换原图预览</string>
+    <string name="studio_strength_label">强度</string>
+    <string name="cd_redaction_strength">脱敏强度</string>
+    <string name="scan_chip_faces">人脸</string>
+    <string name="scan_chip_plates">车牌</string>
+    <string name="scan_chip_plates_pro">车牌 · PRO</string>
+    <string name="scan_chip_pii_qr">PII 与二维码</string>
+    <string name="scan_chip_pii_qr_pro">PII 与二维码 · PRO</string>
+    <string name="scan_chip_drawing_box">正在框选</string>
+    <string name="scan_chip_draw_box">+ 手动框选</string>
+    <string name="studio_btn_save_clean">保存净图</string>
+
+    <string name="studio_status_generating_sample">正在生成暗房测试图…</string>
+    <string name="studio_status_sample_failed">示例生成失败</string>
+    <string name="studio_status_faces_detected">已自动识别 %1$d 张人脸，点击可切换遮罩。</string>
+    <string name="studio_status_loaded_ready">已加载 %1$s • 准备脱敏。</string>
+    <string name="studio_status_open_failed">无法打开图片。</string>
+    <string name="pro_feature_plates">车牌自动扫描</string>
+    <string name="pro_feature_pii_qr">敏感 PII 与二维码自动打码</string>
+    <string name="studio_status_detection_unavailable">当前画面无法执行检测。</string>
+    <string name="studio_status_added_regions">已添加 %1$d 个自动识别区域。</string>
+    <string name="studio_status_no_additional_regions">未检测到其他区域。</string>
+    <string name="studio_status_applied_preset">已应用预设“%1$s”。</string>
+    <string name="studio_status_preset_active">预设“%1$s”已启用。</string>
+    <string name="studio_status_removed_mask">已移除遮罩。</string>
+    <string name="studio_manual_box_label">框选 #%1$d</string>
+    <string name="studio_status_added_manual">已添加手动遮罩框。</string>
+    <string name="studio_status_scrubbed_summary">已擦除 %1$d 项 EXIF 标签，应用 %2$d 个遮罩</string>
+    <string name="studio_status_saved_gallery_suffix"> • 已保存至 Pictures/VeilCam</string>
+    <string name="studio_status_export_failed">导出失败。</string>
+    <string name="studio_status_pro_enabled">已开启 Pro 预览 — 全部 AI 与批量工具已就绪。</string>
+
+    <!-- Batch & Video Pipeline -->
+    <string name="pipeline_title">批量与 MP4 视频遮罩</string>
+    <string name="pipeline_subtitle">大容量离线清理与 MP4 逐帧脱敏</string>
+    <string name="pipeline_batch_queue_title">多图处理队列</string>
+    <string name="pipeline_queue_count">%1$d / %2$d</string>
+    <string name="pipeline_btn_pick_batch">选择最多 50 张照片</string>
+    <string name="pipeline_btn_replace_batch">替换队列（已选 %1$d 张）</string>
+    <string name="pipeline_save_to_gallery">保存副本至 Pictures/VeilCam</string>
+    <string name="pipeline_batch_progress">%1$d/%2$d • %3$s</string>
+    <string name="pipeline_btn_scrub_queue">离线批量清理</string>
+    <string name="pipeline_btn_unlock_batch">解锁批量清理（Pro 预览）</string>
+    <string name="pipeline_batch_empty_hint">请先在上方选择至少一张照片以启用批量处理。</string>
+    <string name="pipeline_batch_complete">批量完成: 已清理 %1$d/%2$d 张</string>
+    <string name="pipeline_batch_stats">EXIF 擦除: %1$d · GPS 拦截: %2$d · 遮罩: %3$d</string>
+    <string name="share_chooser_forward_batch">转发已清理的批量照片</string>
+    <string name="pipeline_btn_share_batch">分享全部 %1$d 张纯净照片</string>
+    <string name="pipeline_video_title">本地 MP4 逐帧脱敏</string>
+    <string name="pipeline_btn_pick_video">选择本地 MP4 视频</string>
+    <string name="pipeline_video_gps_present">包含 GPS 元数据</string>
+    <string name="pipeline_video_no_gps">无 GPS 标签</string>
+    <string name="cd_video_playback_position">视频播放位置</string>
+    <string name="cd_video_position_of">%1$s / %2$s</string>
+    <string name="pipeline_btn_scan_frame">扫描当前帧</string>
+    <string name="pipeline_chip_track_faces">追踪人脸</string>
+    <string name="pipeline_video_encoding">正在编码第 %1$d/%2$d 帧…</string>
+    <string name="pipeline_btn_export_video">导出纯净 MP4</string>
+    <string name="pipeline_btn_unlock_video">解锁视频遮罩（Pro 预览）</string>
+    <string name="pipeline_video_ready">纯净 MP4 已就绪（%1$d 帧 · 元数据已清除）</string>
+    <string name="share_chooser_redacted_mp4">分享脱敏后的 MP4</string>
+    <string name="pipeline_btn_share_video">分享纯净 MP4</string>
+    <string name="pro_feature_batch">多图批量擦除（最多 50 张）</string>
+    <string name="pro_feature_video">本地 MP4 视频脱敏</string>
+    <string name="pipeline_batch_source_name">批量 (%1$d 张)</string>
+    <string name="pipeline_error_batch_failed">批量处理失败。</string>
+    <string name="pipeline_error_permission_denied">权限被拒绝。</string>
+    <string name="pipeline_error_video_inspect">无法解析 MP4 视频。</string>
+    <string name="pipeline_error_video_encode">此设备不支持视频编码。</string>
+    <string name="pipeline_video_track_label">追踪 #%1$d</string>
+
+    <!-- Audit Vault -->
+    <string name="share_chooser_export_vault">导出隐纱保险库 JSON</string>
+    <string name="vault_title">审计保险库</string>
+    <string name="vault_subtitle">无图像本地统计账本与可复用 EXIF/脱敏预设</string>
+    <string name="vault_btn_export_json">导出 JSON</string>
+    <string name="vault_btn_import_json">导入 JSON</string>
+    <string name="vault_presets_header">脱敏预设</string>
+    <string name="vault_btn_new_preset">新建预设</string>
+    <string name="vault_history_header">清理记录</string>
+    <string name="vault_btn_clear_all">全部清空</string>
+    <string name="vault_empty_history">暂无清理记录。在暗房工作室处理照片后将自动记录。</string>
+    <string name="vault_ledger_title">累计隐私防护统计</string>
+    <string name="vault_metric_regions_veiled">已遮罩区域</string>
+    <string name="vault_metric_files">文件数</string>
+    <string name="vault_preset_summary">%1$s (%2$d%%) · %3$s · 清除 GPS: %4$s</string>
+    <string name="cd_delete_preset">删除预设 %1$s</string>
+    <string name="vault_history_meta">%1$s · %2$d EXIF · %3$d 遮罩</string>
+    <string name="vault_history_gps_blocked"> · 已拦截 GPS</string>
+    <string name="cd_delete_audit_item">删除记录 %1$s</string>
+    <string name="vault_dialog_new_preset_title">新建脱敏预设</string>
+    <string name="vault_dialog_preset_name_label">预设名称</string>
+    <string name="vault_dialog_strip_camera">清除相机品牌/型号</string>
+    <string name="vault_dialog_detect_faces">自动检测人脸</string>
+    <string name="vault_dialog_detect_plates">自动检测车牌</string>
+    <string name="vault_dialog_save_preset">保存预设</string>
+    <string name="vault_status_activated_preset">已启用“%1$s”。</string>
+    <string name="vault_default_custom_preset_name">自定义预设</string>
+    <string name="vault_status_saved_preset">已保存预设“%1$s”。</string>
+    <string name="vault_status_deleted_preset">已删除预设。</string>
+    <string name="vault_status_history_cleared">审计记录已清空。</string>
+    <string name="vault_status_exported_json">已导出预设与账本 JSON。</string>
+    <string name="vault_error_export_failed">导出失败。</string>
+    <string name="vault_error_read_backup">无法读取备份文件。</string>
+    <string name="vault_status_imported_records">已导入 %1$d 条记录。</string>
+    <string name="vault_error_invalid_backup">无效的 JSON 备份文件。</string>
+
+    <!-- Studio Settings -->
+    <string name="settings_title">工作室设置</string>
+    <string name="settings_tier_title">版本与 Pro 预览</string>
+    <string name="settings_billing_live">PLAY 计费已启用</string>
+    <string name="settings_billing_off">计费关闭（QA 模式）</string>
+    <string name="settings_tier_desc">在运行时切换免费版与 Pro 预览，体验车牌/PII/二维码识别、50 张批量擦除、精细 EXIF 策略与 MP4 视频遮罩。</string>
+    <string name="settings_tier_free">免费版</string>
+    <string name="settings_tier_pro">Pro 预览</string>
+    <string name="settings_appearance_title">暗房外观</string>
+    <string name="settings_dynamic_color_title">Material You 动态取色</string>
+    <string name="settings_dynamic_color_subtitle">可选壁纸取色（关闭则保留暗房专用配色）</string>
+    <string name="settings_haptics_title">快门触感反馈</string>
+    <string name="settings_haptics_subtitle">切换遮罩、框选与原图对比时的震动反馈</string>
+    <string name="settings_defaults_title">脱敏与导出默认项</string>
+    <string name="settings_export_quality">导出画质</string>
+    <string name="cd_export_quality">导出画质</string>
+    <string name="settings_auto_scan_faces_title">加载照片时自动识别人脸</string>
+    <string name="settings_auto_scan_faces_subtitle">打开照片时自动标出人脸区域</string>
+    <string name="settings_sync_title">可选预设同步</string>
+    <string name="settings_channel_tenant">渠道: %1$s · 租户: %2$s</string>
+    <string name="settings_foss_sync_note" formatted="false">FOSS 构建 100% 离线，不含 Google Play 服务、Firebase 及任何网络权限。请使用保险库 -&gt; 导出 JSON 进行备份。</string>
+    <string name="settings_play_sync_desc">可选 Google 登录仅将脱敏预设与汇总统计同步至 /tenants/%1$s/users/{uid}/...</string>
+    <string name="settings_btn_sign_in">使用 Google 登录（可选）</string>
+    <string name="settings_btn_syncing">同步中…</string>
+    <string name="settings_btn_sync_presets">同步预设</string>
+    <string name="settings_btn_sign_out">退出登录</string>
+    <string name="settings_privacy_title" formatted="false">100% 本地隐私架构</string>
+    <string name="settings_privacy_desc">零广告、零追踪、零未脱敏上传。模糊、马赛克、EXIF/GPS 擦除、AI 识别及 MP4 编码均在您的设备本地完成。</string>
+    <string name="settings_build_tenant">构建: %1$s · 租户: %2$s</string>
+    <string name="settings_status_signed_in">已登录 (%1$s)。</string>
+    <string name="settings_status_signin_cancelled">已取消登录。</string>
+    <string name="settings_status_signed_out">已退出登录。</string>
+    <string name="settings_status_sync_deferred">离线状态下已推迟云端同步。</string>
+</resources>

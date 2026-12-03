@@ -1,0 +1,29 @@
+O VéuCam é um editor de privacidade para desfocar rostos e limpar metadados de fotos offline, criado para compartilhar sem vazar localização ou identidade. Borre rostos, placas de carro ou textos sensíveis sem internet, censure capturas de tela antes de postar e remova metadados EXIF sem anúncios ou cadastro.
+
+Ao compartilhar da Câmera, Galeria, Signal ou WhatsApp, o VéuCam intercepta o envio, remove coordenadas GPS ocultas, números de série da câmera, horários, pacotes XMP e miniaturas embutidas, exibindo uma comparação transparente Antes -> Depois.
+
+NÚCLEO GRÁTIS OFFLINE (ILIMITADO, SEM MARCA D'ÁGUA)
+• Ocultação manual irreversível: Desenhe máscaras com Desfoque gaussiano, Mosaico pixelado, Tarja preta ou Ruído criptográfico com intensidade ajustável, desfazer/refazer e lupa para espiar o original.
+• Detecção automática de rostos: Identifica faces no aparelho com máscaras interativas em um toque.
+• Limpeza de EXIF e envio seguro: Limpeza total em um toque de GPS, marca/modelo da câmera, seriais, MakerNote, XMP/IPTC e miniaturas.
+• Exportação em resolução total: Exporte em JPEG, PNG ou WebP sem marcas d'água nem redução de qualidade.
+• Foto de teste e Cofre de privacidade: Teste tudo em 2 segundos, salve predefinições, consulte o histórico local e faça backup em JSON.
+
+FERRAMENTAS PRO STUDIO (100% NO APARELHO)
+• Ocultação automática multiclasse: Detecte placas de veículos, QR/códigos de barras e dados PII (e-mails, telefones, cartões validados por Luhn, documentos, endereços e tokens).
+• Limpeza em lote: Limpe e oculte até 50 fotos de uma só vez pelo seletor ou menu compartilhar.
+• Políticas EXIF granulares: Escolha Limpeza total, Seguro para anúncios (mantém data e orientação, apaga GPS/seriais/XMP) ou Recodificação total.
+• Véu de vídeo MP4 local: Edição quadro a quadro com máscaras fixas ou rastreamento de rostos e placas, áudio preservado e remoção de GPS.
+• Prévia Pro em tempo real: Teste todos os recursos Pro localmente nos Ajustes.
+
+RECURSOS NATIVOS DO ANDROID
+• Alvo Limpar e encaminhar para fotos, vídeos e lotes de até 50 imagens.
+• Bloco nas Configurações Rápidas para limpar uma foto em 1 toque.
+• Widget Escudo de Privacidade na tela inicial com contadores e atalhos.
+• Atalhos no iniciador para Limpar foto, Em lote e Véu de vídeo.
+
+GARANTIA DE PRIVACIDADE DE CÓDIGO ABERTO
+• 100% código aberto sob licença Apache 2.0.
+• Zero anúncios, zero rastreadores e zero login obrigatório.
+• Compilações FOSS (F-Droid, IzzyOnDroid, GitHub Releases) removem completamente a permissão INTERNET.
+• Login Google opcional na versão Play sincroniza apenas predefinições, nunca suas fotos.

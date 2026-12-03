@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.core.content.FileProvider
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.appfactory.veilcam.R
 import io.appfactory.veilcam.data.preferences.UserPreferencesRepository
 import io.appfactory.veilcam.data.repository.VeilCamRepository
 import io.appfactory.veilcam.domain.model.ExportFormat
@@ -67,7 +68,9 @@ class VaultViewModel(
             preferencesRepository.updateDefaultIntensity(preset.blurRadius)
             preferencesRepository.updateDefaultFormat(preset.defaultExportFormat)
             preferencesRepository.updateExportQuality(preset.exportQuality)
-            _uiState.update { it.copy(statusMessage = "Activated '${preset.name}'.") }
+            _uiState.update {
+                it.copy(statusMessage = context.getString(R.string.vault_status_activated_preset, preset.name))
+            }
         }
     }
 
@@ -76,7 +79,8 @@ class VaultViewModel(
     }
 
     fun createPreset(request: CreatePresetRequest) {
-        val cleanName = request.name.trim().ifBlank { "Custom Preset" }.take(60)
+        val fallbackName = context.getString(R.string.vault_default_custom_preset_name)
+        val cleanName = request.name.trim().ifBlank { fallbackName }.take(60)
         val now = System.currentTimeMillis()
         val preset =
             RedactionPreset(
@@ -99,7 +103,10 @@ class VaultViewModel(
             repository.savePreset(preset)
             preferencesRepository.updateActivePresetId(preset.presetId)
             _uiState.update {
-                it.copy(showCreatePresetDialog = false, statusMessage = "Saved preset '$cleanName'.")
+                it.copy(
+                    showCreatePresetDialog = false,
+                    statusMessage = context.getString(R.string.vault_status_saved_preset, cleanName),
+                )
             }
         }
     }
@@ -107,7 +114,7 @@ class VaultViewModel(
     fun deletePreset(presetId: String) {
         viewModelScope.launch {
             repository.deletePreset(presetId)
-            _uiState.update { it.copy(statusMessage = "Deleted preset.") }
+            _uiState.update { it.copy(statusMessage = context.getString(R.string.vault_status_deleted_preset)) }
         }
     }
 
@@ -120,7 +127,7 @@ class VaultViewModel(
     fun clearHistory() {
         viewModelScope.launch {
             repository.clearHistory()
-            _uiState.update { it.copy(statusMessage = "Audit history cleared.") }
+            _uiState.update { it.copy(statusMessage = context.getString(R.string.vault_status_history_cleared)) }
         }
     }
 
@@ -144,11 +151,16 @@ class VaultViewModel(
                 _uiState.update {
                     it.copy(
                         pendingBackupShareUri = uri,
-                        statusMessage = "Exported presets & ledger JSON.",
+                        statusMessage = context.getString(R.string.vault_status_exported_json),
                     )
                 }
             }.onFailure { err ->
-                _uiState.update { it.copy(statusMessage = err.localizedMessage ?: "Export failed.") }
+                _uiState.update {
+                    it.copy(
+                        statusMessage =
+                        err.localizedMessage ?: context.getString(R.string.vault_error_export_failed),
+                    )
+                }
             }
         }
     }
@@ -161,16 +173,21 @@ class VaultViewModel(
                         withContext(Dispatchers.IO) {
                             context.contentResolver.openInputStream(uri)?.use { stream ->
                                 readBoundedUtf8(stream, MAX_BACKUP_BYTES)
-                            } ?: error("Unable to read backup file.")
+                            } ?: error(context.getString(R.string.vault_error_read_backup))
                         }
                     repository.importBackupJson(raw).getOrThrow()
                 }
             res.onSuccess { count ->
                 VeilCamGlanceWidget.refreshAll(context)
-                _uiState.update { it.copy(statusMessage = "Imported $count preset/ledger record(s).") }
+                _uiState.update {
+                    it.copy(statusMessage = context.getString(R.string.vault_status_imported_records, count))
+                }
             }.onFailure { err ->
                 _uiState.update {
-                    it.copy(statusMessage = err.localizedMessage ?: "Invalid backup JSON file.")
+                    it.copy(
+                        statusMessage =
+                        err.localizedMessage ?: context.getString(R.string.vault_error_invalid_backup),
+                    )
                 }
             }
         }

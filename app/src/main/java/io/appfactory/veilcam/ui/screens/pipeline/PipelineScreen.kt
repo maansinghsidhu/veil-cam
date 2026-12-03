@@ -51,12 +51,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.veilcam.R
 import io.appfactory.veilcam.domain.model.BatchScrubSummary
 import io.appfactory.veilcam.domain.model.ExifPolicyPreset
 import io.appfactory.veilcam.domain.model.RedactionStyle
@@ -87,7 +89,7 @@ fun PipelineScreen(viewModel: PipelineViewModel, modifier: Modifier = Modifier) 
     ) {
         PipelineHeader(isPro = isPro)
         DarkroomSegmentedControl(
-            options = PipelineMode.entries.map { SegmentedOption(it, it.label) },
+            options = PipelineMode.entries.map { SegmentedOption(it, stringResource(it.labelRes)) },
             selectedValue = state.mode,
             onSelect = viewModel::setMode,
         )
@@ -114,9 +116,9 @@ private fun PipelineHeader(isPro: Boolean) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
-            Text(text = "Batch & Video Veil", style = MaterialTheme.typography.headlineMedium)
+            Text(text = stringResource(R.string.pipeline_title), style = MaterialTheme.typography.headlineMedium)
             Text(
-                text = "High-volume offline scrubbing & MP4 frame redaction",
+                text = stringResource(R.string.pipeline_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -135,7 +137,7 @@ private fun PipelineHeader(isPro: Boolean) {
                     )
                     Spacer(Modifier.width(4.dp))
                     Text(
-                        "PRO",
+                        stringResource(R.string.badge_pro),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
@@ -189,9 +191,9 @@ private fun BatchQueuePickerRow(selectedCount: Int, onPickPhotos: () -> Unit) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = "Multi-Photo Queue", style = MaterialTheme.typography.titleMedium)
+        Text(text = stringResource(R.string.pipeline_batch_queue_title), style = MaterialTheme.typography.titleMedium)
         Text(
-            text = "$selectedCount / ${BatchScrubPipeline.MAX_BATCH_SIZE}",
+            text = stringResource(R.string.pipeline_queue_count, selectedCount, BatchScrubPipeline.MAX_BATCH_SIZE),
             style = MonoTelemetrySmall,
             color = MaterialTheme.colorScheme.primary,
         )
@@ -199,7 +201,13 @@ private fun BatchQueuePickerRow(selectedCount: Int, onPickPhotos: () -> Unit) {
     OutlinedButton(onClick = onPickPhotos, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
         Icon(Icons.Default.Collections, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text(if (selectedCount == 0) "Pick Up to 50 Photos" else "Replace Queue ($selectedCount selected)")
+        Text(
+            if (selectedCount == 0) {
+                stringResource(R.string.pipeline_btn_pick_batch)
+            } else {
+                stringResource(R.string.pipeline_btn_replace_batch, selectedCount)
+            },
+        )
     }
 }
 
@@ -212,19 +220,19 @@ private fun BatchOptionsControls(state: PipelineUiState, viewModel: PipelineView
         FilterChip(
             selected = state.detectFaces,
             onClick = { viewModel.toggleBatchOption(faces = !state.detectFaces) },
-            label = { Text("Faces") },
+            label = { Text(stringResource(R.string.scan_chip_faces)) },
             modifier = Modifier.heightIn(min = 48.dp),
         )
         FilterChip(
             selected = state.detectPlates,
             onClick = { viewModel.toggleBatchOption(plates = !state.detectPlates) },
-            label = { Text("Plates") },
+            label = { Text(stringResource(R.string.scan_chip_plates)) },
             modifier = Modifier.heightIn(min = 48.dp),
         )
         FilterChip(
             selected = state.detectPiiAndQr,
             onClick = { viewModel.toggleBatchOption(piiAndQr = !state.detectPiiAndQr) },
-            label = { Text("PII & QR") },
+            label = { Text(stringResource(R.string.scan_chip_pii_qr)) },
             modifier = Modifier.heightIn(min = 48.dp),
         )
     }
@@ -236,7 +244,7 @@ private fun BatchOptionsControls(state: PipelineUiState, viewModel: PipelineView
             FilterChip(
                 selected = state.batchStyle == style,
                 onClick = { viewModel.updateBatchStyle(style) },
-                label = { Text(style.label, maxLines = 1) },
+                label = { Text(stringResource(style.labelRes), maxLines = 1) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
@@ -249,7 +257,7 @@ private fun BatchOptionsControls(state: PipelineUiState, viewModel: PipelineView
             FilterChip(
                 selected = state.batchPolicy == policy,
                 onClick = { viewModel.updateBatchPolicy(policy) },
-                label = { Text(policy.label, maxLines = 1) },
+                label = { Text(stringResource(policy.labelRes), maxLines = 1) },
                 modifier = Modifier.heightIn(min = 48.dp),
             )
         }
@@ -268,7 +276,7 @@ private fun BatchOptionsControls(state: PipelineUiState, viewModel: PipelineView
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Save copies to Pictures/VeilCam",
+            text = stringResource(R.string.pipeline_save_to_gallery),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.weight(1f).padding(end = 12.dp),
         )
@@ -296,8 +304,11 @@ private fun BatchRunControls(state: PipelineUiState, isPro: Boolean, viewModel: 
         ) {
             val done = prog?.completed ?: 0
             val total = prog?.total ?: 0
-            Text("$done/$total • ${prog?.currentLabel.orEmpty()}", style = MonoTelemetrySmall)
-            OutlinedButton(onClick = viewModel::cancelBatch) { Text("Cancel") }
+            Text(
+                stringResource(R.string.pipeline_batch_progress, done, total, prog?.currentLabel.orEmpty()),
+                style = MonoTelemetrySmall,
+            )
+            OutlinedButton(onClick = viewModel::cancelBatch) { Text(stringResource(R.string.action_cancel)) }
         }
     } else {
         Button(
@@ -307,11 +318,15 @@ private fun BatchRunControls(state: PipelineUiState, isPro: Boolean, viewModel: 
         ) {
             Icon(Icons.Default.Shield, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text(if (isPro) "Scrub Queue Offline" else "Unlock Batch Scrub (Pro Preview)")
+            Text(
+                stringResource(
+                    if (isPro) R.string.pipeline_btn_scrub_queue else R.string.pipeline_btn_unlock_batch,
+                ),
+            )
         }
         if (isPro && state.selectedPhotoUris.isEmpty()) {
             Text(
-                text = "Pick at least one photo above to enable batch scrubbing.",
+                text = stringResource(R.string.pipeline_batch_empty_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -329,14 +344,18 @@ private fun BatchSummaryCard(summary: BatchScrubSummary) {
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Batch Complete: ${summary.succeeded}/${summary.totalInput} Cleaned",
+                text = stringResource(R.string.pipeline_batch_complete, summary.succeeded, summary.totalInput),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onTertiaryContainer,
             )
             Text(
                 text =
-                "EXIF Stripped: ${summary.totalTagsStripped} · " +
-                    "GPS Blocked: ${summary.gpsLeaksBlocked} · Masks: ${summary.totalMasksApplied}",
+                stringResource(
+                    R.string.pipeline_batch_stats,
+                    summary.totalTagsStripped,
+                    summary.gpsLeaksBlocked,
+                    summary.totalMasksApplied,
+                ),
                 style = MonoTelemetrySmall,
                 color = MaterialTheme.colorScheme.onTertiaryContainer,
             )
@@ -351,14 +370,19 @@ private fun BatchSummaryCard(summary: BatchScrubSummary) {
                                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                             }
                         runCatching {
-                            context.startActivity(Intent.createChooser(share, "Forward Cleaned Batch"))
+                            context.startActivity(
+                                Intent.createChooser(
+                                    share,
+                                    context.getString(R.string.share_chooser_forward_batch),
+                                ),
+                            )
                         }
                     },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 ) {
                     Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Share All ${summary.outputUris.size} Cleaned Photos")
+                    Text(stringResource(R.string.pipeline_btn_share_batch, summary.outputUris.size))
                 }
             }
         }
@@ -386,7 +410,7 @@ private fun VideoSection(state: PipelineUiState, isPro: Boolean, viewModel: Pipe
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.Movie, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(8.dp))
-                Text("Local MP4 Frame Redaction", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.pipeline_video_title), style = MaterialTheme.typography.titleMedium)
             }
             OutlinedButton(
                 onClick = {
@@ -396,7 +420,7 @@ private fun VideoSection(state: PipelineUiState, isPro: Boolean, viewModel: Pipe
             ) {
                 Icon(Icons.Default.PlayCircle, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(state.videoSummary?.displayName ?: "Pick Local MP4 Video")
+                Text(state.videoSummary?.displayName ?: stringResource(R.string.pipeline_btn_pick_video))
             }
 
             val summary = state.videoSummary
@@ -432,7 +456,14 @@ private fun VideoPreviewStage(
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         Text("${summary.width}×${summary.height}", style = MonoTelemetrySmall)
         Text(
-            text = if (summary.hasLocationMetadata) "GPS METADATA PRESENT" else "No GPS Tag",
+            text =
+            stringResource(
+                if (summary.hasLocationMetadata) {
+                    R.string.pipeline_video_gps_present
+                } else {
+                    R.string.pipeline_video_no_gps
+                },
+            ),
             style = MaterialTheme.typography.labelSmall,
             color =
             if (summary.hasLocationMetadata) {
@@ -480,6 +511,9 @@ private fun VideoTimelineStrip(summary: VideoInspectionSummary, positionMs: Long
             }
         }
     }
+    val playbackCd = stringResource(R.string.cd_video_playback_position)
+    val playbackStateCd =
+        stringResource(R.string.cd_video_position_of, formatMs(positionMs), formatMs(summary.durationMs))
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(text = formatMs(positionMs), style = MonoTelemetrySmall)
         Slider(
@@ -496,8 +530,8 @@ private fun VideoTimelineStrip(summary: VideoInspectionSummary, positionMs: Long
                 .weight(1f)
                 .padding(horizontal = 8.dp)
                 .semantics {
-                    contentDescription = "Video playback position"
-                    stateDescription = "${formatMs(positionMs)} of ${formatMs(summary.durationMs)}"
+                    contentDescription = playbackCd
+                    stateDescription = playbackStateCd
                 },
         )
         Text(text = formatMs(summary.durationMs), style = MonoTelemetrySmall)
@@ -511,18 +545,18 @@ private fun VideoExportControls(state: PipelineUiState, isPro: Boolean, viewMode
             onClick = viewModel::scanCurrentVideoFrame,
             modifier = Modifier.weight(1f).heightIn(min = 48.dp),
         ) {
-            Text("Scan Frame")
+            Text(stringResource(R.string.pipeline_btn_scan_frame))
         }
         FilterChip(
             selected = state.autoTrackFacesPerFrame,
             onClick = { viewModel.setVideoAutoTrack(faces = !state.autoTrackFacesPerFrame) },
-            label = { Text("Track Faces") },
+            label = { Text(stringResource(R.string.pipeline_chip_track_faces)) },
             modifier = Modifier.heightIn(min = 48.dp),
         )
         FilterChip(
             selected = state.autoTrackPlatesPerFrame,
             onClick = { viewModel.setVideoAutoTrack(plates = !state.autoTrackPlatesPerFrame) },
-            label = { Text("Plates") },
+            label = { Text(stringResource(R.string.scan_chip_plates)) },
             modifier = Modifier.heightIn(min = 48.dp),
         )
     }
@@ -534,10 +568,17 @@ private fun VideoExportControls(state: PipelineUiState, isPro: Boolean, viewMode
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.fillMaxWidth(),
         )
-        Text("Encoding frame ${vp?.currentFrame ?: 0}/${vp?.totalFrames ?: 0}…", style = MonoTelemetrySmall)
+        Text(
+            stringResource(R.string.pipeline_video_encoding, vp?.currentFrame ?: 0, vp?.totalFrames ?: 0),
+            style = MonoTelemetrySmall,
+        )
     } else {
         Button(onClick = viewModel::exportRedactedVideo, modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp)) {
-            Text(if (isPro) "Export Clean MP4" else "Unlock Video Veil (Pro Preview)")
+            Text(
+                stringResource(
+                    if (isPro) R.string.pipeline_btn_export_video else R.string.pipeline_btn_unlock_video,
+                ),
+            )
         }
     }
 }
@@ -552,7 +593,7 @@ private fun VideoResultCard(result: VideoRedactionResult) {
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Clean MP4 Ready (${result.framesProcessed} frames · Metadata Stripped)",
+                text = stringResource(R.string.pipeline_video_ready, result.framesProcessed),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onTertiaryContainer,
             )
@@ -565,12 +606,14 @@ private fun VideoResultCard(result: VideoRedactionResult) {
                             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         }
                     runCatching {
-                        context.startActivity(Intent.createChooser(share, "Share Redacted MP4"))
+                        context.startActivity(
+                            Intent.createChooser(share, context.getString(R.string.share_chooser_redacted_mp4)),
+                        )
                     }
                 },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) {
-                Text("Share Clean MP4")
+                Text(stringResource(R.string.pipeline_btn_share_video))
             }
         }
     }
