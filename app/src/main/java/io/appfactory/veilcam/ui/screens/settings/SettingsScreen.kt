@@ -53,6 +53,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.veilcam.BuildConfig
 import io.appfactory.veilcam.R
 import io.appfactory.veilcam.domain.model.ExportFormat
 import io.appfactory.veilcam.domain.model.RedactionStyle
@@ -85,7 +86,9 @@ fun SettingsScreen(viewModel: SettingsViewModel, modifier: Modifier = Modifier) 
             modifier = Modifier.semantics { heading() },
         )
 
-        TierPreviewSection(state = state, onSelectTier = viewModel::setPreviewTier)
+        if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+            TierPreviewSection(state = state, onSelectTier = viewModel::setPreviewTier)
+        }
         AppearanceSection(state = state, viewModel = viewModel)
         LanguageSectionCard(onOpenLanguagePicker = { showLanguageDialog = true })
         DefaultsSection(state = state, viewModel = viewModel)

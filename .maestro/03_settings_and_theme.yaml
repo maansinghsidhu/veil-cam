@@ -1,0 +1,20 @@
+appId: io.appfactory.veilcam
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "VeilCam"
+    timeout: 15000
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Studio Settings"
+    timeout: 10000
+- assertVisible: "Tier & Pro Preview"
+- tapOn: "Pro Preview"
+- tapOn: "Free Tier"
+- scrollUntilVisible:
+    element: "Silver Paper"
+    direction: DOWN
+- tapOn: "Silver Paper"
+- takeScreenshot: "04-settings-silver-paper"
+- tapOn: "Darkroom"

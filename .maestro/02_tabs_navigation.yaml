@@ -1,0 +1,26 @@
+appId: io.appfactory.veilcam
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "VeilCam"
+    timeout: 15000
+- tapOn: "Batch & Video"
+- extendedWaitUntil:
+    visible: "Batch & Video Veil"
+    timeout: 10000
+- assertVisible: "Multi-Photo Queue"
+- tapOn: "MP4 Video Veil"
+- extendedWaitUntil:
+    visible: "Local MP4 Frame Redaction"
+    timeout: 10000
+- tapOn: "Batch (Up to 50)"
+- extendedWaitUntil:
+    visible: "Multi-Photo Queue"
+    timeout: 10000
+- tapOn: "Vault"
+- extendedWaitUntil:
+    visible: "Audit Vault"
+    timeout: 10000
+- assertVisible: "Cumulative Privacy Protection"
+- takeScreenshot: "03-audit-vault"

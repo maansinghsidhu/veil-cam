@@ -10,4 +10,6 @@ object PlatformFactory {
         PlatformCloudSyncRepository(context.applicationContext)
 
     fun createVisionAnalyzer(context: Context): VisionAnalyzer = PlatformVisionAnalyzer(context.applicationContext)
+
+    fun createInAppReviewHelper(): InAppReviewHelper = PlatformInAppReviewHelper()
 }
