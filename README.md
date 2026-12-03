@@ -2,6 +2,14 @@
 
 ![VeilCam Feature Graphic](fastlane/metadata/android/en-US/images/featureGraphic.png)
 
+<!-- SCREENSHOTS:START -->
+## Screenshots
+
+| Screen 1 | Screen 2 | Screen 3 | Screen 4 |
+| :---: | :---: | :---: | :---: |
+| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="210" alt="veil-cam screenshot 1" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="210" alt="veil-cam screenshot 2" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="210" alt="veil-cam screenshot 3" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="210" alt="veil-cam screenshot 4" /> |
+<!-- SCREENSHOTS:END -->
+
 **Offline photo & MP4 privacy redaction studio and EXIF/GPS metadata scrubber — blur faces, license plates, QR codes, and sensitive PII with zero ads, zero trackers, and zero internet permission in FOSS builds.**
 
 > **Product Page:** [Northfield Software — VeilCam](https://maansinghsidhu.github.io/northfield-software-ltd/apps/veil-cam.html) · **Downloads:** [GitHub Releases](https://github.com/maansinghsidhu/veil-cam/releases)
