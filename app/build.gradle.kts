@@ -48,6 +48,7 @@ android {
         }
         create("play") {
             dimension = "distribution"
+            applicationId = "com.veilcam"
             buildConfigField(
                 "String",
                 "FIREBASE_AUTH_TENANT_ID",
