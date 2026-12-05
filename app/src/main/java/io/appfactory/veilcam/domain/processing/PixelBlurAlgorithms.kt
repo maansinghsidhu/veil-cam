@@ -96,11 +96,18 @@ object PixelBlurAlgorithms {
 
     private fun gaussianBlurRegion(buffer: PixelBuffer, region: ClampedRegion, intensity: Int) {
         val radius = ((min(region.w, region.h) * 0.22f) * (intensity / 100f)).roundToInt().coerceIn(4, 48)
-        val sub = IntArray(region.w * region.h)
+        val sub: IntArray
+        val scratch: IntArray
+        try {
+            sub = IntArray(region.w * region.h)
+            scratch = IntArray(region.w * region.h)
+        } catch (_: OutOfMemoryError) {
+            pixelateRegion(buffer, region, intensity)
+            return
+        }
         for (row in 0 until region.h) {
             System.arraycopy(buffer.pixels, (region.y0 + row) * buffer.width + region.x0, sub, row * region.w, region.w)
         }
-        val scratch = IntArray(region.w * region.h)
         repeat(3) {
             horizontalBoxBlur(sub, scratch, region.w, region.h, radius)
             verticalBoxBlur(scratch, sub, region.w, region.h, radius)

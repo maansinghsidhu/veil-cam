@@ -87,4 +87,41 @@ class VaultBackupSerializerTest {
         assertTrue(serializer.decode(schemaTwo).isFailure)
         assertTrue(serializer.decode(futureSchema).isFailure)
     }
+
+    @Test
+    fun enforcesPerFieldMaxCharacterLengthsOnDecode() {
+        val longId = "id_${"a".repeat(250)}"
+        val longName = "N".repeat(200)
+        val longSource = "S".repeat(250)
+        val longMedia = "M".repeat(100)
+        val longPresetUsed = "P".repeat(200)
+        val json =
+            """
+            {
+              "schemaVersion": 1,
+              "exportedAtMs": 1700000000000,
+              "presets": [
+                {
+                  "presetId": "$longId",
+                  "name": "$longName"
+                }
+              ],
+              "history": [
+                {
+                  "id": 1,
+                  "sourceName": "$longSource",
+                  "mediaType": "$longMedia",
+                  "presetUsed": "$longPresetUsed"
+                }
+              ]
+            }
+            """.trimIndent()
+
+        val decoded = serializer.decode(json).getOrThrow()
+        assertEquals(128, decoded.presets.single().presetId.length)
+        assertEquals(80, decoded.presets.single().name.length)
+        assertEquals(120, decoded.history.single().sourceName.length)
+        assertEquals(32, decoded.history.single().mediaType.length)
+        assertEquals(80, decoded.history.single().presetUsed.length)
+    }
 }

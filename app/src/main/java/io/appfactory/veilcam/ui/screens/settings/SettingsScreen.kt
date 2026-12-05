@@ -3,6 +3,9 @@ package io.appfactory.veilcam.ui.screens.settings
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -10,7 +13,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -26,6 +28,7 @@ import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -72,6 +75,8 @@ fun SettingsScreen(viewModel: SettingsViewModel, modifier: Modifier = Modifier) 
     val context = LocalContext.current
     val activity = context.findActivity()
     var showLanguageDialog by rememberSaveable { mutableStateOf(false) }
+    var showPrivacyDialog by rememberSaveable { mutableStateOf(false) }
+    var showDeleteAccountDialog by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier =
@@ -97,12 +102,43 @@ fun SettingsScreen(viewModel: SettingsViewModel, modifier: Modifier = Modifier) 
             onSignIn = { viewModel.signIn(activity) },
             onSignOut = viewModel::signOut,
             onSync = viewModel::syncTenantMetadata,
+            onRequestDeleteAccount = { showDeleteAccountDialog = true },
+            onOpenDeletePortal = {
+                openExternalUrl(context, DELETE_ACCOUNT_PORTAL_URL, viewModel::reportSyncLinkError)
+            },
         )
-        PrivacyGuaranteeCard(state = state)
+        PrivacyGuaranteeCard(
+            state = state,
+            onOpenPrivacyDialog = {
+                viewModel.clearPrivacyLinkError()
+                showPrivacyDialog = true
+            },
+            onOpenWebPolicy = {
+                openExternalUrl(context, PRIVACY_POLICY_URL, viewModel::reportPrivacyLinkError)
+            },
+        )
     }
 
     if (showLanguageDialog) {
         LanguagePickerDialog(onDismiss = { showLanguageDialog = false })
+    }
+    if (showPrivacyDialog) {
+        PrivacyPolicyDialog(
+            errorMessage = state.privacyStatusMessage,
+            onOpenWebPolicy = {
+                openExternalUrl(context, PRIVACY_POLICY_URL, viewModel::reportPrivacyLinkError)
+            },
+            onDismiss = { showPrivacyDialog = false },
+        )
+    }
+    if (showDeleteAccountDialog) {
+        DeleteAccountConfirmDialog(
+            onConfirmDelete = {
+                showDeleteAccountDialog = false
+                viewModel.deleteAccount()
+            },
+            onDismiss = { showDeleteAccountDialog = false },
+        )
     }
 }
 
@@ -369,6 +405,8 @@ private fun AccountAndTenantSyncSection(
     onSignIn: () -> Unit,
     onSignOut: () -> Unit,
     onSync: () -> Unit,
+    onRequestDeleteAccount: () -> Unit,
+    onOpenDeletePortal: () -> Unit,
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -406,6 +444,8 @@ private fun AccountAndTenantSyncSection(
                     onSignIn = onSignIn,
                     onSignOut = onSignOut,
                     onSync = onSync,
+                    onRequestDeleteAccount = onRequestDeleteAccount,
+                    onOpenDeletePortal = onOpenDeletePortal,
                 )
             }
         }
@@ -418,6 +458,8 @@ private fun PlayAccountSyncContent(
     onSignIn: () -> Unit,
     onSignOut: () -> Unit,
     onSync: () -> Unit,
+    onRequestDeleteAccount: () -> Unit,
+    onOpenDeletePortal: () -> Unit,
 ) {
     when (val acc = state.accountState) {
         AccountState.SignedOut -> {
@@ -455,12 +497,28 @@ private fun PlayAccountSyncContent(
                 }
                 OutlinedButton(
                     onClick = onSignOut,
+                    enabled = !state.isSyncing,
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
                     Text(stringResource(R.string.settings_btn_sign_out))
                 }
             }
+            OutlinedButton(
+                onClick = onRequestDeleteAccount,
+                enabled = !state.isSyncing,
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.error),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.settings_btn_delete_account))
+            }
         }
+    }
+    TextButton(
+        onClick = onOpenDeletePortal,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+    ) {
+        Text(stringResource(R.string.settings_btn_delete_account_portal))
     }
     state.syncStatusMessage?.let { msg ->
         Text(
@@ -472,7 +530,11 @@ private fun PlayAccountSyncContent(
 }
 
 @Composable
-private fun PrivacyGuaranteeCard(state: SettingsUiState) {
+private fun PrivacyGuaranteeCard(
+    state: SettingsUiState,
+    onOpenPrivacyDialog: () -> Unit,
+    onOpenWebPolicy: () -> Unit,
+) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = RoundedCornerShape(16.dp),
@@ -481,7 +543,7 @@ private fun PrivacyGuaranteeCard(state: SettingsUiState) {
             .fillMaxWidth()
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp)),
     ) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     imageVector = Icons.Default.Shield,
@@ -497,7 +559,30 @@ private fun PrivacyGuaranteeCard(state: SettingsUiState) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Spacer(Modifier.height(2.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                OutlinedButton(
+                    onClick = onOpenPrivacyDialog,
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.settings_btn_privacy_policy))
+                }
+                TextButton(
+                    onClick = onOpenWebPolicy,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.settings_btn_open_web_policy))
+                }
+            }
+            state.privacyStatusMessage?.let { msg ->
+                Text(
+                    text = msg,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
             Text(
                 text =
                 stringResource(
@@ -511,6 +596,89 @@ private fun PrivacyGuaranteeCard(state: SettingsUiState) {
         }
     }
 }
+
+@Composable
+private fun PrivacyPolicyDialog(errorMessage: String?, onOpenWebPolicy: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_privacy_dialog_title)) },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_privacy_dialog_summary),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                TextButton(
+                    onClick = onOpenWebPolicy,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.settings_btn_open_web_policy))
+                }
+                errorMessage?.let { msg ->
+                    Text(
+                        text = msg,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
+}
+
+@Composable
+private fun DeleteAccountConfirmDialog(onConfirmDelete: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_delete_dialog_title)) },
+        text = {
+            Text(
+                text = stringResource(R.string.settings_delete_dialog_body),
+                style = MaterialTheme.typography.bodySmall,
+            )
+        },
+        confirmButton = {
+            Button(
+                onClick = onConfirmDelete,
+                colors =
+                ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError,
+                ),
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.settings_delete_dialog_confirm))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
+}
+
+private fun openExternalUrl(context: Context, url: String, onError: (String) -> Unit) {
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+    runCatching {
+        context.startActivity(intent)
+    }.onFailure {
+        onError(context.getString(R.string.error_no_browser_handler))
+    }
+}
+
+private const val PRIVACY_POLICY_URL =
+    "https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#veil-cam"
+private const val DELETE_ACCOUNT_PORTAL_URL =
+    "https://maansinghsidhu.github.io/northfield-software-ltd/delete-account.html#veil-cam"
 
 @Composable
 private fun SettingSwitchRow(title: String, subtitle: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {

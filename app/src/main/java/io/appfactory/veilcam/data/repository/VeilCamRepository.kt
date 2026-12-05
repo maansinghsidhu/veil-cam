@@ -92,7 +92,16 @@ class VeilCamRepository(
                 scrubHistoryDao.insertAll(decoded.history.map { it.copy(id = 0L).toEntity() })
             }
         }
-        preferencesRepository.restoreTelemetry(decoded.telemetry)
+        val existing = preferencesRepository.getCurrentTelemetry()
+        val mergedTelemetry =
+            PrivacyTelemetry(
+                totalPhotosScrubbed = maxOf(existing.totalPhotosScrubbed, decoded.telemetry.totalPhotosScrubbed),
+                totalExifTagsRemoved = maxOf(existing.totalExifTagsRemoved, decoded.telemetry.totalExifTagsRemoved),
+                totalRedactionRegions = maxOf(existing.totalRedactionRegions, decoded.telemetry.totalRedactionRegions),
+                totalGpsLeaksBlocked = maxOf(existing.totalGpsLeaksBlocked, decoded.telemetry.totalGpsLeaksBlocked),
+                lastScrubAtMs = maxOf(existing.lastScrubAtMs, decoded.telemetry.lastScrubAtMs),
+            )
+        preferencesRepository.restoreTelemetry(mergedTelemetry)
         decoded.presets.size + decoded.history.size
     }
 }

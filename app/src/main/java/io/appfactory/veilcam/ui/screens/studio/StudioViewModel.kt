@@ -27,6 +27,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -52,6 +53,7 @@ class StudioViewModel(
     private var scanJob: Job? = null
     private var loadPhotoJob: Job? = null
     private var reInspectJob: Job? = null
+    private var exportJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -198,20 +200,27 @@ class StudioViewModel(
                         }
                         return@launch
                     }
-                    val merged = mergeNewMasks(state.masks, res.masks)
-                    val added = merged.size - state.masks.size
-                    if (added > 0) {
-                        commitMaskMutation(
-                            merged,
-                            context.getString(R.string.studio_status_added_regions, added),
-                        )
-                    } else {
-                        _uiState.update {
-                            it.copy(
+                    var addedCount = 0
+                    _uiState.update { latest ->
+                        val merged = mergeNewMasks(latest.masks, res.masks)
+                        addedCount = merged.size - latest.masks.size
+                        if (addedCount > 0) {
+                            latest.copy(
+                                masks = merged,
+                                undoStack = (latest.undoStack + listOf(latest.masks)).takeLast(MAX_UNDO_STEPS),
+                                redoStack = emptyList(),
+                                isScanning = false,
+                                statusMessage = context.getString(R.string.studio_status_added_regions, addedCount),
+                            )
+                        } else {
+                            latest.copy(
                                 isScanning = false,
                                 statusMessage = context.getString(R.string.studio_status_no_additional_regions),
                             )
                         }
+                    }
+                    if (addedCount > 0) {
+                        schedulePreviewRender()
                     }
                 } finally {
                     _uiState.update { it.copy(isScanning = false) }
@@ -300,15 +309,16 @@ class StudioViewModel(
 
     fun updateIntensity(intensity: Int) {
         val clamped = intensity.coerceIn(1, 100)
-        val state = _uiState.value
-        val updated =
-            if (state.selectedMaskId != null) {
-                state.masks.map { if (it.id == state.selectedMaskId) it.copy(intensity = clamped) else it }
-            } else {
-                state.masks.map { it.copy(intensity = clamped) }
-            }
-        _uiState.update { it.copy(activeIntensity = clamped, masks = updated) }
-        schedulePreviewRender()
+        _uiState.update { state ->
+            val updated =
+                if (state.selectedMaskId != null) {
+                    state.masks.map { if (it.id == state.selectedMaskId) it.copy(intensity = clamped) else it }
+                } else {
+                    state.masks.map { it.copy(intensity = clamped) }
+                }
+            state.copy(activeIntensity = clamped, masks = updated)
+        }
+        schedulePreviewRender(debounceMs = RENDER_DEBOUNCE_MS)
     }
 
     fun undo() {
@@ -353,77 +363,83 @@ class StudioViewModel(
     }
 
     fun exportPhoto(saveToGallery: Boolean, openShareSheet: Boolean) {
+        if (exportJob?.isActive == true) return
         val state = _uiState.value
         if (state.originalBitmap == null) return
-        viewModelScope.launch {
-            val prefs = repository.preferences.first()
-            _uiState.update { it.copy(isExporting = true, statusMessage = null) }
-            val result =
-                bitmapEngine.exportCleanPhoto(
-                    ExportPhotoRequest(
-                        sourceUri = state.photoUri,
-                        previewBitmap = state.originalBitmap,
-                        masks = state.masks,
-                        format = prefs.defaultFormat,
-                        quality = prefs.exportQuality,
-                        policy = state.exifPolicy,
-                        sourceDiffReport = state.diffReport,
-                        saveToGallery = saveToGallery,
-                        outputBaseName = state.displayName.substringBeforeLast('.').ifBlank { "photo" },
-                    ),
-                )
-            result.onSuccess { export ->
-                val enabled = state.masks.filter { it.isEnabled }
-                val tagsStripped = state.diffReport?.strippedCount ?: 0
-                val gpsBlocked = state.diffReport?.gpsRemoved ?: false
-                runCatching {
-                    repository.recordScrub(
-                        ScrubAuditRecord(
-                            sourceName = state.displayName.ifBlank { "Photo" },
-                            mediaType = "PHOTO",
-                            exifTagsStripped = tagsStripped,
-                            gpsLeakBlocked = gpsBlocked,
-                            facesMasked = enabled.count { it.category == DetectionCategory.FACE },
-                            platesMasked = enabled.count { it.category == DetectionCategory.LICENSE_PLATE },
-                            piiMasked = enabled.count { it.category == DetectionCategory.PII_TEXT },
-                            qrMasked = enabled.count { it.category == DetectionCategory.QR_CODE },
-                            manualMasks = enabled.count { it.category == DetectionCategory.MANUAL },
-                            presetUsed = state.exifPolicy.label,
-                            timestampMs = System.currentTimeMillis(),
+        exportJob =
+            viewModelScope.launch {
+                val prefs = repository.preferences.first()
+                _uiState.update { it.copy(isExporting = true, statusMessage = null) }
+                val result =
+                    bitmapEngine.exportCleanPhoto(
+                        ExportPhotoRequest(
+                            sourceUri = state.photoUri,
+                            previewBitmap = state.originalBitmap,
+                            masks = state.masks,
+                            format = prefs.defaultFormat,
+                            quality = prefs.exportQuality,
+                            policy = state.exifPolicy,
+                            sourceDiffReport = state.diffReport,
+                            saveToGallery = saveToGallery,
+                            outputBaseName = state.displayName.substringBeforeLast('.').ifBlank { "photo" },
                         ),
                     )
-                    VeilCamGlanceWidget.refreshAll(context)
-                }
-                _uiState.update {
-                    it.copy(
-                        isExporting = false,
-                        lastExportResult = export,
-                        pendingShareUri = if (openShareSheet) export.shareUri else null,
-                        statusMessage =
-                        buildString {
-                            append(
-                                context.getString(
-                                    R.string.studio_status_scrubbed_summary,
-                                    tagsStripped,
-                                    export.masksApplied,
-                                ),
-                            )
-                            if (export.savedGalleryUri != null) {
-                                append(context.getString(R.string.studio_status_saved_gallery_suffix))
-                            }
-                        },
-                    )
-                }
-            }.onFailure { err ->
-                _uiState.update {
-                    it.copy(
-                        isExporting = false,
-                        statusMessage =
-                        err.localizedMessage ?: context.getString(R.string.studio_status_export_failed),
-                    )
+                result.onSuccess { export ->
+                    val enabled = state.masks.filter { it.isEnabled }
+                    val tagsStripped = state.diffReport?.strippedCount ?: 0
+                    val gpsBlocked = state.diffReport?.gpsRemoved ?: false
+                    runCatching {
+                        repository.recordScrub(
+                            ScrubAuditRecord(
+                                sourceName = state.displayName.ifBlank { "Photo" },
+                                mediaType = "PHOTO",
+                                exifTagsStripped = tagsStripped,
+                                gpsLeakBlocked = gpsBlocked,
+                                facesMasked = enabled.count { it.category == DetectionCategory.FACE },
+                                platesMasked = enabled.count { it.category == DetectionCategory.LICENSE_PLATE },
+                                piiMasked = enabled.count { it.category == DetectionCategory.PII_TEXT },
+                                qrMasked = enabled.count { it.category == DetectionCategory.QR_CODE },
+                                manualMasks = enabled.count { it.category == DetectionCategory.MANUAL },
+                                presetUsed = state.exifPolicy.label,
+                                timestampMs = System.currentTimeMillis(),
+                            ),
+                        )
+                        VeilCamGlanceWidget.refreshAll(context)
+                    }
+                    _uiState.update {
+                        it.copy(
+                            isExporting = false,
+                            lastExportResult = export,
+                            pendingShareUri = if (openShareSheet) export.shareUri else null,
+                            statusMessage =
+                            buildString {
+                                append(
+                                    context.getString(
+                                        R.string.studio_status_scrubbed_summary,
+                                        tagsStripped,
+                                        export.masksApplied,
+                                    ),
+                                )
+                                if (export.savedGalleryUri != null) {
+                                    append(context.getString(R.string.studio_status_saved_gallery_suffix))
+                                }
+                            },
+                        )
+                    }
+                }.onFailure { err ->
+                    _uiState.update {
+                        it.copy(
+                            isExporting = false,
+                            statusMessage =
+                            err.localizedMessage ?: context.getString(R.string.studio_status_export_failed),
+                        )
+                    }
                 }
             }
-        }
+    }
+
+    fun reportStatus(message: String) {
+        _uiState.update { it.copy(statusMessage = message) }
     }
 
     fun consumePendingShareUri() {
@@ -449,6 +465,7 @@ class StudioViewModel(
     fun clearPhoto() {
         previewRenderJob?.cancel()
         scanJob?.cancel()
+        exportJob?.cancel()
         _uiState.update {
             StudioUiState(
                 activeStyle = it.activeStyle,
@@ -497,27 +514,28 @@ class StudioViewModel(
     }
 
     private fun commitMaskMutation(newMasks: List<RedactionMask>, status: String? = null) {
-        val state = _uiState.value
-        _uiState.update {
-            it.copy(
+        _uiState.update { latest ->
+            latest.copy(
                 masks = newMasks,
-                undoStack = (state.undoStack + listOf(state.masks)).takeLast(MAX_UNDO_STEPS),
+                undoStack = (latest.undoStack + listOf(latest.masks)).takeLast(MAX_UNDO_STEPS),
                 redoStack = emptyList(),
                 isScanning = false,
-                statusMessage = status ?: it.statusMessage,
+                statusMessage = status ?: latest.statusMessage,
             )
         }
         schedulePreviewRender()
     }
 
-    private fun schedulePreviewRender() {
-        val state = _uiState.value
-        val original = state.originalBitmap ?: return
+    private fun schedulePreviewRender(debounceMs: Long = 0L) {
+        if (_uiState.value.originalBitmap == null) return
         previewRenderJob?.cancel()
         previewRenderJob =
             viewModelScope.launch {
+                if (debounceMs > 0L) delay(debounceMs)
+                val latest = _uiState.value
+                val original = latest.originalBitmap ?: return@launch
                 val rendered =
-                    runCatching { bitmapEngine.renderRedactedBitmap(original, state.masks) }
+                    runCatching { bitmapEngine.renderRedactedBitmap(original, latest.masks) }
                         .onFailure { if (it is CancellationException) throw it }
                         .getOrNull()
                 if (rendered != null) {
@@ -538,5 +556,6 @@ class StudioViewModel(
 
     private companion object {
         const val MAX_UNDO_STEPS = 20
+        const val RENDER_DEBOUNCE_MS = 60L
     }
 }

@@ -264,4 +264,20 @@
     <string name="settings_status_signin_cancelled">로그인이 취소되었습니다.</string>
     <string name="settings_status_signed_out">로그아웃되었습니다.</string>
     <string name="settings_status_sync_deferred">오프라인 상태여서 클라우드 동기화가 보류되었습니다.</string>
+    <string name="settings_btn_privacy_policy">개인정보 처리방침</string>
+    <string name="settings_privacy_dialog_title">VeilCam 개인정보 처리방침</string>
+    <string name="settings_privacy_dialog_summary" formatted="false">모든 EXIF/GPS/XMP 제거, 블러/모자이크/검은 마스킹, 얼굴/번호판/개인정보/QR 감지 및 MP4 인코딩은 기기 내에서 100% 로컬로 실행됩니다. 사진, 동영상 또는 마스크는 절대 업로드되지 않습니다.\n\nFOSS 빌드에는 Google Play Services, Firebase 및 네트워크 권한이 없습니다.\n\n선택 사항인 Google Play 빌드에서는 Google 로그인으로 사용자 지정 프리셋과 집계 통계만 /tenants/veil-cam/users/{uid}/ 아래에 동기화할 수 있습니다.</string>
+    <string name="settings_btn_open_web_policy">웹 개인정보 처리방침</string>
+    <string name="settings_btn_delete_account">계정 삭제</string>
+    <string name="settings_btn_delete_account_portal">계정 삭제 포털</string>
+    <string name="settings_delete_dialog_title">클라우드 계정 및 동기화 데이터를 삭제할까요?</string>
+    <string name="settings_delete_dialog_body">선택 사항인 Firebase Auth 세션과 /tenants/veil-cam/users/ 아래에 동기화된 프리셋 및 통계를 영구적으로 삭제합니다. 기기에 저장된 사진, 프리셋 및 기록은 그대로 유지됩니다.</string>
+    <string name="settings_delete_dialog_confirm">영구 삭제</string>
+    <string name="settings_status_account_deleted">클라우드 계정 및 동기화 메타데이터가 삭제되었습니다.</string>
+    <string name="settings_status_reauth_required">최근 로그인이 필요합니다. 로그아웃 후 다시 로그인한 다음 계정을 삭제하세요.</string>
+    <string name="settings_status_delete_account_failed">계정을 삭제하지 못했습니다.</string>
+    <string name="error_no_browser_handler">링크를 열 수 있는 브라우저 앱이 없습니다.</string>
+    <string name="error_no_share_handler">항목을 공유할 수 있는 앱이 없습니다.</string>
+    <string name="error_no_picker_handler">이 기기에서 미디어 선택기를 사용할 수 없습니다.</string>
+    <string name="error_no_camera_handler">이 기기에서 카메라 앱을 사용할 수 없습니다.</string>
 </resources>

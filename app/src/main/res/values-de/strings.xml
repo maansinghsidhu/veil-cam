@@ -264,4 +264,20 @@
     <string name="settings_status_signin_cancelled">Anmeldung abgebrochen.</string>
     <string name="settings_status_signed_out">Abgemeldet.</string>
     <string name="settings_status_sync_deferred">Cloud-Sync offline zurückgestellt.</string>
+    <string name="settings_btn_privacy_policy">Datenschutz</string>
+    <string name="settings_privacy_dialog_title">VeilCam Datenschutzerklärung</string>
+    <string name="settings_privacy_dialog_summary" formatted="false">Alle EXIF/GPS/XMP-Bereinigungen, Weichzeichner/Mosaike/Schwärzungen, Gesichts-/Kennzeichen-/PII-/QR-Erkennung und MP4-Kodierung laufen 100% lokal auf deinem Gerät. Es werden niemals Fotos, Videos oder Masken hochgeladen.\n\nFOSS-Builds enthalten keine Google Play Services, kein Firebase und keine Netzwerkberechtigungen.\n\nOptionale Google Play-Builds synchronisieren auf Wunsch nur eigene Vorlagen und Summenzähler unter /tenants/veil-cam/users/{uid}/.</string>
+    <string name="settings_btn_open_web_policy">Web-Datenschutz</string>
+    <string name="settings_btn_delete_account">Konto löschen</string>
+    <string name="settings_btn_delete_account_portal">Konto-Löschportal</string>
+    <string name="settings_delete_dialog_title">Cloud-Konto &amp; Sync-Daten löschen?</string>
+    <string name="settings_delete_dialog_body">Dies löscht dauerhaft deine optionale Firebase-Auth-Sitzung sowie synchronisierte Vorlagen/Telemetrie unter /tenants/veil-cam/users/. Lokale Fotos, Vorlagen und Verlaufsdaten bleiben unberührt.</string>
+    <string name="settings_delete_dialog_confirm">Endgültig löschen</string>
+    <string name="settings_status_account_deleted">Cloud-Konto und synchronisierte Metadaten gelöscht.</string>
+    <string name="settings_status_reauth_required">Aktuelle Anmeldung erforderlich. Bitte ab- und erneut anmelden, bevor du das Konto löschst.</string>
+    <string name="settings_status_delete_account_failed">Konto konnte nicht gelöscht werden.</string>
+    <string name="error_no_browser_handler">Kein Browser zum Öffnen des Links gefunden.</string>
+    <string name="error_no_share_handler">Keine App zum Teilen verfügbar.</string>
+    <string name="error_no_picker_handler">Keine Medienauswahl auf diesem Gerät verfügbar.</string>
+    <string name="error_no_camera_handler">Keine Kamera-App auf diesem Gerät verfügbar.</string>
 </resources>

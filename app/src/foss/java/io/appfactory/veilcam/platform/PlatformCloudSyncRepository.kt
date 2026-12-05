@@ -22,4 +22,6 @@ class PlatformCloudSyncRepository : CloudSyncRepository {
             summary = "FOSS builds keep all ${presets.size} preset(s) and telemetry 100% offline.",
         ),
     )
+
+    override suspend fun deleteUserCloudData(uid: String): Result<Unit> = Result.success(Unit)
 }

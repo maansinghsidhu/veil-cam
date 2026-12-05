@@ -24,4 +24,6 @@ interface CloudSyncRepository {
         telemetry: PrivacyTelemetry,
         appVersion: String,
     ): Result<CloudSyncOutcome>
+
+    suspend fun deleteUserCloudData(uid: String): Result<Unit>
 }

@@ -264,4 +264,20 @@
     <string name="settings_status_signin_cancelled">Accesso annullato.</string>
     <string name="settings_status_signed_out">Disconnesso.</string>
     <string name="settings_status_sync_deferred">Sincronizzazione cloud rinviata offline.</string>
+    <string name="settings_btn_privacy_policy">Privacy Policy</string>
+    <string name="settings_privacy_dialog_title">Informativa sulla privacy VeilCam</string>
+    <string name="settings_privacy_dialog_summary" formatted="false">Tutta la pulizia EXIF/GPS/XMP, sfocatura/mosaico/oscuramento, rilevamento volti/targhe/PII/QR e codifica MP4 vengono eseguiti al 100% localmente sul dispositivo. Nessuna foto, video o maschera viene mai caricata.\n\nLe build FOSS non includono Google Play Services, Firebase né permessi di rete.\n\nLe build Google Play opzionali consentono di accedere con Google per sincronizzare solo i profili personalizzati e i conteggi aggregati in /tenants/veil-cam/users/{uid}/.</string>
+    <string name="settings_btn_open_web_policy">Privacy sul Web</string>
+    <string name="settings_btn_delete_account">Elimina account</string>
+    <string name="settings_btn_delete_account_portal">Portale eliminazione</string>
+    <string name="settings_delete_dialog_title">Eliminare account e dati cloud?</string>
+    <string name="settings_delete_dialog_body">Questa operazione elimina in modo permanente la sessione opzionale di Firebase Auth e i profili/telemetria sincronizzati in /tenants/veil-cam/users/. Foto, profili e cronologia locali restano intatti.</string>
+    <string name="settings_delete_dialog_confirm">Elimina definitivamente</string>
+    <string name="settings_status_account_deleted">Account cloud e metadati sincronizzati eliminati.</string>
+    <string name="settings_status_reauth_required">Accesso recente richiesto. Esci e accedi di nuovo prima di eliminare l\'account.</string>
+    <string name="settings_status_delete_account_failed">Impossibile eliminare l\'account.</string>
+    <string name="error_no_browser_handler">Nessun browser trovato per aprire il link.</string>
+    <string name="error_no_share_handler">Nessuna app disponibile per condividere.</string>
+    <string name="error_no_picker_handler">Nessun selettore multimediale disponibile su questo dispositivo.</string>
+    <string name="error_no_camera_handler">Nessuna app fotocamera disponibile su questo dispositivo.</string>
 </resources>

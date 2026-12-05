@@ -264,4 +264,20 @@
     <string name="settings_status_signin_cancelled">Sign-in cancelled.</string>
     <string name="settings_status_signed_out">Signed out.</string>
     <string name="settings_status_sync_deferred">Cloud sync deferred offline.</string>
+    <string name="settings_btn_privacy_policy">Privacy Policy</string>
+    <string name="settings_privacy_dialog_title">VeilCam Privacy Policy</string>
+    <string name="settings_privacy_dialog_summary" formatted="false">All EXIF/GPS/XMP scrubbing, pixel blur/mosaic/blackout, face/plate/PII/QR detection, and MP4 encoding run 100% locally on your device. No photos, videos, or redaction masks are ever uploaded.\n\nFOSS builds have zero Google Play Services, zero Firebase, and zero network permissions.\n\nOptional Google Play builds allow you to sign in with Google to sync only your custom redaction presets and aggregate scrub counts under /tenants/veil-cam/users/{uid}/.</string>
+    <string name="settings_btn_open_web_policy">Web Privacy Policy</string>
+    <string name="settings_btn_delete_account">Delete Account</string>
+    <string name="settings_btn_delete_account_portal">Delete Account Portal</string>
+    <string name="settings_delete_dialog_title">Delete Cloud Account &amp; Sync Data?</string>
+    <string name="settings_delete_dialog_body">This permanently deletes your optional Firebase Auth session and synced presets/telemetry under /tenants/veil-cam/users/. Your local on-device photos, presets, and audit history remain untouched.</string>
+    <string name="settings_delete_dialog_confirm">Delete Permanently</string>
+    <string name="settings_status_account_deleted">Cloud account and synced metadata deleted.</string>
+    <string name="settings_status_reauth_required">Recent sign-in required. Please sign out and sign in again before deleting your account.</string>
+    <string name="settings_status_delete_account_failed">Could not delete account.</string>
+    <string name="error_no_browser_handler">No browser app found to open link.</string>
+    <string name="error_no_share_handler">No app available to share this item.</string>
+    <string name="error_no_picker_handler">No media picker available on this device.</string>
+    <string name="error_no_camera_handler">No camera app available on this device.</string>
 </resources>

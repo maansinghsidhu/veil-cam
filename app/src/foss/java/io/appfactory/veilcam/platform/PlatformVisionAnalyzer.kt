@@ -115,7 +115,7 @@ class PlatformVisionAnalyzer(private val context: Context) : VisionAnalyzer {
             if (isClosed || nativeUnavailable) return@withLock null
             tessApi?.let { return@withLock it }
             if (nativeUnavailable) return@withLock null
-            tessApi =
+            val createdApi =
                 withContext(Dispatchers.IO) {
                     try {
                         val tessDir = File(context.filesDir, "tesseract")
@@ -144,7 +144,16 @@ class PlatformVisionAnalyzer(private val context: Context) : VisionAnalyzer {
                         null
                     }
                 }
-            tessApi
+            if (isClosed) {
+                if (createdApi != null) {
+                    synchronized(createdApi) {
+                        runCatching { createdApi.recycle() }
+                    }
+                }
+                return@withLock null
+            }
+            tessApi = createdApi
+            createdApi
         }
     }
 

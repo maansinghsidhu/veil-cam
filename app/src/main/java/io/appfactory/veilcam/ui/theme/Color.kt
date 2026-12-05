@@ -18,8 +18,8 @@ val OnSafetyAmber = Color(0xFF1E1300)
 val SafetyAmberContainer = Color(0xFF3B2804)
 val OnSafetyAmberContainer = Color(0xFFFDE68A)
 
-val CrimsonTape = Color(0xFFDC2626)
-val OnCrimsonTape = Color(0xFFFFFFFF)
+val CrimsonTape = Color(0xFFF87171)
+val OnCrimsonTape = Color(0xFF450A0A)
 val CrimsonContainerDark = Color(0xFF450A0A)
 val OnCrimsonContainerDark = Color(0xFFFECACA)
 
@@ -37,10 +37,12 @@ val SilverBorder = Color(0xFFD8D5CC)
 val CarbonInk = Color(0xFF111318)
 val GraphiteMuted = Color(0xFF4B5563)
 
-val DeepSafelightAmber = Color(0xFFB45309)
+val DeepSafelightAmber = Color(0xFF92400E)
 val AmberWashLight = Color(0xFFFEF3C7)
 val OnAmberWashLight = Color(0xFF78350F)
 
+val CrimsonTapeLight = Color(0xFFB91C1C)
+val OnCrimsonTapeLight = Color(0xFFFFFFFF)
 val CrimsonContainerLight = Color(0xFFFEE2E2)
 val OnCrimsonContainerLight = Color(0xFF7F1D1D)
 
@@ -75,8 +77,8 @@ val VeilCamDarkColors =
         surfaceContainerHighest = Color(0xFF313846),
         outline = Color(0xFF4B5563),
         outlineVariant = DarkroomBorder,
-        error = Color(0xFFEF4444),
-        onError = Color(0xFFFFFFFF),
+        error = CrimsonTape,
+        onError = OnCrimsonTape,
     )
 
 val VeilCamLightColors =
@@ -85,8 +87,8 @@ val VeilCamLightColors =
         onPrimary = Color(0xFFFFFFFF),
         primaryContainer = AmberWashLight,
         onPrimaryContainer = OnAmberWashLight,
-        secondary = CrimsonTape,
-        onSecondary = OnCrimsonTape,
+        secondary = CrimsonTapeLight,
+        onSecondary = OnCrimsonTapeLight,
         secondaryContainer = CrimsonContainerLight,
         onSecondaryContainer = OnCrimsonContainerLight,
         tertiary = ArchivalEmerald,
@@ -106,6 +108,6 @@ val VeilCamLightColors =
         surfaceContainerHighest = Color(0xFFD7D3C8),
         outline = Color(0xFF71717A),
         outlineVariant = SilverBorder,
-        error = CrimsonTape,
-        onError = Color(0xFFFFFFFF),
+        error = CrimsonTapeLight,
+        onError = OnCrimsonTapeLight,
     )

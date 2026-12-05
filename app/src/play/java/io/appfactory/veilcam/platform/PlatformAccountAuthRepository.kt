@@ -9,6 +9,7 @@ import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException
 import com.google.firebase.auth.GoogleAuthProvider
 import io.appfactory.veilcam.BuildConfig
 import kotlinx.coroutines.CancellationException
@@ -119,5 +120,33 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
             }
         }
         _accountState.value = AccountState.SignedOut
+    }
+
+    override suspend fun deleteAccount(beforeAuthDelete: suspend (uid: String) -> Result<Unit>): Result<Unit> {
+        val current =
+            _accountState.value as? AccountState.SignedIn
+                ?: return Result.failure(IllegalStateException("Not signed in."))
+        if (!isFirebaseConfigured || current.isPreviewSession) {
+            beforeAuthDelete(current.uid).onFailure { return Result.failure(it) }
+            _accountState.value = AccountState.SignedOut
+            return Result.success(Unit)
+        }
+        return try {
+            val user = tenantAuth().currentUser
+            if (user == null) {
+                _accountState.value = AccountState.SignedOut
+                return Result.failure(IllegalStateException("No active Firebase user session."))
+            }
+            beforeAuthDelete(user.uid).getOrThrow()
+            user.delete().await()
+            _accountState.value = AccountState.SignedOut
+            Result.success(Unit)
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (reauth: FirebaseAuthRecentLoginRequiredException) {
+            Result.failure(RecentLoginRequiredException(reauth))
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 }

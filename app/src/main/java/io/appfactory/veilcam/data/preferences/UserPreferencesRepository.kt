@@ -1,6 +1,9 @@
 package io.appfactory.veilcam.data.preferences
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -18,9 +21,13 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import java.io.File
 import java.io.IOException
 
-private val Context.userPrefsDataStore by preferencesDataStore(name = "veilcam_prefs")
+private val Context.userPrefsDataStore by preferencesDataStore(
+    name = "veilcam_prefs",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+)
 
 private const val MIN_INTENSITY = 1
 private const val MAX_INTENSITY = 100
@@ -47,9 +54,12 @@ private object PrefKeys {
 
 // Exposes the 12 discrete DataStore preference and telemetry operations required by the data contract.
 @Suppress("TooManyFunctions")
-class UserPreferencesRepository(private val context: Context) {
+class UserPreferencesRepository(
+    context: Context,
+    private val dataStore: DataStore<Preferences> = context.userPrefsDataStore,
+) {
     private val safeData: Flow<Preferences> =
-        context.userPrefsDataStore.data.catch { err ->
+        dataStore.data.catch { err ->
             if (err is IOException) emit(emptyPreferences()) else throw err
         }
 
@@ -58,46 +68,46 @@ class UserPreferencesRepository(private val context: Context) {
     val telemetry: Flow<PrivacyTelemetry> = safeData.map(::mapTelemetry)
 
     suspend fun updateThemeMode(mode: ThemeMode) {
-        context.userPrefsDataStore.edit { it[PrefKeys.THEME_MODE] = mode.name }
+        dataStore.edit { it[PrefKeys.THEME_MODE] = mode.name }
     }
 
     suspend fun updateDynamicColor(enabled: Boolean) {
-        context.userPrefsDataStore.edit { it[PrefKeys.DYNAMIC_COLOR] = enabled }
+        dataStore.edit { it[PrefKeys.DYNAMIC_COLOR] = enabled }
     }
 
     suspend fun updateDefaultStyle(style: RedactionStyle) {
-        context.userPrefsDataStore.edit { it[PrefKeys.DEFAULT_STYLE] = style.id }
+        dataStore.edit { it[PrefKeys.DEFAULT_STYLE] = style.id }
     }
 
     suspend fun updateDefaultIntensity(intensity: Int) {
-        context.userPrefsDataStore.edit {
+        dataStore.edit {
             it[PrefKeys.DEFAULT_INTENSITY] = intensity.coerceIn(MIN_INTENSITY, MAX_INTENSITY)
         }
     }
 
     suspend fun updateDefaultFormat(format: ExportFormat) {
-        context.userPrefsDataStore.edit { it[PrefKeys.DEFAULT_FORMAT] = format.firestoreValue }
+        dataStore.edit { it[PrefKeys.DEFAULT_FORMAT] = format.firestoreValue }
     }
 
     suspend fun updateExportQuality(quality: Int) {
-        context.userPrefsDataStore.edit {
+        dataStore.edit {
             it[PrefKeys.EXPORT_QUALITY] = quality.coerceIn(MIN_EXPORT_QUALITY, MAX_EXPORT_QUALITY)
         }
     }
 
     suspend fun updateHapticsEnabled(enabled: Boolean) {
-        context.userPrefsDataStore.edit { it[PrefKeys.HAPTICS_ENABLED] = enabled }
+        dataStore.edit { it[PrefKeys.HAPTICS_ENABLED] = enabled }
     }
 
     suspend fun updateActivePresetId(presetId: String) {
         val sanitized = presetId.trim()
         if (sanitized.isNotEmpty()) {
-            context.userPrefsDataStore.edit { it[PrefKeys.ACTIVE_PRESET_ID] = sanitized }
+            dataStore.edit { it[PrefKeys.ACTIVE_PRESET_ID] = sanitized }
         }
     }
 
     suspend fun updateAutoScanFacesOnLoad(enabled: Boolean) {
-        context.userPrefsDataStore.edit { it[PrefKeys.AUTO_SCAN_FACES_ON_LOAD] = enabled }
+        dataStore.edit { it[PrefKeys.AUTO_SCAN_FACES_ON_LOAD] = enabled }
     }
 
     suspend fun recordScrubTelemetry(tagsStripped: Int, regionsApplied: Int, gpsBlocked: Boolean, timestampMs: Long) {
@@ -106,7 +116,7 @@ class UserPreferencesRepository(private val context: Context) {
         val gpsIncrement = if (gpsBlocked) 1L else 0L
         val safeTimestamp = timestampMs.coerceAtLeast(0L)
 
-        context.userPrefsDataStore.edit { prefs ->
+        dataStore.edit { prefs ->
             val currentPhotos = (prefs[PrefKeys.TOTAL_PHOTOS_SCRUBBED] ?: 0L).coerceAtLeast(0L)
             val currentTags = (prefs[PrefKeys.TOTAL_EXIF_TAGS_REMOVED] ?: 0L).coerceAtLeast(0L)
             val currentRegions = (prefs[PrefKeys.TOTAL_REDACTION_REGIONS] ?: 0L).coerceAtLeast(0L)
@@ -121,16 +131,24 @@ class UserPreferencesRepository(private val context: Context) {
         }
     }
 
-    suspend fun getCurrentTelemetry(): PrivacyTelemetry = mapTelemetry(context.userPrefsDataStore.data.first())
+    suspend fun getCurrentTelemetry(): PrivacyTelemetry = mapTelemetry(safeData.first())
 
     suspend fun restoreTelemetry(telemetry: PrivacyTelemetry) {
-        context.userPrefsDataStore.edit { prefs ->
+        dataStore.edit { prefs ->
             prefs[PrefKeys.TOTAL_PHOTOS_SCRUBBED] = telemetry.totalPhotosScrubbed.coerceAtLeast(0L)
             prefs[PrefKeys.TOTAL_EXIF_TAGS_REMOVED] = telemetry.totalExifTagsRemoved.coerceAtLeast(0L)
             prefs[PrefKeys.TOTAL_REDACTION_REGIONS] = telemetry.totalRedactionRegions.coerceAtLeast(0L)
             prefs[PrefKeys.TOTAL_GPS_LEAKS_BLOCKED] = telemetry.totalGpsLeaksBlocked.coerceAtLeast(0L)
             prefs[PrefKeys.LAST_SCRUB_AT_MS] = telemetry.lastScrubAtMs.coerceAtLeast(0L)
         }
+    }
+
+    companion object {
+        internal fun createIsolatedDataStore(produceFile: () -> File): DataStore<Preferences> =
+            PreferenceDataStoreFactory.create(
+                corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+                produceFile = produceFile,
+            )
     }
 }
 

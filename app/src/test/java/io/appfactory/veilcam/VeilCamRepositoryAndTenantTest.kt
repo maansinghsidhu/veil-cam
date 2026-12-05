@@ -1,13 +1,19 @@
 package io.appfactory.veilcam
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import app.cash.turbine.test
+import io.appfactory.veilcam.data.backup.VaultBackupSerializer
 import io.appfactory.veilcam.data.local.VeilCamDatabase
 import io.appfactory.veilcam.data.preferences.UserPreferencesRepository
 import io.appfactory.veilcam.data.repository.VeilCamRepository
+import io.appfactory.veilcam.domain.model.ExportFormat
 import io.appfactory.veilcam.domain.model.PrivacyTelemetry
+import io.appfactory.veilcam.domain.model.RedactionPreset
+import io.appfactory.veilcam.domain.model.RedactionStyle
 import io.appfactory.veilcam.domain.model.ScrubAuditRecord
 import io.appfactory.veilcam.platform.AccountState
 import io.appfactory.veilcam.platform.AppTier
@@ -15,7 +21,9 @@ import io.appfactory.veilcam.platform.EntitlementSource
 import io.appfactory.veilcam.platform.LocalPreviewEntitlementRepository
 import io.appfactory.veilcam.platform.PlatformFactory
 import io.appfactory.veilcam.platform.TenantConfig
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -24,6 +32,8 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import java.io.File
+import java.io.IOException
 
 @RunWith(RobolectricTestRunner::class)
 class VeilCamRepositoryAndTenantTest {
@@ -172,5 +182,86 @@ class VeilCamRepositoryAndTenantTest {
 
         authRepo.signOut()
         assertEquals(AccountState.SignedOut, authRepo.accountState.value)
+
+        val reSigned = authRepo.signIn(null).getOrThrow()
+        var deletedUid: String? = null
+        authRepo.deleteAccount { uid ->
+            deletedUid = uid
+            syncRepo.deleteUserCloudData(uid)
+        }.getOrThrow()
+        assertEquals(reSigned.uid, deletedUid)
+        assertEquals(AccountState.SignedOut, authRepo.accountState.value)
+    }
+
+    @Test
+    fun getCurrentTelemetryHandlesCorruptedDataStoreSafely() = runBlocking {
+        val corruptFile = File(context.cacheDir, "corrupt_prefs_${System.nanoTime()}.preferences_pb")
+        corruptFile.writeBytes(byteArrayOf(0xFF.toByte(), 0x00, 0x12, 0x34, 0x56, 0x78))
+        val isolatedRepo =
+            UserPreferencesRepository(
+                context = context,
+                dataStore = UserPreferencesRepository.createIsolatedDataStore { corruptFile },
+            )
+
+        val telemetry = isolatedRepo.getCurrentTelemetry()
+        assertEquals(0L, telemetry.totalPhotosScrubbed)
+        assertEquals(0L, telemetry.totalExifTagsRemoved)
+
+        val ioFailingDataStore =
+            object : DataStore<Preferences> {
+                override val data: Flow<Preferences> = flow { throw IOException("Disk read failure") }
+
+                override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences =
+                    throw IOException("Disk write failure")
+            }
+        val ioFailingRepo = UserPreferencesRepository(context = context, dataStore = ioFailingDataStore)
+        val fallbackTelemetry = ioFailingRepo.getCurrentTelemetry()
+        assertEquals(0L, fallbackTelemetry.totalPhotosScrubbed)
+        assertEquals(0L, fallbackTelemetry.totalExifTagsRemoved)
+    }
+
+    @Test
+    fun presetsOnlyImportPreservesHigherExistingTelemetryCounters() = runBlocking {
+        prefsRepository.recordScrubTelemetry(
+            tagsStripped = 14,
+            regionsApplied = 4,
+            gpsBlocked = true,
+            timestampMs = 1_700_000_999_000L,
+        )
+        val before = prefsRepository.getCurrentTelemetry()
+        assertTrue(before.totalPhotosScrubbed >= 1L)
+        assertTrue(before.totalExifTagsRemoved >= 14L)
+
+        val presetsOnlyJson =
+            VaultBackupSerializer().encode(
+                presets =
+                listOf(
+                    RedactionPreset(
+                        presetId = "preset_imported_only",
+                        name = "Imported Only",
+                        redactionStyle = RedactionStyle.PIXELATE,
+                        blurRadius = 70,
+                        stripExif = true,
+                        stripGps = true,
+                        stripCameraModel = true,
+                        autoDetectFaces = true,
+                        autoDetectText = false,
+                        autoDetectPlates = false,
+                        defaultExportFormat = ExportFormat.JPEG,
+                        exportQuality = 92,
+                        createdAtMs = 1_700_000_000_000L,
+                        updatedAtMs = 1_700_000_000_000L,
+                    ),
+                ),
+                history = emptyList(),
+                telemetry = PrivacyTelemetry(),
+            )
+        repository.importBackupJson(presetsOnlyJson).getOrThrow()
+
+        val after = prefsRepository.getCurrentTelemetry()
+        assertEquals(before.totalPhotosScrubbed, after.totalPhotosScrubbed)
+        assertEquals(before.totalExifTagsRemoved, after.totalExifTagsRemoved)
+        assertEquals(before.totalRedactionRegions, after.totalRedactionRegions)
+        assertEquals(before.totalGpsLeaksBlocked, after.totalGpsLeaksBlocked)
     }
 }

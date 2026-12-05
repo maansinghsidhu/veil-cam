@@ -264,4 +264,20 @@
     <string name="settings_status_signin_cancelled">ログインがキャンセルされました。</string>
     <string name="settings_status_signed_out">ログアウトしました。</string>
     <string name="settings_status_sync_deferred">オフラインのためクラウド同期を保留しました。</string>
+    <string name="settings_btn_privacy_policy">プライバシーポリシー</string>
+    <string name="settings_privacy_dialog_title">VeilCam プライバシーポリシー</string>
+    <string name="settings_privacy_dialog_summary" formatted="false">EXIF/GPS/XMP 消去、ぼかし・モザイク・黒塗り、顔/ナンバープレート/個人情報/QR 検出、MP4 エンコードはすべて端末内で 100% ローカル処理されます。写真や動画、マスクがアップロードされることはありません。\n\nFOSS 版には Google Play Services、Firebase、ネットワーク権限がありません。\n\nGoogle Play 版では任意で Google ログインし、プリセットと集計回数のみを /tenants/veil-cam/users/{uid}/ に同期できます。</string>
+    <string name="settings_btn_open_web_policy">Web ポリシーを開く</string>
+    <string name="settings_btn_delete_account">アカウントを削除</string>
+    <string name="settings_btn_delete_account_portal">アカウント削除ポータル</string>
+    <string name="settings_delete_dialog_title">クラウドアカウントと同期データを削除しますか？</string>
+    <string name="settings_delete_dialog_body">任意の Firebase Auth セッションと /tenants/veil-cam/users/ に同期されたプリセット・統計データを完全に削除します。端末内の写真、プリセット、履歴はそのまま残ります。</string>
+    <string name="settings_delete_dialog_confirm">完全に削除</string>
+    <string name="settings_status_account_deleted">クラウドアカウントと同期メタデータを削除しました。</string>
+    <string name="settings_status_reauth_required">再認証が必要です。一度ログアウトして再ログインしてからアカウントを削除してください。</string>
+    <string name="settings_status_delete_account_failed">アカウントを削除できませんでした。</string>
+    <string name="error_no_browser_handler">リンクを開くブラウザーが見つかりません。</string>
+    <string name="error_no_share_handler">共有できるアプリが見つかりません。</string>
+    <string name="error_no_picker_handler">この端末にはメディアピッカーがありません。</string>
+    <string name="error_no_camera_handler">この端末にはカメラアプリがありません。</string>
 </resources>

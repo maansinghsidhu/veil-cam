@@ -15,6 +15,7 @@ import io.appfactory.veilcam.platform.AccountAuthRepository
 import io.appfactory.veilcam.platform.AppTier
 import io.appfactory.veilcam.platform.CloudSyncRepository
 import io.appfactory.veilcam.platform.EntitlementRepository
+import io.appfactory.veilcam.platform.RecentLoginRequiredException
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -132,6 +133,49 @@ class SettingsViewModel(
                 it.copy(syncStatusMessage = context.getString(R.string.settings_status_signed_out))
             }
         }
+    }
+
+    fun deleteAccount() {
+        if (_uiState.value.isSyncing) return
+        viewModelScope.launch {
+            _uiState.update { it.copy(isSyncing = true, syncStatusMessage = null) }
+            accountAuthRepository
+                .deleteAccount { uid -> cloudSyncRepository.deleteUserCloudData(uid) }
+                .onSuccess {
+                    _uiState.update {
+                        it.copy(
+                            isSyncing = false,
+                            syncStatusMessage = context.getString(R.string.settings_status_account_deleted),
+                        )
+                    }
+                }.onFailure { err ->
+                    val msg =
+                        if (err is RecentLoginRequiredException) {
+                            context.getString(R.string.settings_status_reauth_required)
+                        } else {
+                            err.localizedMessage
+                                ?: context.getString(R.string.settings_status_delete_account_failed)
+                        }
+                    _uiState.update {
+                        it.copy(
+                            isSyncing = false,
+                            syncStatusMessage = msg,
+                        )
+                    }
+                }
+        }
+    }
+
+    fun reportSyncLinkError(message: String) {
+        _uiState.update { it.copy(syncStatusMessage = message) }
+    }
+
+    fun reportPrivacyLinkError(message: String) {
+        _uiState.update { it.copy(privacyStatusMessage = message) }
+    }
+
+    fun clearPrivacyLinkError() {
+        _uiState.update { it.copy(privacyStatusMessage = null) }
     }
 
     fun syncTenantMetadata() {

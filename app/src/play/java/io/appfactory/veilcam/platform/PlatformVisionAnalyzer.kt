@@ -115,6 +115,7 @@ class PlatformVisionAnalyzer(@Suppress("unused") private val context: Context) :
                     textRecognizer.process(InputImage.fromBitmap(bitmap, 0))
                         .addOnSuccessListener { if (cont.isActive) cont.resume(it) }
                         .addOnFailureListener { if (cont.isActive) cont.resume(null) }
+                        .addOnCanceledListener { if (cont.isActive) cont.resume(null) }
                 }
             }.getOrNull() ?: return emptyList()
 
@@ -191,6 +192,7 @@ class PlatformVisionAnalyzer(@Suppress("unused") private val context: Context) :
                                 if (cont.isActive) cont.resume(mapped)
                             }
                             .addOnFailureListener { if (cont.isActive) cont.resume(emptyList()) }
+                            .addOnCanceledListener { if (cont.isActive) cont.resume(emptyList()) }
                     }
                 }.getOrDefault(emptyList())
             if (mlHits.isNotEmpty()) return mlHits

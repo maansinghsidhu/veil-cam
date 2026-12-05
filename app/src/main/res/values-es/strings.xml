@@ -264,4 +264,20 @@
     <string name="settings_status_signin_cancelled">Inicio de sesión cancelado.</string>
     <string name="settings_status_signed_out">Sesión cerrada.</string>
     <string name="settings_status_sync_deferred">Sincronización en la nube diferida sin conexión.</string>
+    <string name="settings_btn_privacy_policy">Política de privacidad</string>
+    <string name="settings_privacy_dialog_title">Política de privacidad de VeilCam</string>
+    <string name="settings_privacy_dialog_summary" formatted="false">Todo el borrado EXIF/GPS/XMP, desenfoque, mosaico, detección de rostros/matrículas/PII/QR y codificación MP4 se ejecuta 100% localmente en tu dispositivo. Nunca se suben fotos, vídeos ni máscaras.\n\nLas compilaciones FOSS no tienen Google Play Services, Firebase ni permisos de red.\n\nLas compilaciones opcionales de Google Play permiten iniciar sesión con Google para sincronizar solo preajustes y contadores agregados bajo /tenants/veil-cam/users/{uid}/.</string>
+    <string name="settings_btn_open_web_policy">Política web</string>
+    <string name="settings_btn_delete_account">Eliminar cuenta</string>
+    <string name="settings_btn_delete_account_portal">Portal de eliminación</string>
+    <string name="settings_delete_dialog_title">¿Eliminar cuenta y datos sincronizados?</string>
+    <string name="settings_delete_dialog_body">Esto elimina de forma permanente tu sesión opcional de Firebase Auth y tus preajustes/telemetría sincronizados en /tenants/veil-cam/users/. Tus fotos, preajustes e historial locales permanecen intactos.</string>
+    <string name="settings_delete_dialog_confirm">Eliminar permanentemente</string>
+    <string name="settings_status_account_deleted">Cuenta en la nube y metadatos sincronizados eliminados.</string>
+    <string name="settings_status_reauth_required">Se requiere inicio de sesión reciente. Cierra sesión y vuelve a entrar antes de eliminar tu cuenta.</string>
+    <string name="settings_status_delete_account_failed">No se pudo eliminar la cuenta.</string>
+    <string name="error_no_browser_handler">No se encontró un navegador para abrir el enlace.</string>
+    <string name="error_no_share_handler">No hay ninguna aplicación disponible para compartir.</string>
+    <string name="error_no_picker_handler">No hay selector de archivos disponible en este dispositivo.</string>
+    <string name="error_no_camera_handler">No hay aplicación de cámara disponible en este dispositivo.</string>
 </resources>

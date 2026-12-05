@@ -22,6 +22,7 @@ import io.appfactory.veilcam.platform.VisionScanRequest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -43,6 +44,9 @@ class PipelineViewModel(private val context: Context, private val container: App
 
     private var batchJob: Job? = null
     private var videoJob: Job? = null
+    private var loadVideoJob: Job? = null
+    private var scrubJob: Job? = null
+    private var scanVideoJob: Job? = null
     private var previewRenderJob: Job? = null
 
     fun setMode(mode: PipelineMode) {
@@ -85,6 +89,8 @@ class PipelineViewModel(private val context: Context, private val container: App
         _uiState.update { it.copy(batchPolicy = policy) }
     }
 
+    // Catch non-cancellation Throwables so batch loading state never gets stuck
+    @Suppress("TooGenericExceptionCaught")
     fun runBatchScrub() {
         if (tier.value != AppTier.PRO) {
             _uiState.update { it.copy(proPromptFeature = context.getString(R.string.pro_feature_batch)) }
@@ -136,19 +142,21 @@ class PipelineViewModel(private val context: Context, private val container: App
                     _uiState.update { it.copy(isBatchRunning = false, batchSummary = summary) }
                 } catch (ce: CancellationException) {
                     throw ce
-                } catch (e: IllegalStateException) {
-                    _uiState.update {
-                        it.copy(
-                            isBatchRunning = false,
-                            batchError = e.localizedMessage ?: context.getString(R.string.pipeline_error_batch_failed),
-                        )
-                    }
                 } catch (e: SecurityException) {
                     _uiState.update {
                         it.copy(
                             isBatchRunning = false,
+                            batchProgress = null,
                             batchError =
                             e.localizedMessage ?: context.getString(R.string.pipeline_error_permission_denied),
+                        )
+                    }
+                } catch (t: Throwable) {
+                    _uiState.update {
+                        it.copy(
+                            isBatchRunning = false,
+                            batchProgress = null,
+                            batchError = t.localizedMessage ?: context.getString(R.string.pipeline_error_batch_failed),
                         )
                     }
                 }
@@ -160,75 +168,125 @@ class PipelineViewModel(private val context: Context, private val container: App
         _uiState.update { it.copy(isBatchRunning = false, batchProgress = null) }
     }
 
+    fun reportBatchError(message: String) {
+        _uiState.update { it.copy(batchError = message) }
+    }
+
+    fun reportVideoError(message: String) {
+        _uiState.update { it.copy(videoError = message) }
+    }
+
+    // Catch non-cancellation Throwables so video scanning state never gets stuck
+    @Suppress("TooGenericExceptionCaught")
     fun loadVideo(uri: Uri, displayName: String = "clip.mp4") {
-        viewModelScope.launch {
-            _uiState.update {
-                it.copy(
-                    mode = PipelineMode.MP4_VIDEO,
-                    isVideoScanning = true,
-                    videoError = null,
-                    videoResult = null,
-                    videoMasks = emptyList(),
-                )
-            }
-            videoPipeline.inspectVideo(uri, displayName).onSuccess { summary ->
-                val firstFrame = videoPipeline.extractPreviewFrame(uri, 0L).getOrNull()
+        loadVideoJob?.cancel()
+        scrubJob?.cancel()
+        scanVideoJob?.cancel()
+        previewRenderJob?.cancel()
+        loadVideoJob =
+            viewModelScope.launch {
                 _uiState.update {
                     it.copy(
-                        videoSummary = summary,
-                        previewPositionMs = 0L,
-                        previewFrameOriginal = firstFrame,
-                        previewFrameRedacted = null,
-                        isVideoScanning = false,
+                        mode = PipelineMode.MP4_VIDEO,
+                        isVideoScanning = true,
+                        videoError = null,
+                        videoResult = null,
+                        videoMasks = emptyList(),
                     )
                 }
-                scheduleVideoPreviewRender()
-            }.onFailure { err ->
-                _uiState.update {
-                    it.copy(
-                        isVideoScanning = false,
-                        videoError = err.localizedMessage ?: context.getString(R.string.pipeline_error_video_inspect),
-                    )
+                try {
+                    videoPipeline.inspectVideo(uri, displayName).onSuccess { summary ->
+                        val firstFrame = videoPipeline.extractPreviewFrame(uri, 0L).getOrNull()
+                        _uiState.update {
+                            it.copy(
+                                videoSummary = summary,
+                                previewPositionMs = 0L,
+                                previewFrameOriginal = firstFrame,
+                                previewFrameRedacted = null,
+                                isVideoScanning = false,
+                            )
+                        }
+                        scheduleVideoPreviewRender()
+                    }.onFailure { err ->
+                        _uiState.update {
+                            it.copy(
+                                isVideoScanning = false,
+                                videoError =
+                                err.localizedMessage ?: context.getString(R.string.pipeline_error_video_inspect),
+                            )
+                        }
+                    }
+                } catch (ce: CancellationException) {
+                    throw ce
+                } catch (t: Throwable) {
+                    _uiState.update {
+                        it.copy(
+                            isVideoScanning = false,
+                            videoError = t.localizedMessage ?: context.getString(R.string.pipeline_error_video_inspect),
+                        )
+                    }
                 }
             }
-        }
     }
 
     fun scrubVideoPosition(positionMs: Long) {
         val summary = _uiState.value.videoSummary ?: return
-        _uiState.update { it.copy(previewPositionMs = positionMs.coerceIn(0L, summary.durationMs)) }
-        viewModelScope.launch {
-            videoPipeline.extractPreviewFrame(summary.sourceUri, positionMs).onSuccess { frame ->
-                _uiState.update { it.copy(previewFrameOriginal = frame) }
-                scheduleVideoPreviewRender()
+        val clamped = positionMs.coerceIn(0L, summary.durationMs)
+        _uiState.update { it.copy(previewPositionMs = clamped) }
+        scrubJob?.cancel()
+        scrubJob =
+            viewModelScope.launch {
+                delay(SCRUB_DEBOUNCE_MS)
+                runCatching { videoPipeline.extractPreviewFrame(summary.sourceUri, clamped) }
+                    .onFailure { if (it is CancellationException) throw it }
+                    .getOrNull()
+                    ?.onSuccess { frame ->
+                        _uiState.update { it.copy(previewFrameOriginal = frame) }
+                        scheduleVideoPreviewRender()
+                    }
             }
-        }
     }
 
+    // Catch non-cancellation Throwables so frame scanning state never gets stuck
+    @Suppress("TooGenericExceptionCaught")
     fun scanCurrentVideoFrame() {
         val frame = _uiState.value.previewFrameOriginal ?: return
-        val state = _uiState.value
-        viewModelScope.launch {
-            _uiState.update { it.copy(isVideoScanning = true) }
-            val result =
-                visionAnalyzer.scan(
-                    frame,
-                    VisionScanRequest(
-                        detectFaces = true,
-                        detectPlates = true,
-                        detectPiiAndQr = false,
-                        defaultStyle = state.videoStyle,
-                        defaultIntensity = state.videoIntensity,
-                    ),
-                )
-            _uiState.update {
-                it.copy(
-                    videoMasks = it.videoMasks + result.masks,
-                    isVideoScanning = false,
-                )
+        scanVideoJob?.cancel()
+        scanVideoJob =
+            viewModelScope.launch {
+                _uiState.update { it.copy(isVideoScanning = true, videoError = null) }
+                try {
+                    val state = _uiState.value
+                    val result =
+                        visionAnalyzer.scan(
+                            frame,
+                            VisionScanRequest(
+                                detectFaces = true,
+                                detectPlates = true,
+                                detectPiiAndQr = false,
+                                defaultStyle = state.videoStyle,
+                                defaultIntensity = state.videoIntensity,
+                            ),
+                        )
+                    _uiState.update {
+                        it.copy(
+                            videoMasks = it.videoMasks + result.masks,
+                            isVideoScanning = false,
+                        )
+                    }
+                    scheduleVideoPreviewRender()
+                } catch (ce: CancellationException) {
+                    throw ce
+                } catch (t: Throwable) {
+                    _uiState.update {
+                        it.copy(
+                            isVideoScanning = false,
+                            videoError =
+                            t.localizedMessage ?: context.getString(R.string.studio_status_detection_unavailable),
+                        )
+                    }
+                }
             }
-            scheduleVideoPreviewRender()
-        }
     }
 
     fun addVideoMaskRect(rect: NormalizedRect) {
@@ -334,17 +392,26 @@ class PipelineViewModel(private val context: Context, private val container: App
     }
 
     private fun scheduleVideoPreviewRender() {
-        val state = _uiState.value
-        val frame = state.previewFrameOriginal ?: return
+        val frame = _uiState.value.previewFrameOriginal ?: return
         previewRenderJob?.cancel()
         previewRenderJob =
             viewModelScope.launch {
-                val rendered = bitmapEngine.renderRedactedBitmap(frame, state.videoMasks)
-                _uiState.update { it.copy(previewFrameRedacted = rendered) }
+                val latestMasks = _uiState.value.videoMasks
+                val rendered =
+                    runCatching { bitmapEngine.renderRedactedBitmap(frame, latestMasks) }
+                        .onFailure { if (it is CancellationException) throw it }
+                        .getOrNull()
+                if (rendered != null) {
+                    _uiState.update { it.copy(previewFrameRedacted = rendered) }
+                }
             }
     }
 
     fun dispose() {
         viewModelScope.cancel()
+    }
+
+    private companion object {
+        const val SCRUB_DEBOUNCE_MS = 60L
     }
 }

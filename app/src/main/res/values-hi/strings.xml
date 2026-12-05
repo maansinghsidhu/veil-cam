@@ -264,4 +264,20 @@
     <string name="settings_status_signin_cancelled">साइन-इन रद्द।</string>
     <string name="settings_status_signed_out">साइन आउट किया गया।</string>
     <string name="settings_status_sync_deferred">ऑफ़लाइन होने से क्लाउड सिंक स्थगित।</string>
+    <string name="settings_btn_privacy_policy">गोपनीयता नीति</string>
+    <string name="settings_privacy_dialog_title">VeilCam गोपनीयता नीति</string>
+    <string name="settings_privacy_dialog_summary" formatted="false">सभी EXIF/GPS/XMP सफ़ाई, ब्लर/मोज़ेक/ब्लैकआउट, चेहरा/नंबर प्लेट/PII/QR पहचान और MP4 एनकोडिंग आपके डिवाइस पर 100% स्थानीय रूप से चलती हैं। कोई भी फ़ोटो, वीडियो या मास्क कभी अपलोड नहीं होता।\n\nFOSS बिल्ड में Google Play Services, Firebase या नेटवर्क अनुमतियाँ नहीं हैं।\n\nवैकल्पिक Google Play बिल्ड में आप केवल अपने कस्टम प्रीसेट और कुल आँकड़े /tenants/veil-cam/users/{uid}/ पर सिंक करने के लिए Google से साइन इन कर सकते हैं।</string>
+    <string name="settings_btn_open_web_policy">वेब गोपनीयता नीति</string>
+    <string name="settings_btn_delete_account">खाता हटाएँ</string>
+    <string name="settings_btn_delete_account_portal">खाता हटाने का पोर्टल</string>
+    <string name="settings_delete_dialog_title">क्लाउड खाता और सिंक डेटा हटाएँ?</string>
+    <string name="settings_delete_dialog_body">यह आपके वैकल्पिक Firebase Auth सत्र और /tenants/veil-cam/users/ के अंतर्गत सिंक किए गए प्रीसेट व आँकड़े स्थायी रूप से हटा देता है। आपकी स्थानीय फ़ोटो, प्रीसेट और इतिहास सुरक्षित रहते हैं।</string>
+    <string name="settings_delete_dialog_confirm">स्थायी रूप से हटाएँ</string>
+    <string name="settings_status_account_deleted">क्लाउड खाता और सिंक मेटाडेटा हटाया गया।</string>
+    <string name="settings_status_reauth_required">हाल ही का साइन-इन आवश्यक है। खाता हटाने से पहले कृपया साइन आउट करके पुनः साइन इन करें।</string>
+    <string name="settings_status_delete_account_failed">खाता हटाया नहीं जा सका।</string>
+    <string name="error_no_browser_handler">लिंक खोलने के लिए कोई ब्राउज़र ऐप नहीं मिला।</string>
+    <string name="error_no_share_handler">इस आइटम को साझा करने के लिए कोई ऐप उपलब्ध नहीं है।</string>
+    <string name="error_no_picker_handler">इस डिवाइस पर कोई मीडिया पिकर उपलब्ध नहीं है।</string>
+    <string name="error_no_camera_handler">इस डिवाइस पर कोई कैमरा ऐप उपलब्ध नहीं है।</string>
 </resources>

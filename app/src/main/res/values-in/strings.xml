@@ -264,4 +264,20 @@
     <string name="settings_status_signin_cancelled">Masuk dibatalkan.</string>
     <string name="settings_status_signed_out">Keluar.</string>
     <string name="settings_status_sync_deferred">Sinkronisasi cloud ditunda saat offline.</string>
+    <string name="settings_btn_privacy_policy">Kebijakan Privasi</string>
+    <string name="settings_privacy_dialog_title">Kebijakan Privasi VeilCam</string>
+    <string name="settings_privacy_dialog_summary" formatted="false">Semua penghapusan EXIF/GPS/XMP, buram/mosaik/hitam, deteksi wajah/pelat/PII/QR, dan enkode MP4 berjalan 100% secara lokal di perangkat Anda. Tidak ada foto, video, atau masker yang pernah diunggah.\n\nBuild FOSS tidak memiliki Google Play Services, Firebase, maupun izin jaringan.\n\nBuild Google Play opsional memungkinkan Anda masuk dengan Google hanya untuk menyinkronkan preset khusus dan jumlah agregat di /tenants/veil-cam/users/{uid}/.</string>
+    <string name="settings_btn_open_web_policy">Kebijakan Privasi Web</string>
+    <string name="settings_btn_delete_account">Hapus Akun</string>
+    <string name="settings_btn_delete_account_portal">Portal Hapus Akun</string>
+    <string name="settings_delete_dialog_title">Hapus Akun &amp; Data Sinkronisasi?</string>
+    <string name="settings_delete_dialog_body">Ini menghapus secara permanen sesi Firebase Auth opsional serta preset dan telemetri tersinkronisasi di /tenants/veil-cam/users/. Foto, preset, dan riwayat lokal di perangkat tetap aman.</string>
+    <string name="settings_delete_dialog_confirm">Hapus Permanen</string>
+    <string name="settings_status_account_deleted">Akun cloud dan metadata tersinkronisasi telah dihapus.</string>
+    <string name="settings_status_reauth_required">Diperlukan login terbaru. Silakan keluar lalu masuk kembali sebelum menghapus akun.</string>
+    <string name="settings_status_delete_account_failed">Tidak dapat menghapus akun.</string>
+    <string name="error_no_browser_handler">Tidak ada aplikasi browser untuk membuka tautan.</string>
+    <string name="error_no_share_handler">Tidak ada aplikasi yang tersedia untuk membagikan item ini.</string>
+    <string name="error_no_picker_handler">Tidak ada pemilih media yang tersedia di perangkat ini.</string>
+    <string name="error_no_camera_handler">Tidak ada aplikasi kamera yang tersedia di perangkat ini.</string>
 </resources>

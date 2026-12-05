@@ -15,6 +15,9 @@ sealed interface AccountState {
     ) : AccountState
 }
 
+class RecentLoginRequiredException(cause: Throwable? = null) :
+    IllegalStateException("Recent sign-in required before deleting account.", cause)
+
 /**
  * Optional Google OAuth + Firebase Auth abstraction.
  * Never blocks offline-first launch; `foss` uses local-only profile storage and
@@ -27,4 +30,6 @@ interface AccountAuthRepository {
     suspend fun signIn(activity: Activity? = null): Result<AccountState.SignedIn>
 
     suspend fun signOut()
+
+    suspend fun deleteAccount(beforeAuthDelete: suspend (uid: String) -> Result<Unit>): Result<Unit>
 }

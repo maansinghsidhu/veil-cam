@@ -13,6 +13,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ApplicationProvider
+import io.appfactory.veilcam.platform.DistributionInfo
 import io.appfactory.veilcam.ui.AppRoot
 import org.junit.After
 import org.junit.Before
@@ -164,5 +165,52 @@ class AppRootUiTest {
                 .isNotEmpty()
         }
         composeRule.onNodeWithText("Before -> After Metadata Diff").assertIsDisplayed()
+    }
+
+    @Test
+    fun settingsShowsPrivacyPolicyDialogAndAccountDeletionControls() {
+        composeRule.setContent {
+            AppRoot(containerOverride = container)
+        }
+
+        composeRule.onNodeWithText("Settings").performClick()
+        composeRule.onNodeWithText("Privacy Policy").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Web Privacy Policy").performScrollTo().assertIsDisplayed()
+
+        composeRule.onNodeWithText("Privacy Policy").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule
+                .onAllNodesWithText("VeilCam Privacy Policy")
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+        composeRule.onNodeWithText("VeilCam Privacy Policy").assertIsDisplayed()
+        composeRule.onNodeWithText("Cancel").performClick()
+
+        if (!DistributionInfo.IS_FOSS) {
+            composeRule.onNodeWithText("Delete Account Portal").performScrollTo().assertIsDisplayed()
+            composeRule.onNodeWithText("Sign in with Google (Optional)").performScrollTo().performClick()
+            composeRule.waitUntil(timeoutMillis = 5_000) {
+                composeRule
+                    .onAllNodesWithText("Delete Account")
+                    .fetchSemanticsNodes()
+                    .isNotEmpty()
+            }
+            composeRule.onNodeWithText("Delete Account").performScrollTo().performClick()
+            composeRule.waitUntil(timeoutMillis = 5_000) {
+                composeRule
+                    .onAllNodesWithText("Delete Cloud Account & Sync Data?")
+                    .fetchSemanticsNodes()
+                    .isNotEmpty()
+            }
+            composeRule.onNodeWithText("Delete Permanently").performClick()
+            composeRule.waitUntil(timeoutMillis = 5_000) {
+                composeRule
+                    .onAllNodesWithText("Cloud account and synced metadata deleted.")
+                    .fetchSemanticsNodes()
+                    .isNotEmpty()
+            }
+            composeRule.onNodeWithText("Cloud account and synced metadata deleted.").assertIsDisplayed()
+        }
     }
 }

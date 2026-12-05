@@ -70,6 +70,8 @@ private data class MuxerSession(
 
 private data class EncodeFramePlan(val encW: Int, val encH: Int, val totalFrames: Int, val frameIntervalUs: Long)
 
+private data class EncodeRunStats(val framesEncoded: Int, val masksApplied: Int)
+
 /**
  * Local MP4 frame-by-frame redaction pipeline.
  * Extracts frames via MediaMetadataRetriever, applies static & optional per-frame AI masks,
@@ -101,6 +103,8 @@ class VideoRedactionPipeline(private val context: Context, private val visionAna
                 } finally {
                     runCatching { retriever.release() }
                 }
+            }.onFailure { err ->
+                if (err is CancellationException) throw err
             }
         }
 
@@ -119,15 +123,21 @@ class VideoRedactionPipeline(private val context: Context, private val visionAna
             } finally {
                 runCatching { retriever.release() }
             }
+        }.onFailure { err ->
+            if (err is CancellationException) throw err
         }
     }
 
+    // MediaCodec/MediaExtractor/MediaMuxer throw varied RuntimeExceptions on malformed streams
+    @Suppress("TooGenericExceptionCaught")
     suspend fun exportRedactedMp4(
         request: VideoRedactionRequest,
         onProgress: (VideoExportProgress) -> Unit,
     ): Result<VideoRedactionResult> = withContext(Dispatchers.IO) {
         val retriever = MediaMetadataRetriever()
         var session: MuxerSession? = null
+        var outFile: File? = null
+        var succeeded = false
         try {
             retriever.setDataSource(context, request.sourceUri)
             val durationMs = extractPositiveLong(retriever, MediaMetadataRetriever.METADATA_KEY_DURATION, 2000L)
@@ -139,45 +149,48 @@ class VideoRedactionPipeline(private val context: Context, private val visionAna
             val plan = EncodeFramePlan(encW, encH, totalFrames, (durationMs * 1000L) / totalFrames)
 
             val outDir = File(context.cacheDir, "video_exports").apply { mkdirs() }
-            val outFile = File(outDir, "veilcam_video_${System.currentTimeMillis()}.mp4")
+            val createdFile = File(outDir, "veilcam_video_${System.currentTimeMillis()}.mp4")
+            outFile = createdFile
             session =
                 VideoCodecSupport.createMuxerSession(
                     context = context,
                     sourceUri = request.sourceUri,
-                    outFile = outFile,
+                    outFile = createdFile,
                     plan = plan,
                     targetFps = request.targetFps,
                 )
 
-            val masksApplied = encodeFrames(retriever, session, request, plan, onProgress)
+            val stats = encodeFrames(retriever, session, request, plan, onProgress)
+            check(stats.framesEncoded > 0) { "No video frames could be decoded from source." }
             VideoCodecSupport.finalizeVideoStream(context, session, request.sourceUri, plan)
+            check(session.muxerStarted) { "Video encoder failed to initialize output container." }
             onProgress(VideoExportProgress(totalFrames, totalFrames))
 
-            val shareUri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
+            val shareUri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", createdFile)
+            succeeded = true
             Result.success(
                 VideoRedactionResult(
                     shareUri = shareUri,
-                    outputFile = outFile,
-                    framesProcessed = totalFrames,
+                    outputFile = createdFile,
+                    framesProcessed = stats.framesEncoded,
                     metadataStripped = true,
-                    masksAppliedCount = masksApplied,
+                    masksAppliedCount = stats.masksApplied,
                 ),
             )
         } catch (ce: CancellationException) {
             throw ce
+        } catch (oom: OutOfMemoryError) {
+            Result.failure(IllegalStateException("Insufficient memory to encode video.", oom))
         } catch (e: IOException) {
             Result.failure(e)
-        } catch (e: MediaCodec.CodecException) {
-            Result.failure(e)
-        } catch (e: SecurityException) {
-            Result.failure(e)
-        } catch (e: IllegalStateException) {
-            Result.failure(e)
-        } catch (e: IllegalArgumentException) {
+        } catch (e: RuntimeException) {
             Result.failure(e)
         } finally {
             runCatching { retriever.release() }
             session?.let(VideoCodecSupport::closeMuxerSession)
+            if (!succeeded) {
+                runCatching { outFile?.delete() }
+            }
         }
     }
 
@@ -187,11 +200,12 @@ class VideoRedactionPipeline(private val context: Context, private val visionAna
         request: VideoRedactionRequest,
         plan: EncodeFramePlan,
         onProgress: (VideoExportProgress) -> Unit,
-    ): Int {
+    ): EncodeRunStats {
         val bufferInfo = MediaCodec.BufferInfo()
         val staticMasks = request.masks.filter { it.isEnabled }
         val argb = IntArray(plan.encW * plan.encH)
         var totalMasks = 0
+        var framesEncoded = 0
 
         for (frameIdx in 0 until plan.totalFrames) {
             currentCoroutineContext().ensureActive()
@@ -207,8 +221,9 @@ class VideoRedactionPipeline(private val context: Context, private val visionAna
             VideoCodecSupport.applyMasksToPixels(argb, plan.encW, plan.encH, allMasks)
             VideoCodecSupport.queueFrameToEncoder(session.encoder, argb, plan.encW, plan.encH, ptsUs)
             VideoCodecSupport.drainEncoder(session, bufferInfo, endOfStream = false)
+            framesEncoded++
         }
-        return totalMasks
+        return EncodeRunStats(framesEncoded = framesEncoded, masksApplied = totalMasks)
     }
 
     private suspend fun detectDynamicMasks(frame: Bitmap, request: VideoRedactionRequest): List<RedactionMask> {
@@ -474,7 +489,10 @@ private object VideoCodecSupport {
     }
 
     private fun writeArgbToYuv420Image(argb: IntArray, w: Int, h: Int, image: Image) {
+        if (w <= 0 || h <= 0) return
+        require(argb.size >= w * h) { "Pixel buffer too small for ${w}x$h." }
         val planes = image.planes
+        check(planes.size >= 3) { "Expected YUV420 image with at least 3 planes, found ${planes.size}." }
         val yBuf = planes[0].buffer
         val uBuf = planes[1].buffer
         val vBuf = planes[2].buffer
@@ -483,6 +501,21 @@ private object VideoCodecSupport {
         val uPixStride = planes[1].pixelStride
         val vStride = planes[2].rowStride
         val vPixStride = planes[2].pixelStride
+        val maxYOffset = (h - 1) * yStride + (w - 1)
+        val maxUvY = (h - 1) shr 1
+        val maxUvX = (w - 1) shr 1
+        val maxUOffset = maxUvY * uStride + maxUvX * uPixStride
+        val maxVOffset = maxUvY * vStride + maxUvX * vPixStride
+        check(
+            yStride >= w &&
+                uPixStride >= 1 &&
+                vPixStride >= 1 &&
+                maxYOffset < yBuf.capacity() &&
+                maxUOffset < uBuf.capacity() &&
+                maxVOffset < vBuf.capacity(),
+        ) {
+            "Encoder YUV420 plane strides or buffer capacities are out of bounds."
+        }
 
         for (y in 0 until h) {
             val yLineOffset = y * yStride

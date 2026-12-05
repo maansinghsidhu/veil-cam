@@ -264,4 +264,20 @@
     <string name="settings_status_signin_cancelled">تم إلغاء تسجيل الدخول.</string>
     <string name="settings_status_signed_out">تم تسجيل الخروج.</string>
     <string name="settings_status_sync_deferred">تم تأجيل المزامنة السحابية لعدم وجود اتصال.</string>
+    <string name="settings_btn_privacy_policy">سياسة الخصوصية</string>
+    <string name="settings_privacy_dialog_title">سياسة خصوصية VeilCam</string>
+    <string name="settings_privacy_dialog_summary" formatted="false">تعمل جميع عمليات مسح EXIF/GPS/XMP والتمويه والفسيفساء والتعتيم وكشف الوجوه واللوحات والبيانات الشخصية ورموز QR وترميز MP4 محليًا بنسبة 100% على جهازك. لا يتم رفع أي صور أو مقاطع فيديو أو أقنعة أبدًا.\n\nإصدارات FOSS خالية تمامًا من خدمات Google Play وFirebase وأذونات الشبكة.\n\nتتيح إصدارات Google Play الاختيارية تسجيل الدخول عبر Google لمزامنة الإعدادات المسبقة والإحصاءات المجمعة فقط ضمن /tenants/veil-cam/users/{uid}/.</string>
+    <string name="settings_btn_open_web_policy">سياسة الويب</string>
+    <string name="settings_btn_delete_account">حذف الحساب</string>
+    <string name="settings_btn_delete_account_portal">بوابة حذف الحساب</string>
+    <string name="settings_delete_dialog_title">حذف الحساب السحابي والبيانات المتزامنة؟</string>
+    <string name="settings_delete_dialog_body">سيؤدي هذا إلى حذف جلسة Firebase Auth الاختيارية والإعدادات المسبقة والإحصاءات المتزامنة ضمن /tenants/veil-cam/users/ نهائيًا. تبقى صورك وإعداداتك وسجلك المحلي دون مساس.</string>
+    <string name="settings_delete_dialog_confirm">حذف نهائي</string>
+    <string name="settings_status_account_deleted">تم حذف الحساب السحابي والبيانات الوصفية المتزامنة.</string>
+    <string name="settings_status_reauth_required">يلزم تسجيل دخول حديث. يُرجى تسجيل الخروج ثم تسجيل الدخول مجددًا قبل حذف حسابك.</string>
+    <string name="settings_status_delete_account_failed">تعذر حذف الحساب.</string>
+    <string name="error_no_browser_handler">لم يتم العثور على متصفح لفتح الرابط.</string>
+    <string name="error_no_share_handler">لا يتوفر تطبيق لمشاركة هذا العنصر.</string>
+    <string name="error_no_picker_handler">لا يتوفر منتقي وسائط على هذا الجهاز.</string>
+    <string name="error_no_camera_handler">لا يتوفر تطبيق كاميرا على هذا الجهاز.</string>
 </resources>

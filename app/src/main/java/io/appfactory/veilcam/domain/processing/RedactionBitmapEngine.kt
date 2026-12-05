@@ -16,6 +16,7 @@ import io.appfactory.veilcam.domain.model.ExifPolicyPreset
 import io.appfactory.veilcam.domain.model.ExportFormat
 import io.appfactory.veilcam.domain.model.MetadataDiffReport
 import io.appfactory.veilcam.domain.model.RedactionMask
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -69,34 +70,39 @@ class RedactionBitmapEngine(private val context: Context) {
     ): Result<LoadedPhotoSession> = withContext(Dispatchers.IO) {
         runCatching {
             val resolver = context.contentResolver
-            val orientation = readExifOrientation(resolver, uri)
-            val diffReport =
-                resolver.openInputStream(uri)?.use { stream ->
-                    ExifScrubberEngine.inspectFromStream(stream, policy)
-                } ?: MetadataDiffReport(emptyList(), 0, false, 0, false, false, policy)
+            val tmpFile = copyUriToTempFile(resolver, uri)
+            try {
+                val orientation = readExifOrientation(tmpFile)
+                val diffReport =
+                    tmpFile.inputStream().use { stream ->
+                        ExifScrubberEngine.inspectFromStream(stream, policy)
+                    }
+                val bounds = readBounds(tmpFile)
+                val sampleSize = computeInSampleSize(bounds.first, bounds.second, maxDimension)
+                val options =
+                    BitmapFactory.Options().apply {
+                        inSampleSize = sampleSize
+                        inPreferredConfig = Bitmap.Config.ARGB_8888
+                    }
+                val decoded =
+                    BitmapFactory.decodeFile(tmpFile.absolutePath, options)
+                        ?: error("Unable to decode image stream.")
+                val upright = applyOrientation(decoded, orientation)
+                if (upright !== decoded) decoded.recycle()
 
-            val bounds = readBounds(resolver, uri)
-            val sampleSize = computeInSampleSize(bounds.first, bounds.second, maxDimension)
-            val options =
-                BitmapFactory.Options().apply {
-                    inSampleSize = sampleSize
-                    inPreferredConfig = Bitmap.Config.ARGB_8888
-                }
-            val decoded =
-                resolver.openInputStream(uri)?.use { stream ->
-                    BitmapFactory.decodeStream(stream, null, options)
-                } ?: error("Unable to decode image stream.")
-            val upright = applyOrientation(decoded, orientation)
-            if (upright !== decoded) decoded.recycle()
-
-            LoadedPhotoSession(
-                sourceUri = uri,
-                displayName = displayName,
-                bitmap = upright,
-                originalWidth = upright.width,
-                originalHeight = upright.height,
-                diffReport = diffReport,
-            )
+                LoadedPhotoSession(
+                    sourceUri = uri,
+                    displayName = displayName,
+                    bitmap = upright,
+                    originalWidth = upright.width,
+                    originalHeight = upright.height,
+                    diffReport = diffReport,
+                )
+            } finally {
+                tmpFile.delete()
+            }
+        }.onFailure { err ->
+            if (err is CancellationException) throw err
         }
     }
 
@@ -185,6 +191,8 @@ class RedactionBitmapEngine(private val context: Context) {
                 postScrubReport = postReport,
                 masksApplied = request.masks.count { it.isEnabled },
             )
+        }.onFailure { err ->
+            if (err is CancellationException) throw err
         }
     }
 
@@ -197,39 +205,51 @@ class RedactionBitmapEngine(private val context: Context) {
     }
 
     private fun decodeFullResolutionOrNull(uri: Uri): Bitmap? = runCatching {
-        val resolver = context.contentResolver
-        val orientation = readExifOrientation(resolver, uri)
-        val bounds = readBounds(resolver, uri)
-        val sample = computeInSampleSize(bounds.first, bounds.second, MAX_EXPORT_DIMENSION)
-        val opts =
-            BitmapFactory.Options().apply {
-                inSampleSize = sample
-                inPreferredConfig = Bitmap.Config.ARGB_8888
-            }
-        val decoded =
-            resolver.openInputStream(uri)?.use { stream ->
-                BitmapFactory.decodeStream(stream, null, opts)
-            } ?: return null
-        val upright = applyOrientation(decoded, orientation)
-        if (upright !== decoded) decoded.recycle()
-        upright
+        val tmpFile = copyUriToTempFile(context.contentResolver, uri)
+        try {
+            val orientation = readExifOrientation(tmpFile)
+            val bounds = readBounds(tmpFile)
+            val sample = computeInSampleSize(bounds.first, bounds.second, MAX_EXPORT_DIMENSION)
+            val opts =
+                BitmapFactory.Options().apply {
+                    inSampleSize = sample
+                    inPreferredConfig = Bitmap.Config.ARGB_8888
+                }
+            val decoded = BitmapFactory.decodeFile(tmpFile.absolutePath, opts) ?: return null
+            val upright = applyOrientation(decoded, orientation)
+            if (upright !== decoded) decoded.recycle()
+            upright
+        } finally {
+            tmpFile.delete()
+        }
     }.getOrNull()
 
-    private fun readBounds(resolver: ContentResolver, uri: Uri): Pair<Int, Int> {
-        val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        resolver.openInputStream(uri)?.use { stream ->
-            BitmapFactory.decodeStream(stream, null, opts)
+    private fun copyUriToTempFile(resolver: ContentResolver, uri: Uri): File {
+        val dir = File(context.cacheDir, "decode_tmp").apply { mkdirs() }
+        val tmp = File.createTempFile("src_", ".img", dir)
+        var copied = false
+        try {
+            resolver.openInputStream(uri)?.use { input ->
+                FileOutputStream(tmp).use { output -> input.copyTo(output) }
+            } ?: error("Unable to open image stream.")
+            copied = true
+            return tmp
+        } finally {
+            if (!copied) tmp.delete()
         }
+    }
+
+    private fun readBounds(file: File): Pair<Int, Int> {
+        val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(file.absolutePath, opts)
         return max(1, opts.outWidth) to max(1, opts.outHeight)
     }
 
-    private fun readExifOrientation(resolver: ContentResolver, uri: Uri): Int = runCatching {
-        resolver.openInputStream(uri)?.use { stream ->
-            ExifInterface(stream).getAttributeInt(
-                ExifInterface.TAG_ORIENTATION,
-                ExifInterface.ORIENTATION_NORMAL,
-            )
-        } ?: ExifInterface.ORIENTATION_NORMAL
+    private fun readExifOrientation(file: File): Int = runCatching {
+        ExifInterface(file).getAttributeInt(
+            ExifInterface.TAG_ORIENTATION,
+            ExifInterface.ORIENTATION_NORMAL,
+        )
     }.getOrDefault(ExifInterface.ORIENTATION_NORMAL)
 
     private fun applyOrientation(bitmap: Bitmap, orientation: Int): Bitmap {
@@ -242,7 +262,12 @@ class RedactionBitmapEngine(private val context: Context) {
             ExifInterface.ORIENTATION_FLIP_VERTICAL -> matrix.preScale(1f, -1f)
             else -> return bitmap
         }
-        return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
+        return try {
+            Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
+        } catch (oom: OutOfMemoryError) {
+            bitmap.recycle()
+            throw IllegalStateException("Insufficient memory to orient image.", oom)
+        }
     }
 
     private fun saveFileToGallery(file: File, format: ExportFormat): Uri? {

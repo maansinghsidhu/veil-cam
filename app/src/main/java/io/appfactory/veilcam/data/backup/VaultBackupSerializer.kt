@@ -146,11 +146,11 @@ class VaultBackupSerializer {
     )
 
     private fun PresetBackupDto.toDomainOrNull(): RedactionPreset? {
-        val cleanId = presetId.trim()
+        val cleanId = presetId.trim().take(MAX_PRESET_ID_LENGTH)
         if (cleanId.isEmpty()) return null
         return RedactionPreset(
             presetId = cleanId,
-            name = name.trim().ifEmpty { DEFAULT_PRESET_NAME },
+            name = name.trim().ifEmpty { DEFAULT_PRESET_NAME }.take(MAX_PRESET_NAME_LENGTH),
             redactionStyle = RedactionStyle.fromId(redactionStyle),
             blurRadius = blurRadius.coerceIn(MIN_BLUR_RADIUS, MAX_BLUR_RADIUS),
             stripExif = stripExif,
@@ -183,8 +183,8 @@ class VaultBackupSerializer {
 
     private fun ScrubRecordBackupDto.toDomain(): ScrubAuditRecord = ScrubAuditRecord(
         id = id.coerceAtLeast(0L),
-        sourceName = sourceName.trim().ifEmpty { DEFAULT_SOURCE_NAME },
-        mediaType = mediaType.trim().ifEmpty { DEFAULT_MEDIA_TYPE },
+        sourceName = sourceName.trim().ifEmpty { DEFAULT_SOURCE_NAME }.take(MAX_SOURCE_NAME_LENGTH),
+        mediaType = mediaType.trim().ifEmpty { DEFAULT_MEDIA_TYPE }.take(MAX_MEDIA_TYPE_LENGTH),
         exifTagsStripped = exifTagsStripped.coerceAtLeast(0),
         gpsLeakBlocked = gpsLeakBlocked,
         facesMasked = facesMasked.coerceAtLeast(0),
@@ -192,7 +192,7 @@ class VaultBackupSerializer {
         piiMasked = piiMasked.coerceAtLeast(0),
         qrMasked = qrMasked.coerceAtLeast(0),
         manualMasks = manualMasks.coerceAtLeast(0),
-        presetUsed = presetUsed.trim(),
+        presetUsed = presetUsed.trim().take(MAX_PRESET_NAME_LENGTH),
         timestampMs = timestampMs.coerceAtLeast(0L),
     )
 
@@ -224,5 +224,9 @@ class VaultBackupSerializer {
         const val DEFAULT_PRESET_NAME = "Imported Preset"
         const val DEFAULT_SOURCE_NAME = "unnamed_media"
         const val DEFAULT_MEDIA_TYPE = "image/jpeg"
+        const val MAX_PRESET_ID_LENGTH = 128
+        const val MAX_PRESET_NAME_LENGTH = 80
+        const val MAX_SOURCE_NAME_LENGTH = 120
+        const val MAX_MEDIA_TYPE_LENGTH = 32
     }
 }

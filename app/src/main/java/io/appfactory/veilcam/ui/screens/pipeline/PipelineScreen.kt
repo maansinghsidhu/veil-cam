@@ -149,6 +149,7 @@ private fun PipelineHeader(isPro: Boolean) {
 
 @Composable
 private fun BatchSection(state: PipelineUiState, isPro: Boolean, viewModel: PipelineViewModel) {
+    val context = LocalContext.current
     val batchPicker =
         rememberLauncherForActivityResult(
             ActivityResultContracts.PickMultipleVisualMedia(BatchScrubPipeline.MAX_BATCH_SIZE),
@@ -168,7 +169,11 @@ private fun BatchSection(state: PipelineUiState, isPro: Boolean, viewModel: Pipe
             BatchQueuePickerRow(
                 selectedCount = state.selectedPhotoUris.size,
                 onPickPhotos = {
-                    batchPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    runCatching {
+                        batchPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    }.onFailure {
+                        viewModel.reportBatchError(context.getString(R.string.error_no_picker_handler))
+                    }
                 },
             )
             BatchOptionsControls(state = state, viewModel = viewModel)
@@ -180,7 +185,7 @@ private fun BatchSection(state: PipelineUiState, isPro: Boolean, viewModel: Pipe
         Text(text = err, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
     }
     state.batchSummary?.let { summary ->
-        BatchSummaryCard(summary = summary)
+        BatchSummaryCard(summary = summary, onShareError = viewModel::reportBatchError)
     }
 }
 
@@ -335,7 +340,7 @@ private fun BatchRunControls(state: PipelineUiState, isPro: Boolean, viewModel: 
 }
 
 @Composable
-private fun BatchSummaryCard(summary: BatchScrubSummary) {
+private fun BatchSummaryCard(summary: BatchScrubSummary, onShareError: (String) -> Unit) {
     val context = LocalContext.current
     Surface(
         color = MaterialTheme.colorScheme.tertiaryContainer,
@@ -376,6 +381,8 @@ private fun BatchSummaryCard(summary: BatchScrubSummary) {
                                     context.getString(R.string.share_chooser_forward_batch),
                                 ),
                             )
+                        }.onFailure {
+                            onShareError(context.getString(R.string.error_no_share_handler))
                         }
                     },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
@@ -391,6 +398,7 @@ private fun BatchSummaryCard(summary: BatchScrubSummary) {
 
 @Composable
 private fun VideoSection(state: PipelineUiState, isPro: Boolean, viewModel: PipelineViewModel) {
+    val context = LocalContext.current
     val videoPicker =
         rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
             if (uri != null) {
@@ -414,7 +422,11 @@ private fun VideoSection(state: PipelineUiState, isPro: Boolean, viewModel: Pipe
             }
             OutlinedButton(
                 onClick = {
-                    videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
+                    runCatching {
+                        videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
+                    }.onFailure {
+                        viewModel.reportVideoError(context.getString(R.string.error_no_picker_handler))
+                    }
                 },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) {
@@ -441,7 +453,7 @@ private fun VideoSection(state: PipelineUiState, isPro: Boolean, viewModel: Pipe
         Text(text = err, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
     }
     state.videoResult?.let { result ->
-        VideoResultCard(result = result)
+        VideoResultCard(result = result, onShareError = viewModel::reportVideoError)
     }
 }
 
@@ -584,7 +596,7 @@ private fun VideoExportControls(state: PipelineUiState, isPro: Boolean, viewMode
 }
 
 @Composable
-private fun VideoResultCard(result: VideoRedactionResult) {
+private fun VideoResultCard(result: VideoRedactionResult, onShareError: (String) -> Unit) {
     val context = LocalContext.current
     Surface(
         color = MaterialTheme.colorScheme.tertiaryContainer,
@@ -609,6 +621,8 @@ private fun VideoResultCard(result: VideoRedactionResult) {
                         context.startActivity(
                             Intent.createChooser(share, context.getString(R.string.share_chooser_redacted_mp4)),
                         )
+                    }.onFailure {
+                        onShareError(context.getString(R.string.error_no_share_handler))
                     }
                 },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),

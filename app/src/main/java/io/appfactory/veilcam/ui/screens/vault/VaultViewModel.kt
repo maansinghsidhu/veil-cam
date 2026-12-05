@@ -35,6 +35,8 @@ data class CreatePresetRequest(
     val detectText: Boolean,
 )
 
+// ViewModel exposes discrete UI intents for VaultScreen
+@Suppress("TooManyFunctions")
 class VaultViewModel(
     private val context: Context,
     private val repository: VeilCamRepository,
@@ -195,6 +197,10 @@ class VaultViewModel(
 
     fun consumePendingBackupShareUri() {
         _uiState.update { it.copy(pendingBackupShareUri = null) }
+    }
+
+    fun reportStatus(message: String) {
+        _uiState.update { it.copy(statusMessage = message) }
     }
 
     fun dispose() {

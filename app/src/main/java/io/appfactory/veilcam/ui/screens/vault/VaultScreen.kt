@@ -8,6 +8,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -45,6 +47,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -79,19 +82,7 @@ fun VaultScreen(
             if (uri != null) viewModel.importBackupUri(uri)
         }
 
-    LaunchedEffect(state.pendingBackupShareUri) {
-        val uri = state.pendingBackupShareUri ?: return@LaunchedEffect
-        val share =
-            Intent(Intent.ACTION_SEND).apply {
-                type = "application/json"
-                putExtra(Intent.EXTRA_STREAM, uri)
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
-        context.startActivity(
-            Intent.createChooser(share, context.getString(R.string.share_chooser_export_vault)),
-        )
-        viewModel.consumePendingBackupShareUri()
-    }
+    VaultBackupShareEffect(pendingShareUri = state.pendingBackupShareUri, viewModel = viewModel)
 
     LazyColumn(
         modifier = modifier.padding(horizontal = 16.dp, vertical = 14.dp),
@@ -106,7 +97,13 @@ fun VaultScreen(
         item {
             VaultBackupRow(
                 onExportJson = viewModel::exportBackupJson,
-                onImportJson = { importJsonLauncher.launch(arrayOf("application/json", "*/*")) },
+                onImportJson = {
+                    runCatching {
+                        importJsonLauncher.launch(arrayOf("application/json", "*/*"))
+                    }.onFailure {
+                        viewModel.reportStatus(context.getString(R.string.error_no_picker_handler))
+                    }
+                },
             )
         }
         item {
@@ -143,6 +140,28 @@ fun VaultScreen(
             onCreate = viewModel::createPreset,
             onDismiss = { viewModel.setCreateDialogVisible(false) },
         )
+    }
+}
+
+@Composable
+private fun VaultBackupShareEffect(pendingShareUri: android.net.Uri?, viewModel: VaultViewModel) {
+    val context = LocalContext.current
+    LaunchedEffect(pendingShareUri) {
+        val uri = pendingShareUri ?: return@LaunchedEffect
+        val share =
+            Intent(Intent.ACTION_SEND).apply {
+                type = "application/json"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+        runCatching {
+            context.startActivity(
+                Intent.createChooser(share, context.getString(R.string.share_chooser_export_vault)),
+            )
+        }.onFailure {
+            viewModel.reportStatus(context.getString(R.string.error_no_share_handler))
+        }
+        viewModel.consumePendingBackupShareUri()
     }
 }
 
@@ -224,6 +243,7 @@ private fun EmptyHistoryCard() {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LedgerSummaryCard(state: VaultUiState) {
     Surface(
@@ -240,11 +260,13 @@ private fun LedgerSummaryCard(state: VaultUiState) {
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.vault_ledger_title), style = MaterialTheme.typography.titleMedium)
             }
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                maxItemsInEachRow = 2,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = state.telemetry.totalGpsLeaksBlocked.toString(),
                         style = MonoTelemetryLarge,
@@ -252,7 +274,7 @@ private fun LedgerSummaryCard(state: VaultUiState) {
                     )
                     Text(stringResource(R.string.metric_gps_blocked), style = MaterialTheme.typography.labelSmall)
                 }
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         state.telemetry.totalExifTagsRemoved.toString(),
                         style = MonoTelemetryLarge,
@@ -260,7 +282,7 @@ private fun LedgerSummaryCard(state: VaultUiState) {
                     )
                     Text(stringResource(R.string.metric_exif_stripped), style = MaterialTheme.typography.labelSmall)
                 }
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         state.telemetry.totalRedactionRegions.toString(),
                         style = MonoTelemetryLarge,
@@ -271,7 +293,7 @@ private fun LedgerSummaryCard(state: VaultUiState) {
                         style = MaterialTheme.typography.labelSmall,
                     )
                 }
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(state.telemetry.totalPhotosScrubbed.toString(), style = MonoTelemetryLarge)
                     Text(stringResource(R.string.vault_metric_files), style = MaterialTheme.typography.labelSmall)
                 }
@@ -401,11 +423,11 @@ private fun HistoryRow(record: ScrubAuditRecord, onDelete: () -> Unit) {
 
 @Composable
 private fun CreatePresetDialog(onCreate: (CreatePresetRequest) -> Unit, onDismiss: () -> Unit) {
-    var name by remember { mutableStateOf("") }
-    var style by remember { mutableStateOf(RedactionStyle.PIXELATE) }
-    var stripCamera by remember { mutableStateOf(true) }
-    var detectFaces by remember { mutableStateOf(true) }
-    var detectPlates by remember { mutableStateOf(false) }
+    var name by rememberSaveable { mutableStateOf("") }
+    var style by rememberSaveable { mutableStateOf(RedactionStyle.PIXELATE) }
+    var stripCamera by rememberSaveable { mutableStateOf(true) }
+    var detectFaces by rememberSaveable { mutableStateOf(true) }
+    var detectPlates by rememberSaveable { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,

@@ -193,4 +193,33 @@ class PlatformCloudSyncRepository(private val context: Context) : CloudSyncRepos
             ),
         )
     }
+
+    override suspend fun deleteUserCloudData(uid: String): Result<Unit> = withContext(Dispatchers.IO) {
+        try {
+            val previewFile = File(context.filesDir, "tenant_preview/${TenantConfig.APP_TENANT_ID}-sync-preview.txt")
+            if (previewFile.exists()) previewFile.delete()
+            if (hasLiveFirebase() && uid.isNotBlank() && !uid.startsWith("preview-")) {
+                val userRoot =
+                    tenantFirestore()
+                        .collection("tenants")
+                        .document(TenantConfig.APP_TENANT_ID)
+                        .collection("users")
+                        .document(uid)
+                val presetsSnap = userRoot.collection("presets").get().await()
+                for (doc in presetsSnap.documents) {
+                    doc.reference.delete().await()
+                }
+                val statsSnap = userRoot.collection("stats").get().await()
+                for (doc in statsSnap.documents) {
+                    doc.reference.delete().await()
+                }
+                userRoot.delete().await()
+            }
+            Result.success(Unit)
+        } catch (ce: CancellationException) {
+            throw ce
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 }

@@ -16,6 +16,7 @@ data class SettingsUiState(
     val isCloudSyncSupported: Boolean = false,
     val isSyncing: Boolean = false,
     val syncStatusMessage: String? = null,
+    val privacyStatusMessage: String? = null,
     val distributionChannel: String = DistributionInfo.CHANNEL,
     val isFossBuild: Boolean = DistributionInfo.IS_FOSS,
 )

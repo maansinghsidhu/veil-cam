@@ -264,4 +264,20 @@
     <string name="settings_status_signin_cancelled">已取消登录。</string>
     <string name="settings_status_signed_out">已退出登录。</string>
     <string name="settings_status_sync_deferred">离线状态下已推迟云端同步。</string>
+    <string name="settings_btn_privacy_policy">隐私政策</string>
+    <string name="settings_privacy_dialog_title">VeilCam 隐私政策</string>
+    <string name="settings_privacy_dialog_summary" formatted="false">所有 EXIF/GPS/XMP 擦除、像素模糊/马赛克/涂黑、人脸/车牌/敏感信息/二维码检测及 MP4 编码均在您的设备本地 100% 离线运行。绝不会上传任何照片、视频或遮罩。\n\nFOSS 版本不包含 Google Play 服务、Firebase 及任何网络权限。\n\n可选的 Google Play 版本支持登录 Google，仅将自定义脱敏预设与汇总统计同步至 /tenants/veil-cam/users/{uid}/。</string>
+    <string name="settings_btn_open_web_policy">网页隐私政策</string>
+    <string name="settings_btn_delete_account">删除账号</string>
+    <string name="settings_btn_delete_account_portal">账号删除门户</string>
+    <string name="settings_delete_dialog_title">删除云端账号与同步数据？</string>
+    <string name="settings_delete_dialog_body">这将永久删除您可选的 Firebase Auth 会话以及 /tenants/veil-cam/users/ 下同步的预设与统计数据。本地照片、预设和历史记录不受影响。</string>
+    <string name="settings_delete_dialog_confirm">永久删除</string>
+    <string name="settings_status_account_deleted">已删除云端账号及同步元数据。</string>
+    <string name="settings_status_reauth_required">需要近期登录验证。请先退出并重新登录后再删除账号。</string>
+    <string name="settings_status_delete_account_failed">无法删除账号。</string>
+    <string name="error_no_browser_handler">未找到可打开链接的浏览器应用。</string>
+    <string name="error_no_share_handler">没有可用于分享此项目的应用程序。</string>
+    <string name="error_no_picker_handler">此设备上没有可用的媒体选择器。</string>
+    <string name="error_no_camera_handler">此设备上没有可用的相机应用。</string>
 </resources>

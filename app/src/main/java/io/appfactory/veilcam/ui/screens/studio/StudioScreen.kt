@@ -29,6 +29,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -60,6 +62,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -90,6 +93,9 @@ import io.appfactory.veilcam.ui.components.MaskChipStrip
 import io.appfactory.veilcam.ui.components.MetadataDiffSheet
 import io.appfactory.veilcam.ui.components.ProPreviewSheet
 import io.appfactory.veilcam.ui.theme.MonoTelemetrySmall
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 
 @Composable
@@ -97,6 +103,7 @@ fun StudioScreen(viewModel: StudioViewModel, triggerPhotoPickerSignal: Int, modi
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val tier by viewModel.tier.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
     val isPro = tier == AppTier.PRO
     var pendingCameraUri by rememberSaveable { mutableStateOf<Uri?>(null) }
@@ -114,10 +121,16 @@ fun StudioScreen(viewModel: StudioViewModel, triggerPhotoPickerSignal: Int, modi
         }
     val legacyWritePermissionLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (granted) {
-                viewModel.exportPhoto(saveToGallery = true, openShareSheet = false)
-            }
+            if (granted) viewModel.exportPhoto(saveToGallery = true, openShareSheet = false)
         }
+
+    val launchPicker: () -> Unit = {
+        runCatching {
+            pickPhotoLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }.onFailure {
+            viewModel.reportStatus(context.getString(R.string.error_no_picker_handler))
+        }
+    }
 
     LaunchedEffect(state.lastExportResult) {
         if (state.lastExportResult != null && state.hapticsEnabled) {
@@ -128,53 +141,73 @@ fun StudioScreen(viewModel: StudioViewModel, triggerPhotoPickerSignal: Int, modi
     StudioLaunchEffects(
         triggerSignal = triggerPhotoPickerSignal,
         pendingShareUri = state.pendingShareUri,
-        onLaunchPicker = {
-            pickPhotoLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-        },
+        onLaunchPicker = launchPicker,
         onShareClean = { shareUri ->
-            val shareIntent =
-                Intent(Intent.ACTION_SEND).apply {
-                    type = "image/*"
-                    putExtra(Intent.EXTRA_STREAM, shareUri)
-                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                }
-            runCatching {
-                context.startActivity(
-                    Intent.createChooser(shareIntent, context.getString(R.string.share_chooser_clean_forward)),
-                )
+            shareCleanedImage(context, shareUri) {
+                viewModel.reportStatus(context.getString(R.string.error_no_share_handler))
             }
             viewModel.consumePendingShareUri()
         },
     )
 
-    val onRequestSaveClean: () -> Unit = {
-        val needsLegacyPerm =
-            Build.VERSION.SDK_INT <= Build.VERSION_CODES.P &&
-                ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) !=
-                PackageManager.PERMISSION_GRANTED
-        if (needsLegacyPerm) {
-            legacyWritePermissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
-        } else {
-            viewModel.exportPhoto(saveToGallery = true, openShareSheet = false)
-        }
-    }
-
     StudioContentFrame(
         state = state,
         isPro = isPro,
         viewModel = viewModel,
-        onPickPhoto = {
-            pickPhotoLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-        },
+        onPickPhoto = launchPicker,
         onTakePhoto = {
-            val uri = createTempCameraUri(context)
-            pendingCameraUri = uri
-            takePhotoLauncher.launch(uri)
+            scope.launch {
+                val uri = withContext(Dispatchers.IO) { runCatching { createTempCameraUri(context) }.getOrNull() }
+                if (uri == null) {
+                    viewModel.reportStatus(context.getString(R.string.error_no_camera_handler))
+                    return@launch
+                }
+                pendingCameraUri = uri
+                runCatching { takePhotoLauncher.launch(uri) }
+                    .onFailure { viewModel.reportStatus(context.getString(R.string.error_no_camera_handler)) }
+            }
         },
-        onRequestSaveClean = onRequestSaveClean,
+        onRequestSaveClean = {
+            requestSaveCleanPhoto(
+                context = context,
+                permissionLauncher = legacyWritePermissionLauncher,
+                viewModel = viewModel,
+            )
+        },
         modifier = modifier,
     )
     StudioDialogs(state = state, isPro = isPro, viewModel = viewModel)
+}
+
+private fun shareCleanedImage(context: android.content.Context, shareUri: Uri, onError: () -> Unit) {
+    val shareIntent =
+        Intent(Intent.ACTION_SEND).apply {
+            type = "image/*"
+            putExtra(Intent.EXTRA_STREAM, shareUri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+    runCatching {
+        context.startActivity(
+            Intent.createChooser(shareIntent, context.getString(R.string.share_chooser_clean_forward)),
+        )
+    }.onFailure { onError() }
+}
+
+private fun requestSaveCleanPhoto(
+    context: android.content.Context,
+    permissionLauncher: androidx.activity.result.ActivityResultLauncher<String>,
+    viewModel: StudioViewModel,
+) {
+    val needsLegacyPerm =
+        Build.VERSION.SDK_INT <= Build.VERSION_CODES.P &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) !=
+            PackageManager.PERMISSION_GRANTED
+    if (needsLegacyPerm) {
+        runCatching { permissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE) }
+            .onFailure { viewModel.reportStatus(context.getString(R.string.pipeline_error_permission_denied)) }
+    } else {
+        viewModel.exportPhoto(saveToGallery = true, openShareSheet = false)
+    }
 }
 
 @Composable
@@ -615,7 +648,7 @@ private fun RedactionStyleRow(
 ) {
     val haptics = LocalHapticFeedback.current
     Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -638,7 +671,7 @@ private fun RedactionStyleRow(
                         RoundedCornerShape(10.dp),
                     )
                     .clip(RoundedCornerShape(10.dp))
-                    .clickable {
+                    .selectable(selected = selected, role = Role.Tab) {
                         if (hapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onSelectStyle(style)
                     },
