@@ -1,6 +1,7 @@
 package io.appfactory.veilcam
 
 import android.content.Context
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import io.appfactory.veilcam.platform.DistributionInfo
@@ -239,11 +241,9 @@ class AppRootUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("VeilCam Pro Studio").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.mainClock.advanceTimeBy(600L)
-        composeRule.waitForIdle()
-        composeRule.onNodeWithText("Enable Pro Preview (Free QA Mode)").performScrollTo().performClick()
-        composeRule.mainClock.advanceTimeBy(600L)
-        composeRule.waitForIdle()
+        composeRule
+            .onNodeWithText("Enable Pro Preview (Free QA Mode)")
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("Plates").fetchSemanticsNodes().isNotEmpty()
         }
