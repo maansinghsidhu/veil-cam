@@ -30,38 +30,34 @@ fun RedactionPreset.localizedName(): String = when (presetId) {
 @Composable
 fun RedactionMask.localizedDetailLabel(): String {
     val raw = detailLabel.trim()
-    if (raw.isEmpty()) return stringResource(category.labelRes)
-    val numbered = indexedNumberRegex.matchEntire(raw)
-    if (numbered != null) {
-        val index = numbered.groupValues[2].toIntOrNull() ?: 1
-        return when (numbered.groupValues[1]) {
-            "Face" -> stringResource(R.string.mask_detail_face, index)
-            "Plate" -> stringResource(R.string.mask_detail_plate, index)
-            else -> raw
+    val numbered = if (raw.isEmpty()) null else indexedNumberRegex.matchEntire(raw)
+    return when {
+        raw.isEmpty() -> stringResource(category.labelRes)
+        numbered != null -> {
+            val index = numbered.groupValues[2].toIntOrNull() ?: 1
+            when (numbered.groupValues[1]) {
+                "Face" -> stringResource(R.string.mask_detail_face, index)
+                "Plate" -> stringResource(R.string.mask_detail_plate, index)
+                else -> raw
+            }
         }
+        else -> localizePiiDetail(raw)
     }
-    return localizePiiDetail(raw)
 }
 
 @Composable
 private fun localizePiiDetail(raw: String): String {
     val colonIdx = raw.indexOf(": ")
-    if (colonIdx <= 0) return raw
-    val prefix = raw.substring(0, colonIdx)
-    val suffix = raw.substring(colonIdx + 2)
-    val localizedPrefix =
-        when (prefix) {
-            "Email" -> stringResource(R.string.pii_label_email)
-            "Phone" -> stringResource(R.string.pii_label_phone)
-            "Card #" -> stringResource(R.string.pii_label_card)
-            "Gov ID" -> stringResource(R.string.pii_label_gov_id)
-            "Address" -> stringResource(R.string.pii_label_address)
-            "API Token" -> stringResource(R.string.pii_label_token)
-            else -> return raw
-        }
-    val localizedSuffix =
-        if (suffix == "Street Address") stringResource(R.string.pii_value_street_address) else suffix
-    return "$localizedPrefix: $localizedSuffix"
+    val prefix = if (colonIdx > 0) raw.substring(0, colonIdx) else ""
+    val prefixRes = piiPrefixResMap[prefix]
+    return if (prefixRes != null) {
+        val suffix = raw.substring(colonIdx + 2)
+        val localizedSuffix =
+            if (suffix == "Street Address") stringResource(R.string.pii_value_street_address) else suffix
+        "${stringResource(prefixRes)}: $localizedSuffix"
+    } else {
+        raw
+    }
 }
 
 @Composable
@@ -78,25 +74,34 @@ fun MetadataTagEntry.localizedCategory(): String {
 
 @Composable
 fun MetadataTagEntry.localizedBeforeValue(): String {
-    if (beforeValue == "Unredacted JPEG preview embedded") {
-        return stringResource(R.string.exif_value_thumb_embedded)
-    }
     val packetMatch = packetCharsRegex.matchEntire(beforeValue)
-    if (packetMatch != null) {
-        val count = packetMatch.groupValues[1].toIntOrNull() ?: 0
-        return stringResource(R.string.exif_value_packet_chars, count)
+    return when {
+        beforeValue == "Unredacted JPEG preview embedded" ->
+            stringResource(R.string.exif_value_thumb_embedded)
+        packetMatch != null -> {
+            val count = packetMatch.groupValues[1].toIntOrNull() ?: 0
+            stringResource(R.string.exif_value_packet_chars, count)
+        }
+        else -> beforeValue
     }
-    return beforeValue
 }
 
 @Composable
-fun MetadataTagEntry.localizedAfterValue(): String {
-    return if (wasStripped && afterValue == "[STRIPPED]") {
-        stringResource(R.string.exif_value_stripped)
-    } else {
-        afterValue
-    }
+fun MetadataTagEntry.localizedAfterValue(): String = if (wasStripped && afterValue == "[STRIPPED]") {
+    stringResource(R.string.exif_value_stripped)
+} else {
+    afterValue
 }
+
+private val piiPrefixResMap =
+    mapOf(
+        "Email" to R.string.pii_label_email,
+        "Phone" to R.string.pii_label_phone,
+        "Card #" to R.string.pii_label_card,
+        "Gov ID" to R.string.pii_label_gov_id,
+        "Address" to R.string.pii_label_address,
+        "API Token" to R.string.pii_label_token,
+    )
 
 private val exifCategoryResMap =
     mapOf(
