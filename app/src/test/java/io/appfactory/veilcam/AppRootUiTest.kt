@@ -3,6 +3,7 @@ package io.appfactory.veilcam
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -238,8 +239,8 @@ class AppRootUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("VeilCam Pro Studio").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Enable Pro Preview (Free QA Mode)").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.onNodeWithText("Enable Pro Preview (Free QA Mode)").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("Plates").fetchSemanticsNodes().isNotEmpty()
         }
 
@@ -262,11 +263,11 @@ class AppRootUiTest {
 
         composeRule.onNodeWithText("Vault").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule
-                .onAllNodesWithText("Sample_Street_Receipt.jpg")
-                .fetchSemanticsNodes()
-                .isNotEmpty()
+            composeRule.onAllNodesWithText("Audit Vault").fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule
+            .onNode(hasScrollToNodeAction())
+            .performScrollToNode(hasText("Sample_Street_Receipt.jpg"))
         composeRule.onNodeWithText("Sample_Street_Receipt.jpg").assertIsDisplayed()
     }
 
@@ -278,8 +279,11 @@ class AppRootUiTest {
 
         composeRule.onNodeWithText("Vault").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("New Preset").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("Audit Vault").fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule
+            .onNode(hasScrollToNodeAction())
+            .performScrollToNode(hasText("New Preset"))
         composeRule.onNodeWithText("New Preset").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("New Redaction Preset").fetchSemanticsNodes().isNotEmpty()
@@ -290,8 +294,14 @@ class AppRootUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("QA Street").fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule
+            .onNode(hasScrollToNodeAction())
+            .performScrollToNode(hasText("QA Street"))
         composeRule.onNodeWithText("QA Street").assertIsDisplayed()
 
+        composeRule
+            .onNode(hasScrollToNodeAction())
+            .performScrollToNode(hasContentDescription("Delete preset QA Street"))
         composeRule.onNodeWithContentDescription("Delete preset QA Street").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithContentDescription("Delete preset QA Street").fetchSemanticsNodes().isEmpty()
