@@ -19,7 +19,7 @@
 
     <!-- Navigation -->
     <string name="nav_studio">Stüdyo</string>
-    <string name="nav_pipeline">Toplu ve Video</string>
+    <string name="nav_pipeline">Toplu/Video</string>
     <string name="nav_vault">Kasa</string>
     <string name="nav_settings">Ayarlar</string>
 

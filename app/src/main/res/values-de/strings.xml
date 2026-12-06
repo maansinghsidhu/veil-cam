@@ -19,7 +19,7 @@
 
     <!-- Navigation -->
     <string name="nav_studio">Studio</string>
-    <string name="nav_pipeline">Stapel &amp; Video</string>
+    <string name="nav_pipeline">Stapel/Video</string>
     <string name="nav_vault">Tresor</string>
     <string name="nav_settings">Einstellungen</string>
 

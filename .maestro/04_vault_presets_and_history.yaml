@@ -25,7 +25,7 @@ appId: io.appfactory.veilcam
 - scrollUntilVisible:
     element: "Sample_Street_Receipt.jpg"
     direction: DOWN
-- takeScreenshot: "maestro-artifacts/buttons/17_vault_with_history"
+- takeScreenshot: "17_vault_with_history"
 - scrollUntilVisible:
     element: "New Preset"
     direction: UP
@@ -41,7 +41,7 @@ appId: io.appfactory.veilcam
 - extendedWaitUntil:
     visible: "QA Field"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/18_vault_custom_preset_created"
+- takeScreenshot: "18_vault_custom_preset_created"
 - tapOn: "QA Field"
 - extendedWaitUntil:
     visible: "Pick Photo from Device"
@@ -57,7 +57,7 @@ appId: io.appfactory.veilcam
 - extendedWaitUntil:
     visible: "Deleted preset."
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/19_vault_preset_deleted"
+- takeScreenshot: "19_vault_preset_deleted"
 - scrollUntilVisible:
     element: "Clear All"
     direction: DOWN
@@ -65,4 +65,4 @@ appId: io.appfactory.veilcam
 - extendedWaitUntil:
     visible: "No scrub sessions recorded yet.*"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/20_vault_history_cleared"
+- takeScreenshot: "20_vault_history_cleared"

@@ -19,7 +19,7 @@
 
     <!-- Navigation -->
     <string name="nav_studio">Studio</string>
-    <string name="nav_pipeline">Massal &amp; Video</string>
+    <string name="nav_pipeline">Massal/Video</string>
     <string name="nav_vault">Brankas</string>
     <string name="nav_settings">Setelan</string>
 

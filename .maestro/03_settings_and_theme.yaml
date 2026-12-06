@@ -10,18 +10,18 @@ appId: io.appfactory.veilcam
     visible: "Studio Settings"
     timeout: 10000
 - assertVisible: "Tier & Pro Preview"
-- takeScreenshot: "maestro-artifacts/buttons/21_settings_top"
+- takeScreenshot: "21_settings_top"
 - tapOn: "Pro Preview"
 - tapOn: "Free Tier"
 - scrollUntilVisible:
     element: "Silver Paper"
     direction: DOWN
 - tapOn: "Silver Paper"
-- takeScreenshot: "maestro-artifacts/buttons/22_settings_silver_paper"
+- takeScreenshot: "22_settings_silver_paper"
 - tapOn: "Darkroom"
 - tapOn: "Material You Dynamic Color"
 - tapOn: "Shutter-Detent Haptics"
-- takeScreenshot: "maestro-artifacts/buttons/23_settings_switches"
+- takeScreenshot: "23_settings_switches"
 - scrollUntilVisible:
     element: "Language"
     direction: DOWN
@@ -29,14 +29,17 @@ appId: io.appfactory.veilcam
 - extendedWaitUntil:
     visible: "Choose Language"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/24_settings_language_dialog"
+- takeScreenshot: "24_settings_language_dialog"
 - tapOn: "Cancel"
 - scrollUntilVisible:
     element: "PNG"
     direction: DOWN
 - tapOn: "PNG"
+- scrollUntilVisible:
+    element: "Auto-Scan Faces on Photo Load"
+    direction: DOWN
 - tapOn: "Auto-Scan Faces on Photo Load"
-- takeScreenshot: "maestro-artifacts/buttons/25_settings_defaults"
+- takeScreenshot: "25_settings_defaults"
 - scrollUntilVisible:
     element: "Privacy Policy"
     direction: DOWN
@@ -44,5 +47,5 @@ appId: io.appfactory.veilcam
 - extendedWaitUntil:
     visible: "VeilCam Privacy Policy"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/buttons/26_settings_privacy_dialog"
+- takeScreenshot: "26_settings_privacy_dialog"
 - tapOn: "Cancel"

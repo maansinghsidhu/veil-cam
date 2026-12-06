@@ -37,9 +37,9 @@ else
   MAESTRO_EXIT=1
 fi
 
-# Collect any screenshots written by takeScreenshot in current dir or debug output
-cp -f *.png maestro-artifacts/ 2>/dev/null || true
-find .maestro -maxdepth 2 -name "*.png" -exec mv -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
+# Collect screenshots written by takeScreenshot into maestro-artifacts/buttons/
+find . -maxdepth 4 -type f -name "[0-9][0-9]_*.png" ! -path "./maestro-artifacts/buttons/*" ! -path "./maestro-artifacts/i18n/*" -exec mv -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
+ls -la maestro-artifacts/buttons/ || true
 adb exec-out screencap -p > maestro-artifacts/final-screen.png || true
 adb shell pkill -2 screenrecord || true
 wait "$REC_PID" || true
