@@ -296,16 +296,14 @@ class AppRootUiTest {
         composeRule.onNode(hasSetTextAction()).performTextInput("QA Street")
         composeRule.onNodeWithText("Save Preset").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("QA Street").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("New Redaction Preset").fetchSemanticsNodes().isEmpty() &&
+                composeRule.onAllNodesWithContentDescription("Delete preset QA Street").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule
             .onNode(hasScrollToNodeAction())
-            .performScrollToNode(hasText("QA Street"))
+            .performScrollToNode(hasContentDescription("Delete preset QA Street"))
         composeRule.onNodeWithText("QA Street").assertIsDisplayed()
 
-        composeRule
-            .onNode(hasScrollToNodeAction())
-            .performScrollToNode(hasContentDescription("Delete preset QA Street"))
         composeRule.onNodeWithContentDescription("Delete preset QA Street").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithContentDescription("Delete preset QA Street").fetchSemanticsNodes().isEmpty()
