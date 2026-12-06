@@ -207,7 +207,10 @@ data class RedactionPreset(
     val updatedAtMs: Long,
 ) {
     fun toExifPolicy(isPro: Boolean): ExifPolicyPreset = when {
-        isPro && stripExif && stripGps && stripCameraModel &&
+        isPro &&
+            stripExif &&
+            stripGps &&
+            stripCameraModel &&
             (presetId == "preset_lockdown" || defaultExportFormat == ExportFormat.PNG) ->
             ExifPolicyPreset.LOCKDOWN_REENCODE
         isPro && stripExif && stripGps && !stripCameraModel ->
