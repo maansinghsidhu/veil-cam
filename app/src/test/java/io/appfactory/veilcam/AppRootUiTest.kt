@@ -296,8 +296,14 @@ class AppRootUiTest {
         composeRule.onNode(hasSetTextAction()).performTextInput("QA Street")
         composeRule.onNodeWithText("Save Preset").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("New Redaction Preset").fetchSemanticsNodes().isEmpty() &&
-                composeRule.onAllNodesWithContentDescription("Delete preset QA Street").fetchSemanticsNodes().isNotEmpty()
+            val dialogGone =
+                composeRule.onAllNodesWithText("New Redaction Preset").fetchSemanticsNodes().isEmpty()
+            val deleteReady =
+                composeRule
+                    .onAllNodesWithContentDescription("Delete preset QA Street")
+                    .fetchSemanticsNodes()
+                    .isNotEmpty()
+            dialogGone && deleteReady
         }
         composeRule
             .onNode(hasScrollToNodeAction())
