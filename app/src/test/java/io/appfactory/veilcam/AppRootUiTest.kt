@@ -239,7 +239,11 @@ class AppRootUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("VeilCam Pro Studio").fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule.mainClock.advanceTimeBy(600L)
+        composeRule.waitForIdle()
         composeRule.onNodeWithText("Enable Pro Preview (Free QA Mode)").performScrollTo().performClick()
+        composeRule.mainClock.advanceTimeBy(600L)
+        composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("Plates").fetchSemanticsNodes().isNotEmpty()
         }
