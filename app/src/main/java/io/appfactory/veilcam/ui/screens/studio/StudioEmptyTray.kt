@@ -32,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.veilcam.R
 import io.appfactory.veilcam.domain.model.PrivacyTelemetry
@@ -112,24 +114,27 @@ private fun EmptyTrayTelemetryBanner(telemetry: PrivacyTelemetry) {
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp)),
     ) {
         Row(
-            modifier = Modifier.padding(16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             TelemetryMetric(
                 value = telemetry.totalGpsLeaksBlocked.toString(),
                 label = stringResource(R.string.metric_gps_blocked),
                 accentColor = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.weight(1f),
             )
             TelemetryMetric(
                 value = telemetry.totalExifTagsRemoved.toString(),
                 label = stringResource(R.string.metric_exif_stripped),
                 accentColor = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.weight(1f),
             )
             TelemetryMetric(
                 value = telemetry.totalPhotosScrubbed.toString(),
                 label = stringResource(R.string.metric_cleaned),
                 accentColor = MaterialTheme.colorScheme.tertiary,
+                modifier = Modifier.weight(1f),
             )
         }
     }
@@ -181,12 +186,22 @@ private fun EmptyTrayDropzoneCard(onPickPhoto: () -> Unit, onTakePhoto: () -> Un
                 OutlinedButton(onClick = onTakePhoto, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                     Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.studio_btn_camera))
+                    Text(
+                        text = stringResource(R.string.studio_btn_camera),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center,
+                    )
                 }
                 OutlinedButton(onClick = onLoadSample, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                     Icon(Icons.Default.Science, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.studio_btn_sample_lab))
+                    Text(
+                        text = stringResource(R.string.studio_btn_sample_lab),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center,
+                    )
                 }
             }
         }
@@ -217,13 +232,16 @@ private fun EmptyTrayShareBanner() {
 }
 
 @Composable
-private fun TelemetryMetric(value: String, label: String, accentColor: Color) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+private fun TelemetryMetric(value: String, label: String, accentColor: Color, modifier: Modifier = Modifier) {
+    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(text = value, style = MonoTelemetryLarge, color = accentColor)
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

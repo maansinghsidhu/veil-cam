@@ -54,6 +54,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.veilcam.BuildConfig
@@ -567,13 +569,23 @@ private fun PrivacyGuaranteeCard(
                     onClick = onOpenPrivacyDialog,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                 ) {
-                    Text(stringResource(R.string.settings_btn_privacy_policy))
+                    Text(
+                        text = stringResource(R.string.settings_btn_privacy_policy),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center,
+                    )
                 }
                 TextButton(
                     onClick = onOpenWebPolicy,
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text(stringResource(R.string.settings_btn_open_web_policy))
+                    Text(
+                        text = stringResource(R.string.settings_btn_open_web_policy),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center,
+                    )
                 }
             }
             state.privacyStatusMessage?.let { msg ->

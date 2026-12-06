@@ -362,7 +362,7 @@ class PipelineViewModel(private val context: Context, private val container: App
                             piiMasked = 0,
                             qrMasked = 0,
                             manualMasks = state.videoMasks.count { it.isEnabled },
-                            presetUsed = "MP4 Video Veil",
+                            presetUsed = context.getString(R.string.pipeline_mode_video),
                             timestampMs = System.currentTimeMillis(),
                         ),
                     )

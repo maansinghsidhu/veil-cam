@@ -1,0 +1,68 @@
+appId: io.appfactory.veilcam
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "VeilCam"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Sample Lab"
+    direction: DOWN
+- tapOn: "Sample Lab"
+- extendedWaitUntil:
+    visible: "Save Clean"
+    timeout: 20000
+- tapOn: "Save Clean"
+- extendedWaitUntil:
+    visible: ".*Scrubbed.*"
+    timeout: 15000
+- tapOn: "Close photo"
+- tapOn: "Vault"
+- extendedWaitUntil:
+    visible: "Audit Vault"
+    timeout: 10000
+- assertVisible: "Cumulative Privacy Protection"
+- scrollUntilVisible:
+    element: "Sample_Street_Receipt.jpg"
+    direction: DOWN
+- takeScreenshot: "maestro-artifacts/buttons/17_vault_with_history"
+- scrollUntilVisible:
+    element: "New Preset"
+    direction: UP
+- tapOn: "New Preset"
+- extendedWaitUntil:
+    visible: "New Redaction Preset"
+    timeout: 10000
+- tapOn: "Preset Name"
+- inputText: "QA Field"
+- hideKeyboard
+- tapOn: "Auto-Detect Plates"
+- tapOn: "Save Preset"
+- extendedWaitUntil:
+    visible: "QA Field"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/18_vault_custom_preset_created"
+- tapOn: "QA Field"
+- extendedWaitUntil:
+    visible: "Pick Photo from Device"
+    timeout: 10000
+- tapOn: "Vault"
+- extendedWaitUntil:
+    visible: "Audit Vault"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Delete preset QA Field"
+    direction: DOWN
+- tapOn: "Delete preset QA Field"
+- extendedWaitUntil:
+    visible: "Deleted preset."
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/19_vault_preset_deleted"
+- scrollUntilVisible:
+    element: "Clear All"
+    direction: DOWN
+- tapOn: "Clear All"
+- extendedWaitUntil:
+    visible: "No scrub sessions recorded yet.*"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/buttons/20_vault_history_cleared"

@@ -552,23 +552,26 @@ private fun VideoTimelineStrip(summary: VideoInspectionSummary, positionMs: Long
 
 @Composable
 private fun VideoExportControls(state: PipelineUiState, isPro: Boolean, viewModel: PipelineViewModel) {
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         OutlinedButton(
             onClick = viewModel::scanCurrentVideoFrame,
-            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+            modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text(stringResource(R.string.pipeline_btn_scan_frame))
+            Text(stringResource(R.string.pipeline_btn_scan_frame), maxLines = 1)
         }
         FilterChip(
             selected = state.autoTrackFacesPerFrame,
             onClick = { viewModel.setVideoAutoTrack(faces = !state.autoTrackFacesPerFrame) },
-            label = { Text(stringResource(R.string.pipeline_chip_track_faces)) },
+            label = { Text(stringResource(R.string.pipeline_chip_track_faces), maxLines = 1) },
             modifier = Modifier.heightIn(min = 48.dp),
         )
         FilterChip(
             selected = state.autoTrackPlatesPerFrame,
             onClick = { viewModel.setVideoAutoTrack(plates = !state.autoTrackPlatesPerFrame) },
-            label = { Text(stringResource(R.string.scan_chip_plates)) },
+            label = { Text(stringResource(R.string.scan_chip_plates), maxLines = 1) },
             modifier = Modifier.heightIn(min = 48.dp),
         )
     }
