@@ -6,20 +6,91 @@ appId: io.appfactory.veilcam
     visible: "VeilCam"
     timeout: 15000
 - assertVisible: "Pick Photo from Device"
-- takeScreenshot: "01-studio-empty-tray"
+- assertVisible: "Camera"
 - scrollUntilVisible:
     element: "Sample Lab"
     direction: DOWN
+- assertVisible: "Sample Lab"
+- takeScreenshot: "01_studio_empty_tray"
 - tapOn: "Sample Lab"
 - extendedWaitUntil:
     visible: "Clean & Forward"
-    timeout: 15000
+    timeout: 20000
 - extendedWaitUntil:
     visible: ".*EXIF LEAKS.*"
     timeout: 15000
-- takeScreenshot: "02-studio-workbench-redaction"
+- takeScreenshot: "02_studio_sample_loaded"
 - tapOn: ".*EXIF LEAKS.*"
 - extendedWaitUntil:
     visible: "Before -> After Metadata Diff"
     timeout: 10000
-- assertVisible: "Before -> After Metadata Diff"
+- assertVisible: "Exact GPS Coordinates"
+- takeScreenshot: "03_metadata_diff_sheet"
+- tapOn: "Marketplace Safe"
+- extendedWaitUntil:
+    visible: "VeilCam Pro Studio"
+    timeout: 10000
+- takeScreenshot: "04_pro_preview_sheet"
+- tapOn: "Continue with Free Tier"
+- extendedWaitUntil:
+    visible: "Clean & Forward"
+    timeout: 10000
+- tapOn: "Blur"
+- tapOn: "Blackout"
+- tapOn: "Noise"
+- takeScreenshot: "05_studio_style_noise"
+- tapOn: "Undo redaction"
+- tapOn: "Redo redaction"
+- takeScreenshot: "06_studio_undo_redo"
+- tapOn: "Plates · PRO"
+- extendedWaitUntil:
+    visible: "VeilCam Pro Studio"
+    timeout: 10000
+- tapOn: "Enable Pro Preview (Free QA Mode)"
+- extendedWaitUntil:
+    visible: "Plates"
+    timeout: 10000
+- tapOn: "\\+ Draw Box"
+- assertVisible: "Drawing Box"
+- swipe:
+    start: 25%, 30%
+    end: 55%, 42%
+    duration: 450
+- extendedWaitUntil:
+    visible: "Added manual redaction box."
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "Box #1"
+    timeout: 10000
+- takeScreenshot: "07_studio_manual_draw_box"
+- tapOn: "Box #1"
+- extendedWaitUntil:
+    visible: "Unmasked"
+    timeout: 5000
+- swipe:
+    start: 85%, 58%
+    end: 25%, 58%
+    duration: 300
+- tapOn: "Remove Box #1 mask"
+- takeScreenshot: "08_studio_mask_removed"
+- tapOn: "Plates"
+- extendedWaitUntil:
+    visible: ".*(Plate|region).*"
+    timeout: 20000
+- takeScreenshot: "09_studio_pro_plates"
+- tapOn: "PII & QR"
+- extendedWaitUntil:
+    visible: ".*(Email|QR|region).*"
+    timeout: 25000
+- takeScreenshot: "10_studio_pro_pii_qr"
+- tapOn: "Faces"
+- tapOn: "Save Clean"
+- extendedWaitUntil:
+    visible: ".*Scrubbed.*"
+    timeout: 15000
+- takeScreenshot: "11_studio_save_clean"
+- tapOn: "Close photo"
+- extendedWaitUntil:
+    visible: "Pick Photo from Device"
+    timeout: 10000
+- takeScreenshot: "12_studio_closed_telemetry"

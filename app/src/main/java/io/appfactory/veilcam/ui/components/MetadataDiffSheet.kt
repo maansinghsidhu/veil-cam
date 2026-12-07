@@ -288,13 +288,13 @@ private fun MetadataDiffRow(entry: MetadataTagEntry) {
                         )
                         Spacer(Modifier.width(6.dp))
                     }
-                    Text(text = entry.label, style = MaterialTheme.typography.titleSmall)
+                    Text(text = entry.localizedLabel(), style = MaterialTheme.typography.titleSmall)
                 }
                 Text(
                     text =
                     stringResource(
                         R.string.diff_entry_category_risk,
-                        entry.category,
+                        entry.localizedCategory(),
                         stringResource(entry.risk.labelRes),
                     ),
                     style = MaterialTheme.typography.labelSmall,
@@ -328,7 +328,7 @@ private fun MetadataDiffValueBar(entry: MetadataTagEntry) {
         }
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
-            text = entry.beforeValue,
+            text = entry.localizedBeforeValue(),
             style =
             MonoTelemetrySmall.copy(
                 textDecoration = if (entry.wasStripped) TextDecoration.LineThrough else TextDecoration.None,
@@ -346,7 +346,7 @@ private fun MetadataDiffValueBar(entry: MetadataTagEntry) {
         )
         Surface(color = badgeBg, shape = RoundedCornerShape(6.dp)) {
             Text(
-                text = entry.afterValue,
+                text = entry.localizedAfterValue(),
                 style = MaterialTheme.typography.labelSmall,
                 color = badgeFg,
                 maxLines = 1,

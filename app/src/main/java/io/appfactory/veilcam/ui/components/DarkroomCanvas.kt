@@ -518,7 +518,7 @@ private fun MaskChipItem(
             else -> MaterialTheme.colorScheme.onSurfaceVariant
         }
     val categoryLabel = stringResource(mask.category.labelRes)
-    val labelText = mask.detailLabel.ifBlank { categoryLabel }
+    val labelText = mask.localizedDetailLabel()
     val stateText = stringResource(if (mask.isEnabled) R.string.mask_state_masked else R.string.mask_state_visible)
     val chipCd = stringResource(R.string.cd_mask_chip_toggle, categoryLabel, labelText, stateText)
     val styleText = stringResource(if (mask.isEnabled) mask.style.labelRes else R.string.mask_unmasked)

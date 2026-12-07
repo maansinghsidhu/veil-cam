@@ -10,11 +10,42 @@ appId: io.appfactory.veilcam
     visible: "Studio Settings"
     timeout: 10000
 - assertVisible: "Tier & Pro Preview"
+- takeScreenshot: "21_settings_top"
 - tapOn: "Pro Preview"
 - tapOn: "Free Tier"
 - scrollUntilVisible:
     element: "Silver Paper"
     direction: DOWN
 - tapOn: "Silver Paper"
-- takeScreenshot: "04-settings-silver-paper"
+- takeScreenshot: "22_settings_silver_paper"
 - tapOn: "Darkroom"
+- tapOn: "Material You Dynamic Color"
+- tapOn: "Shutter-Detent Haptics"
+- takeScreenshot: "23_settings_switches"
+- scrollUntilVisible:
+    element: "Language"
+    direction: DOWN
+- tapOn: "Language"
+- extendedWaitUntil:
+    visible: "Choose Language"
+    timeout: 10000
+- takeScreenshot: "24_settings_language_dialog"
+- tapOn: "Cancel"
+- scrollUntilVisible:
+    element: "PNG"
+    direction: DOWN
+- tapOn: "PNG"
+- scrollUntilVisible:
+    element: "Auto-Scan Faces on Photo Load"
+    direction: DOWN
+- tapOn: "Auto-Scan Faces on Photo Load"
+- takeScreenshot: "25_settings_defaults"
+- scrollUntilVisible:
+    element: "Privacy Policy"
+    direction: DOWN
+- tapOn: "Privacy Policy"
+- extendedWaitUntil:
+    visible: "VeilCam Privacy Policy"
+    timeout: 10000
+- takeScreenshot: "26_settings_privacy_dialog"
+- tapOn: "Cancel"

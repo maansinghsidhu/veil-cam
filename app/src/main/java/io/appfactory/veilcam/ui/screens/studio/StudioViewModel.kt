@@ -23,6 +23,7 @@ import io.appfactory.veilcam.platform.EntitlementRepository
 import io.appfactory.veilcam.platform.VeilCamGlanceWidget
 import io.appfactory.veilcam.platform.VisionAnalyzer
 import io.appfactory.veilcam.platform.VisionScanRequest
+import io.appfactory.veilcam.ui.components.localizedPresetName
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -243,11 +244,12 @@ class StudioViewModel(
             _uiState.value.masks.map { m ->
                 m.copy(style = preset.redactionStyle, intensity = preset.blurRadius)
             }
+        val displayName = localizedPresetName(context, preset)
         if (updated.isNotEmpty()) {
-            commitMaskMutation(updated, context.getString(R.string.studio_status_applied_preset, preset.name))
+            commitMaskMutation(updated, context.getString(R.string.studio_status_applied_preset, displayName))
         } else {
             _uiState.update {
-                it.copy(statusMessage = context.getString(R.string.studio_status_preset_active, preset.name))
+                it.copy(statusMessage = context.getString(R.string.studio_status_preset_active, displayName))
             }
         }
     }

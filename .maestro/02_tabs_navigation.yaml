@@ -10,17 +10,30 @@ appId: io.appfactory.veilcam
     visible: "Batch & Video Veil"
     timeout: 10000
 - assertVisible: "Multi-Photo Queue"
+- takeScreenshot: "13_pipeline_batch_free"
+- tapOn: "Faces"
+- tapOn: "Plates"
+- tapOn: "PII & QR"
+- tapOn: "Blackout"
+- tapOn: "Marketplace Safe"
+- tapOn: "Save copies to Pictures/VeilCam"
+- takeScreenshot: "14_pipeline_batch_options"
+- tapOn: "Unlock Batch Scrub (Pro Preview)"
+- extendedWaitUntil:
+    visible: "VeilCam Pro Studio"
+    timeout: 10000
+- tapOn: "Enable Pro Preview (Free QA Mode)"
+- extendedWaitUntil:
+    visible: "Scrub Queue Offline"
+    timeout: 10000
+- takeScreenshot: "15_pipeline_batch_pro_unlocked"
 - tapOn: "MP4 Video Veil"
 - extendedWaitUntil:
     visible: "Local MP4 Frame Redaction"
     timeout: 10000
+- assertVisible: "Pick Local MP4 Video"
+- takeScreenshot: "16_pipeline_video_mode"
 - tapOn: "Batch (Up to 50)"
 - extendedWaitUntil:
     visible: "Multi-Photo Queue"
     timeout: 10000
-- tapOn: "Vault"
-- extendedWaitUntil:
-    visible: "Audit Vault"
-    timeout: 10000
-- assertVisible: "Cumulative Privacy Protection"
-- takeScreenshot: "03-audit-vault"

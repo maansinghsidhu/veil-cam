@@ -55,6 +55,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -62,6 +63,7 @@ import io.appfactory.veilcam.R
 import io.appfactory.veilcam.domain.model.RedactionPreset
 import io.appfactory.veilcam.domain.model.RedactionStyle
 import io.appfactory.veilcam.domain.model.ScrubAuditRecord
+import io.appfactory.veilcam.ui.components.localizedName
 import io.appfactory.veilcam.ui.theme.MonoTelemetryLarge
 import io.appfactory.veilcam.ui.theme.MonoTelemetrySmall
 import java.text.SimpleDateFormat
@@ -185,12 +187,22 @@ private fun VaultBackupRow(onExportJson: () -> Unit, onImportJson: () -> Unit) {
         OutlinedButton(onClick = onExportJson, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
             Icon(Icons.Default.FileUpload, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text(stringResource(R.string.vault_btn_export_json))
+            Text(
+                text = stringResource(R.string.vault_btn_export_json),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
         }
         OutlinedButton(onClick = onImportJson, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
             Icon(Icons.Default.FileDownload, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text(stringResource(R.string.vault_btn_import_json))
+            Text(
+                text = stringResource(R.string.vault_btn_import_json),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
         }
     }
 }
@@ -328,9 +340,10 @@ private fun PresetCard(preset: RedactionPreset, isActive: Boolean, onActivate: (
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
+            val displayName = preset.localizedName()
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = preset.name,
+                    text = displayName,
                     style = MaterialTheme.typography.titleSmall,
                     color =
                     if (isActive) {
@@ -359,7 +372,7 @@ private fun PresetCard(preset: RedactionPreset, isActive: Boolean, onActivate: (
                 IconButton(onClick = onDelete, modifier = Modifier.size(48.dp)) {
                     Icon(
                         Icons.Default.Delete,
-                        contentDescription = stringResource(R.string.cd_delete_preset, preset.name),
+                        contentDescription = stringResource(R.string.cd_delete_preset, displayName),
                     )
                 }
             }

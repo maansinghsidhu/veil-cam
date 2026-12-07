@@ -1,17 +1,24 @@
 package io.appfactory.veilcam
 
 import android.content.Context
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import io.appfactory.veilcam.platform.DistributionInfo
 import io.appfactory.veilcam.ui.AppRoot
@@ -211,6 +218,100 @@ class AppRootUiTest {
                     .isNotEmpty()
             }
             composeRule.onNodeWithText("Cloud account and synced metadata deleted.").assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun studioWorkbenchButtonsExecuteRealRedactionProUnlockAndSaveClean() {
+        composeRule.setContent {
+            AppRoot(containerOverride = container)
+        }
+
+        composeRule.onNodeWithText("Sample Lab").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("Clean & Forward").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithText("Blur").performScrollTo().performClick()
+        composeRule.onNodeWithText("Blackout").performScrollTo().performClick()
+        composeRule.onNodeWithText("+ Draw Box").performScrollTo().performClick()
+        composeRule.onNodeWithText("Drawing Box").assertIsDisplayed()
+
+        composeRule.onNodeWithText("Plates · PRO").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("VeilCam Pro Studio").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule
+            .onNodeWithText("Enable Pro Preview (Free QA Mode)")
+            .performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("Plates").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithText("Plates").performScrollTo().performClick()
+        composeRule.onNodeWithText("Save Clean").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule
+                .onAllNodesWithText("Scrubbed", substring = true)
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+
+        composeRule.onNodeWithContentDescription("Close photo").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule
+                .onAllNodesWithText("Pick Photo from Device")
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+
+        composeRule.onNodeWithText("Vault").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Audit Vault").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule
+            .onNode(hasScrollToNodeAction())
+            .performScrollToNode(hasText("Sample_Street_Receipt.jpg"))
+        composeRule.onNodeWithText("Sample_Street_Receipt.jpg").assertIsDisplayed()
+    }
+
+    @Test
+    fun vaultNewPresetDialogCreatesActivatesAndDeletesCustomPreset() {
+        composeRule.setContent {
+            AppRoot(containerOverride = container)
+        }
+
+        composeRule.onNodeWithText("Vault").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Audit Vault").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule
+            .onNode(hasScrollToNodeAction())
+            .performScrollToNode(hasText("New Preset"))
+        composeRule.onNodeWithText("New Preset").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("New Redaction Preset").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNode(hasSetTextAction()).performTextInput("QA Street")
+        composeRule.onNodeWithText("Save Preset").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("New Redaction Preset").fetchSemanticsNodes().isEmpty()
+        }
+        composeRule
+            .onNode(hasScrollToNodeAction())
+            .performScrollToNode(hasText("Audit Vault"))
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Saved preset 'QA Street'.").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule
+            .onNode(hasScrollToNodeAction())
+            .performScrollToNode(hasContentDescription("Delete preset QA Street"))
+        composeRule.onNodeWithText("QA Street").assertIsDisplayed()
+
+        composeRule.onNodeWithContentDescription("Delete preset QA Street").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithContentDescription("Delete preset QA Street").fetchSemanticsNodes().isEmpty()
         }
     }
 }

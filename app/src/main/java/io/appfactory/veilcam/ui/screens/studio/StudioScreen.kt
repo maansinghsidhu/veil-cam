@@ -80,6 +80,7 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -394,7 +395,10 @@ private fun WorkbenchTelemetryTopBar(state: StudioUiState, viewModel: StudioView
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier.weight(1f).padding(end = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             IconButton(onClick = viewModel::clearPhoto, modifier = Modifier.size(48.dp)) {
                 Icon(Icons.Default.Close, contentDescription = stringResource(R.string.cd_close_photo))
             }
@@ -405,6 +409,7 @@ private fun WorkbenchTelemetryTopBar(state: StudioUiState, viewModel: StudioView
                 text = "${state.imageWidth}×${state.imageHeight}",
                 style = MonoTelemetrySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
                 modifier = Modifier.padding(end = 4.dp),
             )
             IconButton(onClick = viewModel::undo, enabled = state.canUndo, modifier = Modifier.size(48.dp)) {
@@ -461,6 +466,8 @@ private fun ExifDiffPill(leaksCount: Int, onClick: () -> Unit) {
                     },
                     style = MaterialTheme.typography.labelMedium,
                     color = fg,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -695,7 +702,12 @@ private fun ExportActionRow(onSaveClean: () -> Unit, onCleanAndForward: () -> Un
         OutlinedButton(onClick = onSaveClean, modifier = Modifier.weight(1f).heightIn(min = 50.dp)) {
             Icon(Icons.Default.SaveAlt, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text(stringResource(R.string.studio_btn_save_clean))
+            Text(
+                text = stringResource(R.string.studio_btn_save_clean),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
         }
         Button(
             onClick = onCleanAndForward,
@@ -708,7 +720,12 @@ private fun ExportActionRow(onSaveClean: () -> Unit, onCleanAndForward: () -> Un
         ) {
             Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text(stringResource(R.string.share_clean_forward))
+            Text(
+                text = stringResource(R.string.share_clean_forward),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
         }
     }
 }

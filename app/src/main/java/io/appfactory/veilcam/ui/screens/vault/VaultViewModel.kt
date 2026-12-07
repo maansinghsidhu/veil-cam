@@ -12,6 +12,7 @@ import io.appfactory.veilcam.domain.model.ExportFormat
 import io.appfactory.veilcam.domain.model.RedactionPreset
 import io.appfactory.veilcam.domain.model.RedactionStyle
 import io.appfactory.veilcam.platform.VeilCamGlanceWidget
+import io.appfactory.veilcam.ui.components.localizedPresetName
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -70,8 +71,9 @@ class VaultViewModel(
             preferencesRepository.updateDefaultIntensity(preset.blurRadius)
             preferencesRepository.updateDefaultFormat(preset.defaultExportFormat)
             preferencesRepository.updateExportQuality(preset.exportQuality)
+            val displayName = localizedPresetName(context, preset)
             _uiState.update {
-                it.copy(statusMessage = context.getString(R.string.vault_status_activated_preset, preset.name))
+                it.copy(statusMessage = context.getString(R.string.vault_status_activated_preset, displayName))
             }
         }
     }

@@ -19,7 +19,7 @@
 
     <!-- Navigation -->
     <string name="nav_studio">Studio</string>
-    <string name="nav_pipeline">Massal &amp; Video</string>
+    <string name="nav_pipeline">Massal/Video</string>
     <string name="nav_vault">Brankas</string>
     <string name="nav_settings">Setelan</string>
 
@@ -280,4 +280,55 @@
     <string name="error_no_share_handler">Tidak ada aplikasi yang tersedia untuk membagikan item ini.</string>
     <string name="error_no_picker_handler">Tidak ada pemilih media yang tersedia di perangkat ini.</string>
     <string name="error_no_camera_handler">Tidak ada aplikasi kamera yang tersedia di perangkat ini.</string>
+
+    <!-- Localized Presets, Mask Details & EXIF Diff Labels -->
+    <string name="preset_social_name">Berbagi Sosial (Wajah + GPS)</string>
+    <string name="preset_marketplace_name">Aman Jual Beli</string>
+    <string name="preset_lockdown_name">Penguncian Ketat</string>
+    <string name="mask_detail_face">Wajah #%1$d</string>
+    <string name="mask_detail_plate">Pelat #%1$d</string>
+    <string name="pii_label_email">Email</string>
+    <string name="pii_label_phone">Telepon</string>
+    <string name="pii_label_card">No. Kartu</string>
+    <string name="pii_label_gov_id">ID Resmi</string>
+    <string name="pii_label_address">Alamat</string>
+    <string name="pii_value_street_address">Alamat Jalan</string>
+    <string name="pii_label_token">Token API</string>
+    <string name="exif_cat_location">Lokasi</string>
+    <string name="exif_cat_device">Perangkat</string>
+    <string name="exif_cat_identity">Identitas</string>
+    <string name="exif_cat_timestamps">Stempel Waktu</string>
+    <string name="exif_cat_hidden_notes">Catatan Tersembunyi</string>
+    <string name="exif_cat_xmp">XMP / IPTC</string>
+    <string name="exif_cat_preview_leak">Kebocoran Pratinjau</string>
+    <string name="exif_value_stripped">[DIHAPUS]</string>
+    <string name="exif_value_thumb_embedded">Pratinjau JPEG tanpa sensor tertanam</string>
+    <string name="exif_value_packet_chars">Paket (%1$d karakter)</string>
+    <string name="exif_tag_gps_coords">Koordinat GPS Akurat</string>
+    <string name="exif_tag_embedded_thumb">Thumbnail EXIF Tertanam</string>
+    <string name="exif_tag_gps_lat">Lintang GPS</string>
+    <string name="exif_tag_gps_lon">Bujur GPS</string>
+    <string name="exif_tag_gps_alt">Ketinggian GPS</string>
+    <string name="exif_tag_gps_ts">Waktu GPS</string>
+    <string name="exif_tag_gps_date">Tanggal GPS</string>
+    <string name="exif_tag_gps_method">Metode GPS</string>
+    <string name="exif_tag_make">Merek Kamera</string>
+    <string name="exif_tag_model">Model Kamera</string>
+    <string name="exif_tag_body_serial">Nomor Seri Bodi</string>
+    <string name="exif_tag_lens_make">Merek Lensa</string>
+    <string name="exif_tag_lens_model">Model Lensa</string>
+    <string name="exif_tag_lens_serial">Nomor Seri Lensa</string>
+    <string name="exif_tag_owner">Nama Pemilik</string>
+    <string name="exif_tag_artist">Pembuat / Kreator</string>
+    <string name="exif_tag_copyright">Hak Cipta</string>
+    <string name="exif_tag_software">Firmware / Perangkat Lunak</string>
+    <string name="exif_tag_unique_id">ID Unik Gambar</string>
+    <string name="exif_tag_dt_original">Waktu Pengambilan</string>
+    <string name="exif_tag_dt_modify">Waktu Modifikasi</string>
+    <string name="exif_tag_dt_digitized">Waktu Digitalisasi</string>
+    <string name="exif_tag_offset_time">Offset Zona Waktu</string>
+    <string name="exif_tag_user_comment">Komentar Pengguna</string>
+    <string name="exif_tag_image_desc">Deskripsi Gambar</string>
+    <string name="exif_tag_maker_note">Biner MakerNote</string>
+    <string name="exif_tag_xmp">XML XMP Tertanam</string>
 </resources>
