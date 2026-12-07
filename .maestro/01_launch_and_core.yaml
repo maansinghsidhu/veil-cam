@@ -67,6 +67,10 @@ appId: io.appfactory.veilcam
 - extendedWaitUntil:
     visible: "Unmasked"
     timeout: 5000
+- swipe:
+    start: 85%, 58%
+    end: 25%, 58%
+    duration: 300
 - tapOn: "Remove Box #1 mask"
 - takeScreenshot: "08_studio_mask_removed"
 - tapOn: "Plates"
