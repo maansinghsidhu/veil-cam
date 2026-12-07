@@ -38,7 +38,8 @@ else
 fi
 
 # Collect screenshots written by takeScreenshot into maestro-artifacts/buttons/
-find . -maxdepth 4 -type f -name "[0-9][0-9]_*.png" ! -path "./maestro-artifacts/buttons/*" ! -path "./maestro-artifacts/i18n/*" -exec mv -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
+find . "$HOME/.maestro" -type f -name "[0-9][0-9]_*.png" ! -path "./maestro-artifacts/buttons/*" ! -path "./maestro-artifacts/i18n/*" -exec cp -f {} maestro-artifacts/buttons/ \; 2>/dev/null || true
+echo "Collected button screenshots:"
 ls -la maestro-artifacts/buttons/ || true
 adb exec-out screencap -p > maestro-artifacts/final-screen.png || true
 adb shell pkill -2 screenrecord || true
