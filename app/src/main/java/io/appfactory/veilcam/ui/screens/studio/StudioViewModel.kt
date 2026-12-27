@@ -1,5 +1,6 @@
 package io.appfactory.veilcam.ui.screens.studio
 
+import android.app.Activity
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -19,6 +20,7 @@ import io.appfactory.veilcam.domain.processing.ExportPhotoRequest
 import io.appfactory.veilcam.domain.processing.RedactionBitmapEngine
 import io.appfactory.veilcam.domain.sample.SampleDarkroomGenerator
 import io.appfactory.veilcam.platform.AppTier
+import io.appfactory.veilcam.platform.BillingPlanOption
 import io.appfactory.veilcam.platform.EntitlementRepository
 import io.appfactory.veilcam.platform.VeilCamGlanceWidget
 import io.appfactory.veilcam.platform.VisionAnalyzer
@@ -45,7 +47,9 @@ class StudioViewModel(
     private val visionAnalyzer: VisionAnalyzer,
     private val entitlementRepository: EntitlementRepository,
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow(StudioUiState())
+    private val _uiState = MutableStateFlow(
+        StudioUiState(isBillingLive = entitlementRepository.isBillingLive),
+    )
     val uiState: StateFlow<StudioUiState> = _uiState.asStateFlow()
 
     val tier: StateFlow<AppTier> = entitlementRepository.tier
@@ -75,6 +79,16 @@ class StudioViewModel(
                         state.copy(hapticsEnabled = prefs.hapticsEnabled)
                     }
                 }
+            }
+        }
+        viewModelScope.launch {
+            entitlementRepository.selectedPlan.collect { plan ->
+                _uiState.update { it.copy(selectedBillingPlan = plan) }
+            }
+        }
+        viewModelScope.launch {
+            entitlementRepository.billingCatalog.collect { catalog ->
+                _uiState.update { it.copy(billingCatalog = catalog) }
             }
         }
     }
@@ -370,65 +384,80 @@ class StudioViewModel(
         if (state.originalBitmap == null) return
         exportJob =
             viewModelScope.launch {
-                val prefs = repository.preferences.first()
                 _uiState.update { it.copy(isExporting = true, statusMessage = null) }
-                val result =
-                    bitmapEngine.exportCleanPhoto(
-                        ExportPhotoRequest(
-                            sourceUri = state.photoUri,
-                            previewBitmap = state.originalBitmap,
-                            masks = state.masks,
-                            format = prefs.defaultFormat,
-                            quality = prefs.exportQuality,
-                            policy = state.exifPolicy,
-                            sourceDiffReport = state.diffReport,
-                            saveToGallery = saveToGallery,
-                            outputBaseName = state.displayName.substringBeforeLast('.').ifBlank { "photo" },
-                        ),
-                    )
-                result.onSuccess { export ->
-                    val enabled = state.masks.filter { it.isEnabled }
-                    val tagsStripped = state.diffReport?.strippedCount ?: 0
-                    val gpsBlocked = state.diffReport?.gpsRemoved ?: false
-                    runCatching {
-                        repository.recordScrub(
-                            ScrubAuditRecord(
-                                sourceName = state.displayName.ifBlank { "Photo" },
-                                mediaType = "PHOTO",
-                                exifTagsStripped = tagsStripped,
-                                gpsLeakBlocked = gpsBlocked,
-                                facesMasked = enabled.count { it.category == DetectionCategory.FACE },
-                                platesMasked = enabled.count { it.category == DetectionCategory.LICENSE_PLATE },
-                                piiMasked = enabled.count { it.category == DetectionCategory.PII_TEXT },
-                                qrMasked = enabled.count { it.category == DetectionCategory.QR_CODE },
-                                manualMasks = enabled.count { it.category == DetectionCategory.MANUAL },
-                                presetUsed = state.exifPolicy.label,
-                                timestampMs = System.currentTimeMillis(),
+                try {
+                    val prefs = repository.preferences.first()
+                    val result =
+                        bitmapEngine.exportCleanPhoto(
+                            ExportPhotoRequest(
+                                sourceUri = state.photoUri,
+                                previewBitmap = state.originalBitmap,
+                                masks = state.masks,
+                                format = prefs.defaultFormat,
+                                quality = prefs.exportQuality,
+                                policy = state.exifPolicy,
+                                sourceDiffReport = state.diffReport,
+                                saveToGallery = saveToGallery,
+                                outputBaseName = state.displayName.substringBeforeLast('.').ifBlank { "photo" },
                             ),
                         )
-                        VeilCamGlanceWidget.refreshAll(context)
+                    result.onSuccess { export ->
+                        val enabled = state.masks.filter { it.isEnabled }
+                        val tagsStripped = state.diffReport?.strippedCount ?: 0
+                        val gpsBlocked = state.diffReport?.gpsRemoved ?: false
+                        try {
+                            repository.recordScrub(
+                                ScrubAuditRecord(
+                                    sourceName = state.displayName.ifBlank { "Photo" },
+                                    mediaType = "PHOTO",
+                                    exifTagsStripped = tagsStripped,
+                                    gpsLeakBlocked = gpsBlocked,
+                                    facesMasked = enabled.count { it.category == DetectionCategory.FACE },
+                                    platesMasked = enabled.count { it.category == DetectionCategory.LICENSE_PLATE },
+                                    piiMasked = enabled.count { it.category == DetectionCategory.PII_TEXT },
+                                    qrMasked = enabled.count { it.category == DetectionCategory.QR_CODE },
+                                    manualMasks = enabled.count { it.category == DetectionCategory.MANUAL },
+                                    presetUsed = state.exifPolicy.label,
+                                    timestampMs = System.currentTimeMillis(),
+                                ),
+                            )
+                            VeilCamGlanceWidget.refreshAll(context)
+                        } catch (ce: CancellationException) {
+                            throw ce
+                        } catch (_: Throwable) {
+                        }
+                        _uiState.update {
+                            it.copy(
+                                isExporting = false,
+                                lastExportResult = export,
+                                pendingShareUri = if (openShareSheet) export.shareUri else null,
+                                statusMessage =
+                                buildString {
+                                    append(
+                                        context.getString(
+                                            R.string.studio_status_scrubbed_summary,
+                                            tagsStripped,
+                                            export.masksApplied,
+                                        ),
+                                    )
+                                    if (export.savedGalleryUri != null) {
+                                        append(context.getString(R.string.studio_status_saved_gallery_suffix))
+                                    }
+                                },
+                            )
+                        }
+                    }.onFailure { err ->
+                        _uiState.update {
+                            it.copy(
+                                isExporting = false,
+                                statusMessage =
+                                err.localizedMessage ?: context.getString(R.string.studio_status_export_failed),
+                            )
+                        }
                     }
-                    _uiState.update {
-                        it.copy(
-                            isExporting = false,
-                            lastExportResult = export,
-                            pendingShareUri = if (openShareSheet) export.shareUri else null,
-                            statusMessage =
-                            buildString {
-                                append(
-                                    context.getString(
-                                        R.string.studio_status_scrubbed_summary,
-                                        tagsStripped,
-                                        export.masksApplied,
-                                    ),
-                                )
-                                if (export.savedGalleryUri != null) {
-                                    append(context.getString(R.string.studio_status_saved_gallery_suffix))
-                                }
-                            },
-                        )
-                    }
-                }.onFailure { err ->
+                } catch (ce: CancellationException) {
+                    throw ce
+                } catch (err: Throwable) {
                     _uiState.update {
                         it.copy(
                             isExporting = false,
@@ -452,9 +481,63 @@ class StudioViewModel(
         _uiState.update { it.copy(proPromptFeature = null) }
     }
 
+    fun selectBillingPlan(plan: BillingPlanOption) {
+        viewModelScope.launch {
+            runCatching { entitlementRepository.selectPlan(plan) }
+                .onFailure { if (it is CancellationException) throw it }
+        }
+    }
+
+    fun refreshBilling() {
+        viewModelScope.launch {
+            runCatching { entitlementRepository.refreshEntitlements() }
+                .onFailure { if (it is CancellationException) throw it }
+        }
+    }
+
+    fun restorePurchases() {
+        viewModelScope.launch {
+            val res = entitlementRepository.restorePurchases()
+            val msg =
+                res.fold(
+                    onSuccess = {
+                        if (it == AppTier.PRO) {
+                            context.getString(R.string.studio_status_pro_enabled)
+                        } else {
+                            context.getString(R.string.pro_btn_continue_free)
+                        }
+                    },
+                    onFailure = { it.message ?: context.getString(R.string.studio_status_export_failed) },
+                )
+            _uiState.update { it.copy(statusMessage = msg) }
+        }
+    }
+
+    fun purchasePlan(plan: BillingPlanOption, activity: Activity?) {
+        viewModelScope.launch {
+            val res = entitlementRepository.purchaseOrPreviewUpgrade(plan, activity)
+            res.onSuccess { activeTier ->
+                _uiState.update {
+                    it.copy(
+                        proPromptFeature = null,
+                        statusMessage =
+                        if (activeTier == AppTier.PRO) {
+                            context.getString(R.string.studio_status_pro_enabled)
+                        } else {
+                            it.statusMessage
+                        },
+                    )
+                }
+            }.onFailure { err ->
+                _uiState.update { it.copy(proPromptFeature = null, statusMessage = err.message) }
+            }
+        }
+    }
+
     fun enableProPreview() {
         viewModelScope.launch {
-            entitlementRepository.setPreviewTier(AppTier.PRO)
+            runCatching { entitlementRepository.setPreviewTier(AppTier.PRO) }
+                .onFailure { if (it is CancellationException) throw it }
             _uiState.update {
                 it.copy(
                     proPromptFeature = null,

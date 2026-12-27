@@ -331,4 +331,19 @@
     <string name="exif_tag_image_desc">Descrizione immagine</string>
     <string name="exif_tag_maker_note">Dati binari MakerNote</string>
     <string name="exif_tag_xmp">XML XMP incorporato</string>
+
+    <!-- Play Billing Plans -->
+    <string name="plan_monthly_title">Mensile</string>
+    <string name="plan_monthly_price">2,99 $ / mese</string>
+    <string name="plan_monthly_subtitle">Accesso flessibile mese per mese</string>
+    <string name="plan_yearly_title">Annuale</string>
+    <string name="plan_yearly_price">19,99 $ / anno</string>
+    <string name="plan_yearly_subtitle">Miglior valore tutto l\'anno</string>
+    <string name="plan_yearly_badge" formatted="false">Risparmia 44%</string>
+    <string name="plan_lifetime_title">A vita</string>
+    <string name="plan_lifetime_price">39,99 $ una tantum</string>
+    <string name="plan_lifetime_subtitle">Paga una volta, Pro per sempre</string>
+    <string name="plan_lifetime_badge">Una tantum</string>
+    <string name="sub_restore_purchases">Ripristina acquisti</string>
+    <string name="sub_pending_notice">Il tuo acquisto è in attesa di conferma da Google Play.</string>
 </resources>

@@ -3,6 +3,9 @@ package io.appfactory.veilcam.platform
 import android.content.Context
 
 object PlatformFactory {
+    fun createEntitlementRepository(context: Context): EntitlementRepository =
+        PlatformEntitlementRepository(context.applicationContext)
+
     fun createAccountAuthRepository(context: Context): AccountAuthRepository =
         PlatformAccountAuthRepository(context.applicationContext)
 

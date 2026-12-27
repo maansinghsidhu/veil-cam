@@ -1,5 +1,6 @@
 package io.appfactory.veilcam.ui.screens.pipeline
 
+import android.app.Activity
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
@@ -16,6 +17,7 @@ import io.appfactory.veilcam.domain.processing.BatchScrubPipeline
 import io.appfactory.veilcam.domain.processing.BatchScrubRequest
 import io.appfactory.veilcam.domain.video.VideoRedactionRequest
 import io.appfactory.veilcam.platform.AppTier
+import io.appfactory.veilcam.platform.BillingPlanOption
 import io.appfactory.veilcam.platform.VeilCamGlanceWidget
 import io.appfactory.veilcam.platform.VisionAnalyzer
 import io.appfactory.veilcam.platform.VisionScanRequest
@@ -38,9 +40,20 @@ class PipelineViewModel(private val context: Context, private val container: App
     private val videoPipeline = container.videoRedactionPipeline
     private val visionAnalyzer = container.visionAnalyzer
     private val entitlementRepository = container.entitlementRepository
-    private val _uiState = MutableStateFlow(PipelineUiState())
+    private val _uiState =
+        MutableStateFlow(
+            PipelineUiState(isBillingLive = entitlementRepository.isBillingLive),
+        )
     val uiState: StateFlow<PipelineUiState> = _uiState.asStateFlow()
     val tier: StateFlow<AppTier> = entitlementRepository.tier
+
+    init {
+        viewModelScope.launch {
+            entitlementRepository.billingCatalog.collect { catalog ->
+                _uiState.update { it.copy(billingCatalog = catalog) }
+            }
+        }
+    }
 
     private var batchJob: Job? = null
     private var videoJob: Job? = null
@@ -101,9 +114,9 @@ class PipelineViewModel(private val context: Context, private val container: App
         batchJob?.cancel()
         batchJob =
             viewModelScope.launch {
-                val prefs = repository.preferences.first()
                 _uiState.update { it.copy(isBatchRunning = true, batchError = null, batchSummary = null) }
                 try {
+                    val prefs = repository.preferences.first()
                     val summary =
                         batchPipeline.processBatch(
                             BatchScrubRequest(
@@ -351,24 +364,41 @@ class PipelineViewModel(private val context: Context, private val container: App
                         _uiState.update { it.copy(videoProgress = progress) }
                     }
                 res.onSuccess { exported ->
-                    repository.recordScrub(
-                        ScrubAuditRecord(
-                            sourceName = summary.displayName,
-                            mediaType = "VIDEO",
-                            exifTagsStripped = if (summary.hasLocationMetadata) 1 else 0,
-                            gpsLeakBlocked = summary.hasLocationMetadata,
-                            facesMasked = 0,
-                            platesMasked = 0,
-                            piiMasked = 0,
-                            qrMasked = 0,
-                            manualMasks = state.videoMasks.count { it.isEnabled },
-                            presetUsed = context.getString(R.string.pipeline_mode_video),
-                            timestampMs = System.currentTimeMillis(),
-                        ),
-                    )
-                    VeilCamGlanceWidget.refreshAll(context)
-                    _uiState.update { it.copy(isVideoExporting = false, videoResult = exported) }
+                    try {
+                        repository.recordScrub(
+                            ScrubAuditRecord(
+                                sourceName = summary.displayName,
+                                mediaType = "VIDEO",
+                                exifTagsStripped = if (summary.hasLocationMetadata) 1 else 0,
+                                gpsLeakBlocked = summary.hasLocationMetadata,
+                                facesMasked = 0,
+                                platesMasked = 0,
+                                piiMasked = 0,
+                                qrMasked = 0,
+                                manualMasks = state.videoMasks.count { it.isEnabled },
+                                presetUsed = context.getString(R.string.pipeline_mode_video),
+                                timestampMs = System.currentTimeMillis(),
+                            ),
+                        )
+                        VeilCamGlanceWidget.refreshAll(context)
+                        _uiState.update { it.copy(isVideoExporting = false, videoResult = exported) }
+                    } catch (ce: CancellationException) {
+                        _uiState.update { it.copy(isVideoExporting = false) }
+                        throw ce
+                    } catch (err: Throwable) {
+                        _uiState.update {
+                            it.copy(
+                                isVideoExporting = false,
+                                videoError =
+                                err.localizedMessage ?: context.getString(R.string.pipeline_error_video_encode),
+                            )
+                        }
+                    }
                 }.onFailure { err ->
+                    if (err is CancellationException) {
+                        _uiState.update { it.copy(isVideoExporting = false) }
+                        throw err
+                    }
                     _uiState.update {
                         it.copy(
                             isVideoExporting = false,
@@ -384,10 +414,41 @@ class PipelineViewModel(private val context: Context, private val container: App
         _uiState.update { it.copy(proPromptFeature = null) }
     }
 
+    fun selectBillingPlan(plan: BillingPlanOption) {
+        _uiState.update { it.copy(selectedBillingPlan = plan) }
+    }
+
+    fun refreshBilling() {
+        viewModelScope.launch {
+            runCatching { entitlementRepository.refresh() }
+                .onFailure { if (it is CancellationException) throw it }
+        }
+    }
+
+    fun purchasePlan(plan: BillingPlanOption, activity: Activity?) {
+        viewModelScope.launch {
+            runCatching {
+                val upgraded = entitlementRepository.purchaseOrPreviewUpgrade(activity, plan)
+                if (upgraded) _uiState.update { it.copy(proPromptFeature = null) }
+            }.onFailure { if (it is CancellationException) throw it }
+        }
+    }
+
+    fun restorePurchases() {
+        viewModelScope.launch {
+            runCatching {
+                val restored = entitlementRepository.restorePurchases()
+                if (restored) _uiState.update { it.copy(proPromptFeature = null) }
+            }.onFailure { if (it is CancellationException) throw it }
+        }
+    }
+
     fun enableProPreview() {
         viewModelScope.launch {
-            entitlementRepository.setPreviewTier(AppTier.PRO)
-            _uiState.update { it.copy(proPromptFeature = null) }
+            runCatching {
+                entitlementRepository.setPreviewTier(AppTier.PRO)
+                _uiState.update { it.copy(proPromptFeature = null) }
+            }.onFailure { if (it is CancellationException) throw it }
         }
     }
 

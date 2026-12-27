@@ -2,5 +2,13 @@
 -dontwarn kotlin.annotations.jvm.**
 -dontwarn com.googlecode.tesseract.android.**
 -dontwarn com.google.errorprone.annotations.**
+-dontwarn com.google.firebase.**
+-dontwarn com.google.android.gms.**
+-dontwarn com.android.billingclient.**
+-dontwarn javax.annotation.**
+-dontwarn org.codehaus.mojo.animal_sniffer.**
+-dontwarn javax.lang.model.**
+-dontwarn com.google.auto.value.**
+-dontwarn autovalue.shaded.**
 -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
 -keep class io.appfactory.veilcam.data.backup.** { *; }

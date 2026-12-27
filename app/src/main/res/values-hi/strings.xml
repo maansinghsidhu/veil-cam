@@ -331,4 +331,19 @@
     <string name="exif_tag_image_desc">छवि विवरण</string>
     <string name="exif_tag_maker_note">MakerNote बाइनरी</string>
     <string name="exif_tag_xmp">एम्बेडेड XMP XML</string>
+
+    <!-- Play Billing Plans -->
+    <string name="plan_monthly_title">मासिक</string>
+    <string name="plan_monthly_price">$2.99 / माह</string>
+    <string name="plan_monthly_subtitle">लचीला मासिक एक्सेस</string>
+    <string name="plan_yearly_title">वार्षिक</string>
+    <string name="plan_yearly_price">$19.99 / वर्ष</string>
+    <string name="plan_yearly_subtitle">साल भर की गोपनीयता के लिए सर्वश्रेष्ठ मूल्य</string>
+    <string name="plan_yearly_badge" formatted="false">44% बचाएं</string>
+    <string name="plan_lifetime_title">लाइफटाइम</string>
+    <string name="plan_lifetime_price">$39.99 एक बार</string>
+    <string name="plan_lifetime_subtitle">एक बार भुगतान करें, Pro हमेशा रखें</string>
+    <string name="plan_lifetime_badge">एकमुश्त</string>
+    <string name="sub_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="sub_pending_notice">आपकी खरीदारी Google Play से पुष्टि की प्रतीक्षा में है।</string>
 </resources>

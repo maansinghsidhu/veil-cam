@@ -26,6 +26,7 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -33,15 +34,22 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import io.appfactory.veilcam.AppContainer
 import io.appfactory.veilcam.R
@@ -58,6 +66,7 @@ import io.appfactory.veilcam.ui.screens.studio.StudioViewModel
 import io.appfactory.veilcam.ui.screens.vault.VaultScreen
 import io.appfactory.veilcam.ui.screens.vault.VaultViewModel
 import io.appfactory.veilcam.ui.theme.VeilCamTheme
+import kotlinx.coroutines.launch
 
 enum class VeilCamTab(val label: String, val icon: ImageVector) {
     STUDIO("Studio", Icons.Default.PhotoFilter),
@@ -118,6 +127,21 @@ fun AppRoot(
     val prefs by container.repository.preferences.collectAsStateWithLifecycle(initialValue = UserPreferences())
     val darkTheme = resolveDarkTheme(prefs.themeMode)
     LaunchedEffect(darkTheme) { onDarkThemeChanged(darkTheme) }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, container) {
+        if (!container.entitlementRepository.isBillingLive) return@DisposableEffect onDispose {}
+        val observer =
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME) {
+                    lifecycleOwner.lifecycleScope.launch {
+                        container.entitlementRepository.refreshEntitlements()
+                    }
+                }
+            }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     VeilCamTheme(darkTheme = darkTheme, dynamicColor = prefs.dynamicColor) {
         val vms = rememberVeilCamViewModels(context.applicationContext, container)
@@ -261,6 +285,7 @@ private fun HandleLaunchCommandEffect(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun VeilCamAdaptiveScaffold(
     selectedTab: VeilCamTab,
@@ -269,7 +294,7 @@ private fun VeilCamAdaptiveScaffold(
     pickerSignal: Int,
     modifier: Modifier = Modifier,
 ) {
-    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+    BoxWithConstraints(modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
         val useRail = maxWidth >= 600.dp
         if (useRail) {
             Row(modifier = Modifier.fillMaxSize()) {

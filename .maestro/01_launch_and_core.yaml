@@ -2,6 +2,11 @@ appId: io.appfactory.veilcam
 ---
 - launchApp:
     clearState: true
+- runFlow:
+    when:
+      visible: ".*isn't responding.*"
+    commands:
+      - tapOn: "Close app"
 - extendedWaitUntil:
     visible: "VeilCam"
     timeout: 15000

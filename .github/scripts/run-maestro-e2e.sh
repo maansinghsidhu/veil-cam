@@ -19,6 +19,11 @@ APK=$(find app/build/outputs/apk/foss/debug -name "*.apk" | head -n 1)
 echo "Installing $APK..."
 adb install -r "$APK"
 
+# Suppress background ANR dialogs (e.g. Pixel Launcher) before Maestro starts
+adb shell settings put secure show_first_crash_dialog 0 || true
+adb shell settings put global anr_show_background 0 || true
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
+
 # Clear logcat buffer before E2E run for strict 0-crash assertion
 adb logcat -c
 

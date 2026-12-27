@@ -104,6 +104,13 @@ fun PipelineScreen(viewModel: PipelineViewModel, modifier: Modifier = Modifier) 
             featureTitle = feature,
             onEnableProPreview = viewModel::enableProPreview,
             onDismiss = viewModel::dismissProPrompt,
+            isBillingLive = state.isBillingLive,
+            selectedPlan = state.selectedBillingPlan,
+            billingCatalog = state.billingCatalog,
+            onSelectPlan = viewModel::selectBillingPlan,
+            onUpgradePlan = viewModel::purchasePlan,
+            onRestorePurchases = viewModel::restorePurchases,
+            onRefreshBilling = viewModel::refreshBilling,
         )
     }
 }
@@ -196,7 +203,11 @@ private fun BatchQueuePickerRow(selectedCount: Int, onPickPhotos: () -> Unit) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = stringResource(R.string.pipeline_batch_queue_title), style = MaterialTheme.typography.titleMedium)
+        Text(
+            text = stringResource(R.string.pipeline_batch_queue_title),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
+        )
         Text(
             text = stringResource(R.string.pipeline_queue_count, selectedCount, BatchScrubPipeline.MAX_BATCH_SIZE),
             style = MonoTelemetrySmall,
@@ -312,8 +323,12 @@ private fun BatchRunControls(state: PipelineUiState, isPro: Boolean, viewModel: 
             Text(
                 stringResource(R.string.pipeline_batch_progress, done, total, prog?.currentLabel.orEmpty()),
                 style = MonoTelemetrySmall,
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
-            OutlinedButton(onClick = viewModel::cancelBatch) { Text(stringResource(R.string.action_cancel)) }
+            OutlinedButton(
+                onClick = viewModel::cancelBatch,
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) { Text(stringResource(R.string.action_cancel)) }
         }
     } else {
         Button(

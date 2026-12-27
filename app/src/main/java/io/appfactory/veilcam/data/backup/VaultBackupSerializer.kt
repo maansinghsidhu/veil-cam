@@ -100,6 +100,7 @@ class VaultBackupSerializer {
 
     fun decode(rawJson: String): Result<DecodedBackup> = runCatching {
         require(rawJson.isNotBlank()) { "Backup JSON is empty." }
+        require(rawJson.length <= MAX_RAW_JSON_CHARS) { "Backup JSON exceeds maximum allowed size." }
         val bundle = json.decodeFromString<VeilCamBackupBundle>(rawJson)
         require(bundle.schemaVersion in MIN_SCHEMA_VERSION..MAX_SCHEMA_VERSION) {
             "Unsupported backup schema version: ${bundle.schemaVersion}"
@@ -217,6 +218,7 @@ class VaultBackupSerializer {
         const val MAX_SCHEMA_VERSION = VeilCamBackupBundle.CURRENT_SCHEMA_VERSION
         const val MAX_PRESETS = 200
         const val MAX_HISTORY_RECORDS = 2000
+        const val MAX_RAW_JSON_CHARS = 5 * 1024 * 1024
         const val MIN_BLUR_RADIUS = 1
         const val MAX_BLUR_RADIUS = 100
         const val MIN_EXPORT_QUALITY = 50

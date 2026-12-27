@@ -11,12 +11,14 @@ import io.appfactory.veilcam.data.local.VeilCamDatabase
 import io.appfactory.veilcam.data.preferences.UserPreferencesRepository
 import io.appfactory.veilcam.data.repository.VeilCamRepository
 import io.appfactory.veilcam.domain.model.ExportFormat
+import io.appfactory.veilcam.domain.model.NormalizedRect
 import io.appfactory.veilcam.domain.model.PrivacyTelemetry
 import io.appfactory.veilcam.domain.model.RedactionPreset
 import io.appfactory.veilcam.domain.model.RedactionStyle
 import io.appfactory.veilcam.domain.model.ScrubAuditRecord
 import io.appfactory.veilcam.platform.AccountState
 import io.appfactory.veilcam.platform.AppTier
+import io.appfactory.veilcam.platform.BillingPlanOption
 import io.appfactory.veilcam.platform.EntitlementSource
 import io.appfactory.veilcam.platform.LocalPreviewEntitlementRepository
 import io.appfactory.veilcam.platform.PlatformFactory
@@ -27,6 +29,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -263,5 +266,35 @@ class VeilCamRepositoryAndTenantTest {
         assertEquals(before.totalExifTagsRemoved, after.totalExifTagsRemoved)
         assertEquals(before.totalRedactionRegions, after.totalRedactionRegions)
         assertEquals(before.totalGpsLeaksBlocked, after.totalGpsLeaksBlocked)
+    }
+
+    @Test
+    fun billingPlansNormalizedRectAndOversizedBackupAreGuarded() = runBlocking {
+        assertEquals(
+            BillingPlanOption.MONTHLY,
+            BillingPlanOption.fromProductId("veilcam_pro_monthly"),
+        )
+        assertEquals(
+            BillingPlanOption.YEARLY,
+            BillingPlanOption.fromProductId("veilcam_pro_yearly"),
+        )
+        assertEquals(
+            BillingPlanOption.LIFETIME,
+            BillingPlanOption.fromProductId("veilcam_pro_lifetime"),
+        )
+
+        val entRepo = LocalPreviewEntitlementRepository(context)
+        assertFalse(entRepo.isBillingLive)
+        assertTrue(entRepo.purchaseOrPreviewUpgrade(null, BillingPlanOption.YEARLY))
+        assertEquals(AppTier.PRO, entRepo.tier.value)
+        assertTrue(entRepo.restorePurchases())
+
+        val sanitized = NormalizedRect(Float.NaN, Float.POSITIVE_INFINITY, -1f, Float.NaN).clamped()
+        assertTrue(sanitized.left.isFinite() && sanitized.top.isFinite())
+        assertTrue(sanitized.right.isFinite() && sanitized.bottom.isFinite())
+        assertTrue(sanitized.left in 0f..1f && sanitized.right in 0f..1f)
+
+        val oversized = "x".repeat(5 * 1024 * 1024 + 16)
+        assertTrue(VaultBackupSerializer().decode(oversized).isFailure)
     }
 }

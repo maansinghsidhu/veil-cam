@@ -1,10 +1,11 @@
-
 local.properties
 .gradle/
+.kotlin/
 build/
 app/build/
 *.keystore
 *.jks
+keystore/
 keystore.properties
 google-play-key.json
 google-services.json
@@ -12,3 +13,5 @@ google-services.json
 .env
 .env.*
 graphify-out/
+maestro-artifacts/
+.release-gate/

@@ -331,4 +331,19 @@
     <string name="exif_tag_image_desc">이미지 설명</string>
     <string name="exif_tag_maker_note">MakerNote 바이너리</string>
     <string name="exif_tag_xmp">내장 XMP XML</string>
+
+    <!-- Play Billing Plans -->
+    <string name="plan_monthly_title">월간</string>
+    <string name="plan_monthly_price">$2.99 / 월</string>
+    <string name="plan_monthly_subtitle">부담 없는 월 단위 이용</string>
+    <string name="plan_yearly_title">연간</string>
+    <string name="plan_yearly_price">$19.99 / 년</string>
+    <string name="plan_yearly_subtitle">연중 가장 알뜰한 플랜</string>
+    <string name="plan_yearly_badge" formatted="false">44% 할인</string>
+    <string name="plan_lifetime_title">평생 소장</string>
+    <string name="plan_lifetime_price">$39.99 1회</string>
+    <string name="plan_lifetime_subtitle">한 번 결제로 Pro 기능 평생 이용</string>
+    <string name="plan_lifetime_badge">일회성</string>
+    <string name="sub_restore_purchases">구매 복원</string>
+    <string name="sub_pending_notice">Google Play에서 구매 확인을 기다리는 중입니다.</string>
 </resources>

@@ -63,8 +63,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import io.appfactory.veilcam.R
 import io.appfactory.veilcam.domain.model.NormalizedRect
@@ -197,17 +199,20 @@ private fun DarkroomInteractiveViewport(
                 onDragUpdate = { dragPoints = it },
                 onAddManualRect = onAddManualRect,
                 onZoomPan = { zoom, pan ->
-                    val nextScale = (scale * zoom).coerceIn(1f, 4f)
+                    val safeZoom = if (zoom.isFinite() && zoom > 0f) zoom else 1f
+                    val nextScale = (scale * safeZoom).coerceIn(1f, 4f)
                     scale = nextScale
+                    val panX = if (pan.x.isFinite()) pan.x else 0f
+                    val panY = if (pan.y.isFinite()) pan.y else 0f
                     panOffset =
                         if (nextScale <= 1.02f) {
                             Offset.Zero
                         } else {
-                            val maxX = (metrics.contentW * (nextScale - 1f)) * 0.5f
-                            val maxY = (metrics.contentH * (nextScale - 1f)) * 0.5f
+                            val maxX = ((metrics.contentW * (nextScale - 1f)) * 0.5f).coerceAtLeast(0f)
+                            val maxY = ((metrics.contentH * (nextScale - 1f)) * 0.5f).coerceAtLeast(0f)
                             Offset(
-                                x = (panOffset.x + pan.x).coerceIn(-maxX, maxX),
-                                y = (panOffset.y + pan.y).coerceIn(-maxY, maxY),
+                                x = (panOffset.x + panX).coerceIn(-maxX, maxX),
+                                y = (panOffset.y + panY).coerceIn(-maxY, maxY),
                             )
                         }
                 },
@@ -536,12 +541,13 @@ private fun MaskChipItem(
                 RoundedCornerShape(10.dp),
             )
             .clip(RoundedCornerShape(10.dp))
-            .clickable {
+            .clickable(role = Role.Switch) {
                 if (hapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onToggle()
             }
             .semantics {
                 contentDescription = chipCd
+                stateDescription = stateText
             },
     ) {
         Row(
@@ -560,7 +566,7 @@ private fun MaskChipItem(
                 Text(
                     text = styleText,
                     style = MaterialTheme.typography.labelSmall,
-                    color = contentColor.copy(alpha = 0.8f),
+                    color = contentColor,
                 )
             }
             IconButton(onClick = onDelete, modifier = Modifier.size(48.dp)) {

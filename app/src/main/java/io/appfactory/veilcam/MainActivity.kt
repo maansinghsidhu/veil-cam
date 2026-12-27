@@ -114,7 +114,7 @@ class MainActivity : ComponentActivity() {
             }
             is LaunchCommand.OpenBatch -> {
                 outState.putString(KEY_CMD_TYPE, CMD_OPEN_BATCH)
-                outState.putParcelableArrayList(KEY_CMD_URIS, ArrayList(cmd.uris))
+                outState.putParcelableArrayList(KEY_CMD_URIS, ArrayList(cmd.uris.take(50)))
             }
             is LaunchCommand.OpenVideo -> {
                 outState.putString(KEY_CMD_TYPE, CMD_OPEN_VIDEO)

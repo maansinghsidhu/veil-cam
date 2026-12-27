@@ -34,7 +34,7 @@ class AppContainer(context: Context) {
     }
 
     val entitlementRepository: EntitlementRepository by lazy {
-        LocalPreviewEntitlementRepository(appContext)
+        PlatformFactory.createEntitlementRepository(appContext)
     }
     val accountAuthRepository: AccountAuthRepository by lazy {
         PlatformFactory.createAccountAuthRepository(appContext)

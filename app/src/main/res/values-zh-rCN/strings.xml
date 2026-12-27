@@ -331,4 +331,19 @@
     <string name="exif_tag_image_desc">图像描述</string>
     <string name="exif_tag_maker_note">MakerNote 二进制</string>
     <string name="exif_tag_xmp">内嵌 XMP XML</string>
+
+    <!-- Play Billing Plans -->
+    <string name="plan_monthly_title">按月订阅</string>
+    <string name="plan_monthly_price">$2.99 / 月</string>
+    <string name="plan_monthly_subtitle">按月灵活订阅</string>
+    <string name="plan_yearly_title">按年订阅</string>
+    <string name="plan_yearly_price">$19.99 / 年</string>
+    <string name="plan_yearly_subtitle">全年隐私保护更划算</string>
+    <string name="plan_yearly_badge" formatted="false">省 44%</string>
+    <string name="plan_lifetime_title">终身买断</string>
+    <string name="plan_lifetime_price">$39.99 一次性</string>
+    <string name="plan_lifetime_subtitle">一次付费，永久使用 Pro 工具</string>
+    <string name="plan_lifetime_badge">一次性</string>
+    <string name="sub_restore_purchases">恢复购买</string>
+    <string name="sub_pending_notice">您的购买正在等待 Google Play 确认。</string>
 </resources>

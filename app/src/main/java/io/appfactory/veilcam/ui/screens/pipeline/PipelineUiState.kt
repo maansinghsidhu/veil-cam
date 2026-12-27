@@ -12,6 +12,8 @@ import io.appfactory.veilcam.domain.processing.BatchProgress
 import io.appfactory.veilcam.domain.video.VideoExportProgress
 import io.appfactory.veilcam.domain.video.VideoInspectionSummary
 import io.appfactory.veilcam.domain.video.VideoRedactionResult
+import io.appfactory.veilcam.platform.BillingCatalogState
+import io.appfactory.veilcam.platform.BillingPlanOption
 
 enum class PipelineMode(val label: String) {
     BATCH_PHOTOS("Batch (Up to 50)"),
@@ -58,4 +60,7 @@ data class PipelineUiState(
     val videoResult: VideoRedactionResult? = null,
     val videoError: String? = null,
     val proPromptFeature: String? = null,
+    val isBillingLive: Boolean = false,
+    val selectedBillingPlan: BillingPlanOption = BillingPlanOption.YEARLY,
+    val billingCatalog: BillingCatalogState = BillingCatalogState(),
 )

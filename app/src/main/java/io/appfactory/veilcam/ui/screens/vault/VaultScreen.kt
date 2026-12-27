@@ -214,7 +214,11 @@ private fun PresetsSectionHeader(onAddPreset: () -> Unit) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = stringResource(R.string.vault_presets_header), style = MaterialTheme.typography.titleLarge)
+        Text(
+            text = stringResource(R.string.vault_presets_header),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
+        )
         TextButton(onClick = onAddPreset, modifier = Modifier.heightIn(min = 48.dp)) {
             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(4.dp))
@@ -230,7 +234,11 @@ private fun HistorySectionHeader(hasHistory: Boolean, onClearAll: () -> Unit) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = stringResource(R.string.vault_history_header), style = MaterialTheme.typography.titleLarge)
+        Text(
+            text = stringResource(R.string.vault_history_header),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
+        )
         if (hasHistory) {
             TextButton(onClick = onClearAll, modifier = Modifier.heightIn(min = 48.dp)) {
                 Text(stringResource(R.string.vault_btn_clear_all), color = MaterialTheme.colorScheme.secondary)
@@ -333,7 +341,7 @@ private fun PresetCard(preset: RedactionPreset, isActive: Boolean, onActivate: (
                 RoundedCornerShape(14.dp),
             )
             .clip(RoundedCornerShape(14.dp))
-            .clickable(onClick = onActivate),
+            .clickable(role = Role.Button, onClick = onActivate),
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),

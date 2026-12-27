@@ -13,6 +13,7 @@ import io.appfactory.veilcam.domain.model.RedactionPreset
 import io.appfactory.veilcam.domain.model.RedactionStyle
 import io.appfactory.veilcam.platform.VeilCamGlanceWidget
 import io.appfactory.veilcam.ui.components.localizedPresetName
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -66,14 +67,19 @@ class VaultViewModel(
 
     fun selectPreset(preset: RedactionPreset) {
         viewModelScope.launch {
-            preferencesRepository.updateActivePresetId(preset.presetId)
-            preferencesRepository.updateDefaultStyle(preset.redactionStyle)
-            preferencesRepository.updateDefaultIntensity(preset.blurRadius)
-            preferencesRepository.updateDefaultFormat(preset.defaultExportFormat)
-            preferencesRepository.updateExportQuality(preset.exportQuality)
-            val displayName = localizedPresetName(context, preset)
-            _uiState.update {
-                it.copy(statusMessage = context.getString(R.string.vault_status_activated_preset, displayName))
+            runCatching {
+                preferencesRepository.updateActivePresetId(preset.presetId)
+                preferencesRepository.updateDefaultStyle(preset.redactionStyle)
+                preferencesRepository.updateDefaultIntensity(preset.blurRadius)
+                preferencesRepository.updateDefaultFormat(preset.defaultExportFormat)
+                preferencesRepository.updateExportQuality(preset.exportQuality)
+                val displayName = localizedPresetName(context, preset)
+                _uiState.update {
+                    it.copy(statusMessage = context.getString(R.string.vault_status_activated_preset, displayName))
+                }
+            }.onFailure { err ->
+                if (err is CancellationException) throw err
+                _uiState.update { it.copy(statusMessage = err.localizedMessage) }
             }
         }
     }
@@ -104,21 +110,31 @@ class VaultViewModel(
                 updatedAtMs = now,
             )
         viewModelScope.launch {
-            repository.savePreset(preset)
-            preferencesRepository.updateActivePresetId(preset.presetId)
-            _uiState.update {
-                it.copy(
-                    showCreatePresetDialog = false,
-                    statusMessage = context.getString(R.string.vault_status_saved_preset, cleanName),
-                )
+            runCatching {
+                repository.savePreset(preset)
+                preferencesRepository.updateActivePresetId(preset.presetId)
+                _uiState.update {
+                    it.copy(
+                        showCreatePresetDialog = false,
+                        statusMessage = context.getString(R.string.vault_status_saved_preset, cleanName),
+                    )
+                }
+            }.onFailure { err ->
+                if (err is CancellationException) throw err
+                _uiState.update { it.copy(statusMessage = err.localizedMessage) }
             }
         }
     }
 
     fun deletePreset(presetId: String) {
         viewModelScope.launch {
-            repository.deletePreset(presetId)
-            _uiState.update { it.copy(statusMessage = context.getString(R.string.vault_status_deleted_preset)) }
+            runCatching {
+                repository.deletePreset(presetId)
+                _uiState.update { it.copy(statusMessage = context.getString(R.string.vault_status_deleted_preset)) }
+            }.onFailure { err ->
+                if (err is CancellationException) throw err
+                _uiState.update { it.copy(statusMessage = err.localizedMessage) }
+            }
         }
     }
 
@@ -130,8 +146,13 @@ class VaultViewModel(
 
     fun clearHistory() {
         viewModelScope.launch {
-            repository.clearHistory()
-            _uiState.update { it.copy(statusMessage = context.getString(R.string.vault_status_history_cleared)) }
+            runCatching {
+                repository.clearHistory()
+                _uiState.update { it.copy(statusMessage = context.getString(R.string.vault_status_history_cleared)) }
+            }.onFailure { err ->
+                if (err is CancellationException) throw err
+                _uiState.update { it.copy(statusMessage = err.localizedMessage) }
+            }
         }
     }
 
@@ -159,6 +180,7 @@ class VaultViewModel(
                     )
                 }
             }.onFailure { err ->
+                if (err is CancellationException) throw err
                 _uiState.update {
                     it.copy(
                         statusMessage =
@@ -182,11 +204,13 @@ class VaultViewModel(
                     repository.importBackupJson(raw).getOrThrow()
                 }
             res.onSuccess { count ->
-                VeilCamGlanceWidget.refreshAll(context)
+                runCatching { VeilCamGlanceWidget.refreshAll(context) }
+                    .onFailure { if (it is CancellationException) throw it }
                 _uiState.update {
                     it.copy(statusMessage = context.getString(R.string.vault_status_imported_records, count))
                 }
             }.onFailure { err ->
+                if (err is CancellationException) throw err
                 _uiState.update {
                     it.copy(
                         statusMessage =

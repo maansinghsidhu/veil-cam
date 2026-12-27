@@ -63,6 +63,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.semantics.Role
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -306,6 +307,13 @@ private fun StudioDialogs(state: StudioUiState, isPro: Boolean, viewModel: Studi
             featureTitle = featureName,
             onEnableProPreview = viewModel::enableProPreview,
             onDismiss = viewModel::dismissProPrompt,
+            isBillingLive = state.isBillingLive,
+            selectedPlan = state.selectedBillingPlan,
+            billingCatalog = state.billingCatalog,
+            onSelectPlan = viewModel::selectBillingPlan,
+            onUpgradePlan = viewModel::purchasePlan,
+            onRestorePurchases = viewModel::restorePurchases,
+            onRefreshBilling = viewModel::refreshBilling,
         )
     }
 }
@@ -449,7 +457,7 @@ private fun ExifDiffPill(leaksCount: Int, onClick: () -> Unit) {
         Modifier
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = inspectCd },
     ) {
         Row(

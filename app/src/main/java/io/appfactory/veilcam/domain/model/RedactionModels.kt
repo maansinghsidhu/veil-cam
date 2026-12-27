@@ -109,10 +109,14 @@ data class NormalizedRect(val left: Float, val top: Float, val right: Float, val
     val centerY: Float get() = (top + bottom) * 0.5f
 
     fun clamped(minSize: Float = 0.02f): NormalizedRect {
-        val l = left.coerceIn(0f, 1f - minSize)
-        val t = top.coerceIn(0f, 1f - minSize)
-        val r = max(l + minSize, right).coerceIn(l + minSize, 1f)
-        val b = max(t + minSize, bottom).coerceIn(t + minSize, 1f)
+        val rawL = if (left.isFinite()) left else 0f
+        val rawT = if (top.isFinite()) top else 0f
+        val rawR = if (right.isFinite()) right else minSize
+        val rawB = if (bottom.isFinite()) bottom else minSize
+        val l = rawL.coerceIn(0f, 1f - minSize)
+        val t = rawT.coerceIn(0f, 1f - minSize)
+        val r = max(l + minSize, rawR).coerceIn(l + minSize, 1f)
+        val b = max(t + minSize, rawB).coerceIn(t + minSize, 1f)
         return NormalizedRect(l, t, r, b)
     }
 

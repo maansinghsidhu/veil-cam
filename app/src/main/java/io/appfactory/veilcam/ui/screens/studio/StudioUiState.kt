@@ -8,6 +8,8 @@ import io.appfactory.veilcam.domain.model.PrivacyTelemetry
 import io.appfactory.veilcam.domain.model.RedactionMask
 import io.appfactory.veilcam.domain.model.RedactionStyle
 import io.appfactory.veilcam.domain.processing.ExportResult
+import io.appfactory.veilcam.platform.BillingCatalogState
+import io.appfactory.veilcam.platform.BillingPlanOption
 
 data class StudioUiState(
     val photoUri: Uri? = null,
@@ -35,6 +37,9 @@ data class StudioUiState(
     val lastExportResult: ExportResult? = null,
     val telemetry: PrivacyTelemetry = PrivacyTelemetry(),
     val hapticsEnabled: Boolean = true,
+    val isBillingLive: Boolean = false,
+    val selectedBillingPlan: BillingPlanOption = BillingPlanOption.YEARLY,
+    val billingCatalog: BillingCatalogState = BillingCatalogState(),
 ) {
     val canUndo: Boolean get() = undoStack.isNotEmpty()
     val canRedo: Boolean get() = redoStack.isNotEmpty()
