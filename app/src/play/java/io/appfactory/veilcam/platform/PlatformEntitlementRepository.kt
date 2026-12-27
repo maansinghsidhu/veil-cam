@@ -60,6 +60,7 @@ private val Context.playBillingCacheStore: DataStore<Preferences> by preferences
  * acknowledgement, partial-query/pending-purchase cache safety, and offline DataStore caching.
  * Delegates to [LocalPreviewEntitlementRepository] in Robolectric host tests.
  */
+@Suppress("TooManyFunctions")
 class PlatformEntitlementRepository(
     private val context: Context,
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),

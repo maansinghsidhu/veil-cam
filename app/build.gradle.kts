@@ -234,7 +234,10 @@ if (file("src/play/google-services.json").exists() && wantsPlayPlugins) {
     apply(plugin = "com.google.gms.google-services")
 }
 tasks.configureEach {
-    if (name.contains("Foss", ignoreCase = true) && name.contains("GoogleServices", ignoreCase = true)) {
+    val isFossGoogleServices =
+        name.contains("Foss", ignoreCase = true) &&
+            name.contains("GoogleServices", ignoreCase = true)
+    if (isFossGoogleServices) {
         enabled = false
     }
 }

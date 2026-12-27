@@ -53,6 +53,11 @@ class PipelineViewModel(private val context: Context, private val container: App
                 _uiState.update { it.copy(billingCatalog = catalog) }
             }
         }
+        viewModelScope.launch {
+            entitlementRepository.selectedPlan.collect { plan ->
+                _uiState.update { it.copy(selectedBillingPlan = plan) }
+            }
+        }
     }
 
     private var batchJob: Job? = null
@@ -417,11 +422,15 @@ class PipelineViewModel(private val context: Context, private val container: App
 
     fun selectBillingPlan(plan: BillingPlanOption) {
         _uiState.update { it.copy(selectedBillingPlan = plan) }
+        viewModelScope.launch {
+            runCatching { entitlementRepository.selectPlan(plan) }
+                .onFailure { if (it is CancellationException) throw it }
+        }
     }
 
     fun refreshBilling() {
         viewModelScope.launch {
-            runCatching { entitlementRepository.refresh() }
+            runCatching { entitlementRepository.refreshEntitlements() }
                 .onFailure { if (it is CancellationException) throw it }
         }
     }
@@ -429,8 +438,8 @@ class PipelineViewModel(private val context: Context, private val container: App
     fun purchasePlan(plan: BillingPlanOption, activity: Activity?) {
         viewModelScope.launch {
             runCatching {
-                val upgraded = entitlementRepository.purchaseOrPreviewUpgrade(activity, plan)
-                if (upgraded) _uiState.update { it.copy(proPromptFeature = null) }
+                val res = entitlementRepository.purchaseOrPreviewUpgrade(plan = plan, activity = activity)
+                if (res.getOrNull() == AppTier.PRO) _uiState.update { it.copy(proPromptFeature = null) }
             }.onFailure { if (it is CancellationException) throw it }
         }
     }
@@ -438,8 +447,8 @@ class PipelineViewModel(private val context: Context, private val container: App
     fun restorePurchases() {
         viewModelScope.launch {
             runCatching {
-                val restored = entitlementRepository.restorePurchases()
-                if (restored) _uiState.update { it.copy(proPromptFeature = null) }
+                val res = entitlementRepository.restorePurchases()
+                if (res.getOrNull() == AppTier.PRO) _uiState.update { it.copy(proPromptFeature = null) }
             }.onFailure { if (it is CancellationException) throw it }
         }
     }
