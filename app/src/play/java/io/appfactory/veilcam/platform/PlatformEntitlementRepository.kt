@@ -177,48 +177,53 @@ class PlatformEntitlementRepository(
         queryAllActivePurchases()
     }
 
-    override suspend fun restorePurchases(): Result<AppTier> {
-        if (fallbackDelegate != null) {
-            return fallbackDelegate.restorePurchases()
-        }
-        if (!ensureConnected()) {
-            return Result.failure(IllegalStateException("Unable to connect to Google Play. Check your connection."))
-        }
-        queryCatalogDetails()
-        queryAllActivePurchases()
-        return Result.success(_tier.value)
-    }
+    override suspend fun restorePurchases(): Result<AppTier> =
+        fallbackDelegate?.restorePurchases()
+            ?: if (!ensureConnected()) {
+                Result.failure(IllegalStateException("Unable to connect to Google Play. Check your connection."))
+            } else {
+                queryCatalogDetails()
+                queryAllActivePurchases()
+                Result.success(_tier.value)
+            }
 
     override suspend fun purchaseOrPreviewUpgrade(plan: BillingPlanOption, activity: Activity?): Result<AppTier> {
         if (fallbackDelegate != null) {
             return fallbackDelegate.purchaseOrPreviewUpgrade(plan, activity)
         }
         selectPlan(plan)
-        val client = billingClient ?: return Result.failure(IllegalStateException("Billing is unavailable."))
-        val resolvedActivity =
-            activity ?: unwrapActivity(context)
-                ?: return Result.failure(IllegalStateException("Unable to open Google Play checkout right now."))
-        if (!ensureConnected()) {
-            return Result.failure(IllegalStateException("Unable to connect to Google Play. Check your connection."))
-        }
-        if (productDetailsByPlan[plan] == null) {
+        return launchPlayPurchase(plan, activity)
+    }
+
+    private suspend fun launchPlayPurchase(plan: BillingPlanOption, activity: Activity?): Result<AppTier> {
+        val client = billingClient
+        val resolvedActivity = activity ?: unwrapActivity(context)
+        if (productDetailsByPlan[plan] == null && client != null && ensureConnected()) {
             queryCatalogDetails()
         }
-        val details =
-            productDetailsByPlan[plan]
-                ?: return Result.failure(
-                    IllegalStateException("This plan is not yet active on Google Play."),
-                )
-        val productParams =
-            buildProductParams(plan, details)
-                ?: return Result.failure(IllegalStateException("No eligible Google Play offer found."))
-        val flowParams =
-            BillingFlowParams
-                .newBuilder()
-                .setProductDetailsParamsList(listOf(productParams))
-                .build()
-        val result = withContext(Dispatchers.Main) { client.launchBillingFlow(resolvedActivity, flowParams) }
-        return mapBillingFlowResult(result)
+        val details = productDetailsByPlan[plan]
+        val productParams = details?.let { buildProductParams(plan, it) }
+        return when {
+            client == null ->
+                Result.failure(IllegalStateException("Billing is unavailable."))
+            resolvedActivity == null ->
+                Result.failure(IllegalStateException("Unable to open Google Play checkout right now."))
+            !ensureConnected() ->
+                Result.failure(IllegalStateException("Unable to connect to Google Play. Check your connection."))
+            details == null ->
+                Result.failure(IllegalStateException("This plan is not yet active on Google Play."))
+            productParams == null ->
+                Result.failure(IllegalStateException("No eligible Google Play offer found."))
+            else -> {
+                val flowParams =
+                    BillingFlowParams
+                        .newBuilder()
+                        .setProductDetailsParamsList(listOf(productParams))
+                        .build()
+                val res = withContext(Dispatchers.Main) { client.launchBillingFlow(resolvedActivity, flowParams) }
+                mapBillingFlowResult(res)
+            }
+        }
     }
 
     fun close() {

@@ -422,11 +422,12 @@ class StudioViewModel(
         result.onSuccess { export ->
             val tagsStripped = state.diffReport?.strippedCount ?: 0
             recordExportAudit(state, tagsStripped)
-            val suffix = if (export.savedGalleryUri != null) {
-                context.getString(R.string.studio_status_saved_gallery_suffix)
-            } else {
-                ""
-            }
+            val suffix =
+                if (export.savedGalleryUri != null) {
+                    context.getString(R.string.studio_status_saved_gallery_suffix)
+                } else {
+                    ""
+                }
             val summary = context.getString(R.string.studio_status_scrubbed_summary, tagsStripped, export.masksApplied)
             _uiState.update {
                 it.copy(
