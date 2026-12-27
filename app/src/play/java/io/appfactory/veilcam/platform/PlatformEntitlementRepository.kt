@@ -298,24 +298,24 @@ class PlatformEntitlementRepository(
     }
 
     private suspend fun awaitBillingConnection(client: BillingClient): Boolean = suspendCancellableCoroutine { cont ->
-            cont.invokeOnCancellation {
-                _billingCatalog.value = _billingCatalog.value.copy(isConnected = client.isReady)
-            }
-            client.startConnection(
-                object : BillingClientStateListener {
-                    override fun onBillingSetupFinished(billingResult: BillingResult) {
-                        val connected = billingResult.responseCode == BillingClient.BillingResponseCode.OK
-                        _billingCatalog.value = _billingCatalog.value.copy(isConnected = connected)
-                        if (cont.isActive) cont.resume(connected)
-                    }
-
-                    override fun onBillingServiceDisconnected() {
-                        _billingCatalog.value = _billingCatalog.value.copy(isConnected = false)
-                        if (cont.isActive) cont.resume(false)
-                    }
-                },
-            )
+        cont.invokeOnCancellation {
+            _billingCatalog.value = _billingCatalog.value.copy(isConnected = client.isReady)
         }
+        client.startConnection(
+            object : BillingClientStateListener {
+                override fun onBillingSetupFinished(billingResult: BillingResult) {
+                    val connected = billingResult.responseCode == BillingClient.BillingResponseCode.OK
+                    _billingCatalog.value = _billingCatalog.value.copy(isConnected = connected)
+                    if (cont.isActive) cont.resume(connected)
+                }
+
+                override fun onBillingServiceDisconnected() {
+                    _billingCatalog.value = _billingCatalog.value.copy(isConnected = false)
+                    if (cont.isActive) cont.resume(false)
+                }
+            },
+        )
+    }
 
     private suspend fun queryCatalogDetails() {
         purchaseMutex.withLock {
