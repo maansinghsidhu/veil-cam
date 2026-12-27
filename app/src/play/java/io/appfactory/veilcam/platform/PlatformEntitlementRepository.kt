@@ -177,15 +177,18 @@ class PlatformEntitlementRepository(
         queryAllActivePurchases()
     }
 
-    override suspend fun restorePurchases(): Result<AppTier> =
-        fallbackDelegate?.restorePurchases()
-            ?: if (!ensureConnected()) {
-                Result.failure(IllegalStateException("Unable to connect to Google Play. Check your connection."))
-            } else {
-                queryCatalogDetails()
-                queryAllActivePurchases()
-                Result.success(_tier.value)
-            }
+    override suspend fun restorePurchases(): Result<AppTier> {
+        if (fallbackDelegate != null) {
+            return fallbackDelegate.restorePurchases()
+        }
+        return if (!ensureConnected()) {
+            Result.failure(IllegalStateException("Unable to connect to Google Play. Check your connection."))
+        } else {
+            queryCatalogDetails()
+            queryAllActivePurchases()
+            Result.success(_tier.value)
+        }
+    }
 
     override suspend fun purchaseOrPreviewUpgrade(plan: BillingPlanOption, activity: Activity?): Result<AppTier> {
         if (fallbackDelegate != null) {
@@ -278,33 +281,42 @@ class PlatformEntitlementRepository(
     }
 
     private suspend fun ensureConnected(): Boolean {
-        val client = billingClient ?: return false
-        if (client.isReady) return true
-        return connectionMutex.withLock {
-            if (client.isReady) return@withLock true
-            withTimeoutOrNull(BILLING_CONNECT_TIMEOUT_MS) {
-                suspendCancellableCoroutine { cont ->
-                    cont.invokeOnCancellation {
-                        _billingCatalog.value = _billingCatalog.value.copy(isConnected = client.isReady)
+        val client = billingClient
+        val ready =
+            when {
+                client == null -> false
+                client.isReady -> true
+                else ->
+                    connectionMutex.withLock {
+                        if (client.isReady) return@withLock true
+                        withTimeoutOrNull(BILLING_CONNECT_TIMEOUT_MS) {
+                            awaitBillingConnection(client)
+                        } ?: false
                     }
-                    client.startConnection(
-                        object : BillingClientStateListener {
-                            override fun onBillingSetupFinished(billingResult: BillingResult) {
-                                val connected = billingResult.responseCode == BillingClient.BillingResponseCode.OK
-                                _billingCatalog.value = _billingCatalog.value.copy(isConnected = connected)
-                                if (cont.isActive) cont.resume(connected)
-                            }
-
-                            override fun onBillingServiceDisconnected() {
-                                _billingCatalog.value = _billingCatalog.value.copy(isConnected = false)
-                                if (cont.isActive) cont.resume(false)
-                            }
-                        },
-                    )
-                }
-            } ?: false
-        }
+            }
+        return ready
     }
+
+    private suspend fun awaitBillingConnection(client: BillingClient): Boolean =
+        suspendCancellableCoroutine { cont ->
+            cont.invokeOnCancellation {
+                _billingCatalog.value = _billingCatalog.value.copy(isConnected = client.isReady)
+            }
+            client.startConnection(
+                object : BillingClientStateListener {
+                    override fun onBillingSetupFinished(billingResult: BillingResult) {
+                        val connected = billingResult.responseCode == BillingClient.BillingResponseCode.OK
+                        _billingCatalog.value = _billingCatalog.value.copy(isConnected = connected)
+                        if (cont.isActive) cont.resume(connected)
+                    }
+
+                    override fun onBillingServiceDisconnected() {
+                        _billingCatalog.value = _billingCatalog.value.copy(isConnected = false)
+                        if (cont.isActive) cont.resume(false)
+                    }
+                },
+            )
+        }
 
     private suspend fun queryCatalogDetails() {
         purchaseMutex.withLock {

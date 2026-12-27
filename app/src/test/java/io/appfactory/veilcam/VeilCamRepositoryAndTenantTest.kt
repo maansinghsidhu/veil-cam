@@ -284,13 +284,18 @@ class VeilCamRepositoryAndTenantTest {
         )
 
         val entRepo = LocalPreviewEntitlementRepository(context)
-        assertFalse(entRepo.isBillingLive)
-        assertEquals(
-            AppTier.PRO,
-            entRepo.purchaseOrPreviewUpgrade(BillingPlanOption.YEARLY, null).getOrNull(),
-        )
-        assertEquals(AppTier.PRO, entRepo.tier.value)
-        assertEquals(AppTier.PRO, entRepo.restorePurchases().getOrNull())
+        try {
+            assertFalse(entRepo.isBillingLive)
+            assertEquals(
+                AppTier.PRO,
+                entRepo.purchaseOrPreviewUpgrade(BillingPlanOption.YEARLY, null).getOrNull(),
+            )
+            assertEquals(AppTier.PRO, entRepo.tier.value)
+            assertEquals(AppTier.PRO, entRepo.restorePurchases().getOrNull())
+        } finally {
+            entRepo.setPreviewTier(AppTier.FREE)
+            entRepo.close()
+        }
 
         val sanitized = NormalizedRect(Float.NaN, Float.POSITIVE_INFINITY, -1f, Float.NaN).clamped()
         assertTrue(sanitized.left.isFinite() && sanitized.top.isFinite())
