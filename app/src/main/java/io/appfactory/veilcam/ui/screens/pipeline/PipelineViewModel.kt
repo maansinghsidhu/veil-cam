@@ -364,7 +364,7 @@ class PipelineViewModel(private val context: Context, private val container: App
                         _uiState.update { it.copy(videoProgress = progress) }
                     }
                 res.onSuccess { exported ->
-                    try {
+                    runCatching {
                         repository.recordScrub(
                             ScrubAuditRecord(
                                 sourceName = summary.displayName,
@@ -382,10 +382,11 @@ class PipelineViewModel(private val context: Context, private val container: App
                         )
                         VeilCamGlanceWidget.refreshAll(context)
                         _uiState.update { it.copy(isVideoExporting = false, videoResult = exported) }
-                    } catch (ce: CancellationException) {
-                        _uiState.update { it.copy(isVideoExporting = false) }
-                        throw ce
-                    } catch (err: Throwable) {
+                    }.onFailure { err ->
+                        if (err is CancellationException) {
+                            _uiState.update { it.copy(isVideoExporting = false) }
+                            throw err
+                        }
                         _uiState.update {
                             it.copy(
                                 isVideoExporting = false,

@@ -182,7 +182,7 @@ class SettingsViewModel(
     fun syncTenantMetadata() {
         viewModelScope.launch {
             _uiState.update { it.copy(isSyncing = true, syncStatusMessage = null) }
-            try {
+            runCatching {
                 val presets = repository.presets.first()
                 val telemetry = repository.telemetry.first()
                 cloudSyncRepository.syncTenantMetadata(
@@ -190,26 +190,19 @@ class SettingsViewModel(
                     presets = presets,
                     telemetry = telemetry,
                     appVersion = BuildConfig.VERSION_NAME,
-                ).onSuccess { outcome ->
-                    _uiState.update {
-                        it.copy(
-                            isSyncing = false,
-                            syncStatusMessage = "${outcome.summary} (${outcome.destinationPath})",
-                        )
-                    }
-                }.onFailure { err ->
-                    _uiState.update {
-                        it.copy(
-                            isSyncing = false,
-                            syncStatusMessage =
-                            err.localizedMessage ?: context.getString(R.string.settings_status_sync_deferred),
-                        )
-                    }
+                ).getOrThrow()
+            }.onSuccess { outcome ->
+                _uiState.update {
+                    it.copy(
+                        isSyncing = false,
+                        syncStatusMessage = "${outcome.summary} (${outcome.destinationPath})",
+                    )
                 }
-            } catch (ce: CancellationException) {
-                _uiState.update { it.copy(isSyncing = false) }
-                throw ce
-            } catch (err: Throwable) {
+            }.onFailure { err ->
+                if (err is CancellationException) {
+                    _uiState.update { it.copy(isSyncing = false) }
+                    throw err
+                }
                 _uiState.update {
                     it.copy(
                         isSyncing = false,

@@ -385,68 +385,9 @@ class StudioViewModel(
         exportJob =
             viewModelScope.launch {
                 _uiState.update { it.copy(isExporting = true, statusMessage = null) }
-                try {
-                    val prefs = repository.preferences.first()
-                    val result =
-                        bitmapEngine.exportCleanPhoto(
-                            ExportPhotoRequest(
-                                sourceUri = state.photoUri,
-                                previewBitmap = state.originalBitmap,
-                                masks = state.masks,
-                                format = prefs.defaultFormat,
-                                quality = prefs.exportQuality,
-                                policy = state.exifPolicy,
-                                sourceDiffReport = state.diffReport,
-                                saveToGallery = saveToGallery,
-                                outputBaseName = state.displayName.substringBeforeLast('.').ifBlank { "photo" },
-                            ),
-                        )
-                    result.onSuccess { export ->
-                        val enabled = state.masks.filter { it.isEnabled }
-                        val tagsStripped = state.diffReport?.strippedCount ?: 0
-                        val gpsBlocked = state.diffReport?.gpsRemoved ?: false
-                        try {
-                            repository.recordScrub(
-                                ScrubAuditRecord(
-                                    sourceName = state.displayName.ifBlank { "Photo" },
-                                    mediaType = "PHOTO",
-                                    exifTagsStripped = tagsStripped,
-                                    gpsLeakBlocked = gpsBlocked,
-                                    facesMasked = enabled.count { it.category == DetectionCategory.FACE },
-                                    platesMasked = enabled.count { it.category == DetectionCategory.LICENSE_PLATE },
-                                    piiMasked = enabled.count { it.category == DetectionCategory.PII_TEXT },
-                                    qrMasked = enabled.count { it.category == DetectionCategory.QR_CODE },
-                                    manualMasks = enabled.count { it.category == DetectionCategory.MANUAL },
-                                    presetUsed = state.exifPolicy.label,
-                                    timestampMs = System.currentTimeMillis(),
-                                ),
-                            )
-                            VeilCamGlanceWidget.refreshAll(context)
-                        } catch (ce: CancellationException) {
-                            throw ce
-                        } catch (_: Throwable) {
-                        }
-                        _uiState.update {
-                            it.copy(
-                                isExporting = false,
-                                lastExportResult = export,
-                                pendingShareUri = if (openShareSheet) export.shareUri else null,
-                                statusMessage =
-                                buildString {
-                                    append(
-                                        context.getString(
-                                            R.string.studio_status_scrubbed_summary,
-                                            tagsStripped,
-                                            export.masksApplied,
-                                        ),
-                                    )
-                                    if (export.savedGalleryUri != null) {
-                                        append(context.getString(R.string.studio_status_saved_gallery_suffix))
-                                    }
-                                },
-                            )
-                        }
-                    }.onFailure { err ->
+                runCatching { executePhotoExport(state, saveToGallery, openShareSheet) }
+                    .onFailure { err ->
+                        if (err is CancellationException) throw err
                         _uiState.update {
                             it.copy(
                                 isExporting = false,
@@ -455,18 +396,78 @@ class StudioViewModel(
                             )
                         }
                     }
-                } catch (ce: CancellationException) {
-                    throw ce
-                } catch (err: Throwable) {
-                    _uiState.update {
-                        it.copy(
-                            isExporting = false,
-                            statusMessage =
-                            err.localizedMessage ?: context.getString(R.string.studio_status_export_failed),
-                        )
-                    }
-                }
             }
+    }
+
+    private suspend fun executePhotoExport(
+        state: StudioUiState,
+        saveToGallery: Boolean,
+        openShareSheet: Boolean,
+    ) {
+        val prefs = repository.preferences.first()
+        val result =
+            bitmapEngine.exportCleanPhoto(
+                ExportPhotoRequest(
+                    sourceUri = state.photoUri,
+                    previewBitmap = state.originalBitmap!!,
+                    masks = state.masks,
+                    format = prefs.defaultFormat,
+                    quality = prefs.exportQuality,
+                    policy = state.exifPolicy,
+                    sourceDiffReport = state.diffReport,
+                    saveToGallery = saveToGallery,
+                    outputBaseName = state.displayName.substringBeforeLast('.').ifBlank { "photo" },
+                ),
+            )
+        result.onSuccess { export ->
+            val tagsStripped = state.diffReport?.strippedCount ?: 0
+            recordExportAudit(state, tagsStripped)
+            val suffix = if (export.savedGalleryUri != null) {
+                context.getString(R.string.studio_status_saved_gallery_suffix)
+            } else {
+                ""
+            }
+            val summary = context.getString(R.string.studio_status_scrubbed_summary, tagsStripped, export.masksApplied)
+            _uiState.update {
+                it.copy(
+                    isExporting = false,
+                    lastExportResult = export,
+                    pendingShareUri = if (openShareSheet) export.shareUri else null,
+                    statusMessage = "$summary$suffix",
+                )
+            }
+        }.onFailure { err ->
+            if (err is CancellationException) throw err
+            _uiState.update {
+                it.copy(
+                    isExporting = false,
+                    statusMessage = err.localizedMessage ?: context.getString(R.string.studio_status_export_failed),
+                )
+            }
+        }
+    }
+
+    private suspend fun recordExportAudit(state: StudioUiState, tagsStripped: Int) {
+        val enabled = state.masks.filter { it.isEnabled }
+        val gpsBlocked = state.diffReport?.gpsRemoved ?: false
+        runCatching {
+            repository.recordScrub(
+                ScrubAuditRecord(
+                    sourceName = state.displayName.ifBlank { "Photo" },
+                    mediaType = "PHOTO",
+                    exifTagsStripped = tagsStripped,
+                    gpsLeakBlocked = gpsBlocked,
+                    facesMasked = enabled.count { it.category == DetectionCategory.FACE },
+                    platesMasked = enabled.count { it.category == DetectionCategory.LICENSE_PLATE },
+                    piiMasked = enabled.count { it.category == DetectionCategory.PII_TEXT },
+                    qrMasked = enabled.count { it.category == DetectionCategory.QR_CODE },
+                    manualMasks = enabled.count { it.category == DetectionCategory.MANUAL },
+                    presetUsed = state.exifPolicy.label,
+                    timestampMs = System.currentTimeMillis(),
+                ),
+            )
+            VeilCamGlanceWidget.refreshAll(context)
+        }.onFailure { if (it is CancellationException) throw it }
     }
 
     fun reportStatus(message: String) {

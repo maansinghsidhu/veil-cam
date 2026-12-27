@@ -102,51 +102,69 @@ fun ProPreviewSheet(
                 )
             }
             Spacer(Modifier.height(16.dp))
-            Button(
-                onClick = {
-                    if (isBillingLive) {
-                        onUpgradePlan(selectedPlan, activity)
-                    } else {
-                        onEnableProPreview()
-                    }
-                    onDismiss()
-                },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            ) {
-                Text(
-                    text =
-                    stringResource(
-                        if (isBillingLive) R.string.pro_btn_unlock else R.string.pro_btn_enable_preview,
-                    ),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            if (isBillingLive) {
-                Spacer(Modifier.height(8.dp))
-                TextButton(
-                    onClick = onRestorePurchases,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                ) {
-                    Text(
-                        stringResource(R.string.sub_restore_purchases),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-            Spacer(Modifier.height(8.dp))
-            OutlinedButton(
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            ) {
-                Text(
-                    stringResource(R.string.pro_btn_continue_free),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+            ProSheetActionButtons(
+                isBillingLive = isBillingLive,
+                selectedPlan = selectedPlan,
+                activity = activity,
+                onUpgradePlan = onUpgradePlan,
+                onEnableProPreview = onEnableProPreview,
+                onRestorePurchases = onRestorePurchases,
+                onDismiss = onDismiss,
+            )
         }
+    }
+}
+
+@Composable
+private fun ProSheetActionButtons(
+    isBillingLive: Boolean,
+    selectedPlan: BillingPlanOption,
+    activity: Activity?,
+    onUpgradePlan: (BillingPlanOption, Activity?) -> Unit,
+    onEnableProPreview: () -> Unit,
+    onRestorePurchases: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Button(
+        onClick = {
+            if (isBillingLive) {
+                onUpgradePlan(selectedPlan, activity)
+            } else {
+                onEnableProPreview()
+            }
+            onDismiss()
+        },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+    ) {
+        Text(
+            text = stringResource(if (isBillingLive) R.string.pro_btn_unlock else R.string.pro_btn_enable_preview),
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+    if (isBillingLive) {
+        Spacer(Modifier.height(8.dp))
+        TextButton(
+            onClick = onRestorePurchases,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) {
+            Text(
+                stringResource(R.string.sub_restore_purchases),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+    Spacer(Modifier.height(8.dp))
+    OutlinedButton(
+        onClick = onDismiss,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+    ) {
+        Text(
+            stringResource(R.string.pro_btn_continue_free),
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
