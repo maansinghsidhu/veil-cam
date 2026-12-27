@@ -297,8 +297,7 @@ class PlatformEntitlementRepository(
         return ready
     }
 
-    private suspend fun awaitBillingConnection(client: BillingClient): Boolean =
-        suspendCancellableCoroutine { cont ->
+    private suspend fun awaitBillingConnection(client: BillingClient): Boolean = suspendCancellableCoroutine { cont ->
             cont.invokeOnCancellation {
                 _billingCatalog.value = _billingCatalog.value.copy(isConnected = client.isReady)
             }

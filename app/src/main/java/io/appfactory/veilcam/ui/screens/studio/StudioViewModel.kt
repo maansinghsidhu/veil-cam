@@ -399,11 +399,7 @@ class StudioViewModel(
             }
     }
 
-    private suspend fun executePhotoExport(
-        state: StudioUiState,
-        saveToGallery: Boolean,
-        openShareSheet: Boolean,
-    ) {
+    private suspend fun executePhotoExport(state: StudioUiState, saveToGallery: Boolean, openShareSheet: Boolean) {
         val prefs = repository.preferences.first()
         val result =
             bitmapEngine.exportCleanPhoto(
